@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Log out from anywhere: clear the back stack and return to login -->
+    <action
+        android:id="@+id/action_global_login"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.umotion.app.ui.auth.LoginFragment"
+        android:label="@string/title_login">
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.umotion.app.ui.auth.RegisterFragment"
+        android:label="@string/title_register">
+        <action
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.umotion.app.ui.home.HomeFragment"
+        android:label="@string/nav_home">
+        <action
+            android:id="@+id/action_home_to_profile"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_home_to_reminderSettings"
+            app:destination="@id/reminderSettingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/routineFragment"
+        android:name="com.umotion.app.ui.routine.RoutineFragment"
+        android:label="@string/nav_plan" />
+
+    <fragment
+        android:id="@+id/activityFragment"
+        android:name="com.umotion.app.ui.activity.ActivityFragment"
+        android:label="@string/nav_activity" />
+
+    <fragment
+        android:id="@+id/recommendationFragment"
+        android:name="com.umotion.app.ui.recommendation.RecommendationFragment"
+        android:label="@string/nav_suggest" />
+
+    <fragment
+        android:id="@+id/challengeFragment"
+        android:name="com.umotion.app.ui.challenge.ChallengeFragment"
+        android:label="@string/nav_challenges" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.umotion.app.ui.profile.ProfileFragment"
+        android:label="@string/title_profile" />
+
+    <fragment
+        android:id="@+id/reminderSettingsFragment"
+        android:name="com.umotion.app.ui.reminder.ReminderSettingsFragment"
+        android:label="@string/title_reminders" />
+</navigation>

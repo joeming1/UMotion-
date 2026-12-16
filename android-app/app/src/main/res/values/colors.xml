@@ -1,0 +1,10 @@
+<resources>
+    <!-- Placeholder palette. Member 2 (UI lead) finalises the colour scheme. -->
+    <color name="umotion_primary">#0B6E4F</color>
+    <color name="umotion_on_primary">#FFFFFF</color>
+    <color name="umotion_secondary">#F2A900</color>
+    <color name="umotion_on_secondary">#1B1B1B</color>
+    <color name="umotion_background">#FAFAF7</color>
+    <color name="umotion_surface">#FFFFFF</color>
+    <color name="umotion_on_surface">#1B1B1B</color>
+</resources>
