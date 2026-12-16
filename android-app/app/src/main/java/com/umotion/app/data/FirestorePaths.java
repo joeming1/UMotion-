@@ -1,9 +1,9 @@
 package com.umotion.app.data;
 
 /**
- * All Firestore collection names in one place (README §6).
+ * All Firestore collection names in one place (see "Data model" in README.md).
  * Never type a collection name as a string literal anywhere else.
- * Changing a name here is a shared change: follow README §8.
+ * Changing a name here affects other modules: agree in the group first.
  */
 public final class FirestorePaths {
 

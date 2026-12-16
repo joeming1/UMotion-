@@ -44,7 +44,7 @@ Rules:
 - Firestore models are in `data/model/`.
 - Collection names are in `data/FirestorePaths.java`.
 - `ui/auth/AuthViewModel` + `LoginFragment` are the worked example of the MVVM pattern (Fragment → ViewModel → Repository → Firebase → LiveData). Copy that structure.
-- Each repository method is a stub that returns "Not implemented yet". Replace the body and keep the method signature, because other members call it. Changing a signature is a shared change (README §8).
+- Each repository method is a stub that returns "Not implemented yet". Replace the body and keep the method signature, because other members call it. Changing a signature affects other members, so agree in the group chat first.
 
 ## 4. Testing the Security Rules (NFR-02)
 Needs Node.js 20+ and Java 21+.

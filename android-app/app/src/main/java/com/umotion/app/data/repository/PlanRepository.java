@@ -7,7 +7,7 @@ import com.umotion.app.data.model.PlannedActivity;
 import java.util.List;
 
 /**
- * Owner: Member 2. Public methods are the module's data contract (README §7).
+ * Owner: Member 2. Public methods are the module's data contract: other modules call them.
  * Agree any signature change with the members who call it.
  */
 public class PlanRepository {

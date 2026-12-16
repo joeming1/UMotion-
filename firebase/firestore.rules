@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// UMotion Firestore Security Rules (README §5 NFR-02, §6).
+// UMotion Firestore Security Rules (NFR-02 in README.md).
 // Owner: Member 3. Every change must be re-tested: cd firebase/tests && npm test
 service cloud.firestore {
   match /databases/{database}/documents {

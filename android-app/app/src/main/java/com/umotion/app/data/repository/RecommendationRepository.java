@@ -8,7 +8,7 @@ import com.umotion.app.data.model.Recommendation;
 import java.util.List;
 
 /**
- * Owner: Member 5. Public methods are the module's data contract (README §7).
+ * Owner: Member 5. Public methods are the module's data contract: other modules call them.
  * Agree any signature change with the members who call it.
  */
 public class RecommendationRepository {
