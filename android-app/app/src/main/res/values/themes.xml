@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.UMotion" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/umotion_primary</item>
+        <item name="colorOnPrimary">@color/umotion_on_primary</item>
+        <item name="colorSecondary">@color/umotion_secondary</item>
+        <item name="colorOnSecondary">@color/umotion_on_secondary</item>
+        <item name="android:colorBackground">@color/umotion_background</item>
+        <item name="colorSurface">@color/umotion_surface</item>
+        <item name="colorOnSurface">@color/umotion_on_surface</item>
+    </style>
+</resources>

@@ -1,0 +1,10 @@
+{
+  "name": "umotion-seed",
+  "private": true,
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0"
+  }
+}

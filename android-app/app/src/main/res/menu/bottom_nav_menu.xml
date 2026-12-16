@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item ids must match destination ids in nav_graph.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
+    <item android:id="@+id/routineFragment" android:icon="@drawable/ic_plan" android:title="@string/nav_plan" />
+    <item android:id="@+id/activityFragment" android:icon="@drawable/ic_activity" android:title="@string/nav_activity" />
+    <item android:id="@+id/recommendationFragment" android:icon="@drawable/ic_suggest" android:title="@string/nav_suggest" />
+    <item android:id="@+id/challengeFragment" android:icon="@drawable/ic_challenge" android:title="@string/nav_challenges" />
+</menu>

@@ -1,0 +1,8 @@
+{
+  "_note": "Badge definitions (FR-18). Member 6 implements the rules in BadgeRepository.",
+  "items": [
+    { "id": "first-10k", "code": "FIRST_10K", "name": "10K Day", "description": "Walk 10,000 steps in one day", "rule": "dailySteps >= 10000" },
+    { "id": "streak-5", "code": "STREAK_5", "name": "5-Day Streak", "description": "Log activity 5 days in a row", "rule": "consecutiveActiveDays >= 5" },
+    { "id": "challenge-done", "code": "CHALLENGE_DONE", "name": "Challenger", "description": "Complete a challenge", "rule": "participant.progress >= challenge.targetValue" }
+  ]
+}

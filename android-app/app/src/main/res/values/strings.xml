@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">UMotion</string>
+    <string name="tagline">Your university. Your routine. Your movement.</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_suggest">Suggest</string>
+    <string name="nav_challenges">Challenges</string>
+
+    <!-- Screen titles -->
+    <string name="title_login">Log in</string>
+    <string name="title_register">Create account</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_reminders">Reminder settings</string>
+
+    <!-- Auth -->
+    <string name="hint_um_email">UM email</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Log in</string>
+    <string name="action_register">Create account</string>
+    <string name="action_go_register">No account? Register</string>
+    <string name="action_logout">Log out</string>
+    <string name="error_generic">Something went wrong: %1$s</string>
+
+    <!-- Home -->
+    <string name="action_profile">Profile</string>
+    <string name="action_reminder_settings">Reminder settings</string>
+
+    <!-- Placeholders (replace when the module is built) -->
+    <string name="placeholder_home">Dashboard: today\'s steps, next free slot, challenge rank (Member 4)</string>
+    <string name="placeholder_routine">Timetable and routine planner (Member 2)</string>
+    <string name="placeholder_activity">Activity tracking and history (Member 3)</string>
+    <string name="placeholder_recommendation">AI activity suggestions (Member 5)</string>
+    <string name="placeholder_challenge">Challenges, leaderboard and badges (Member 6)</string>
+    <string name="placeholder_profile">Profile, goals and preferences (Member 1)</string>
+    <string name="placeholder_reminders">Reminder settings (Member 4)</string>
+</resources>

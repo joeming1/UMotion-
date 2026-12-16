@@ -1,0 +1,13 @@
+{
+  "_note": "Starter UM activity catalogue. Member 3 must verify every place name and fill in lat/lng from Google Maps before seeding. Add 20-30 items.",
+  "items": [
+    { "id": "walk-tasik-varsiti", "name": "Walk around Tasik Varsiti", "category": "WALK", "locationName": "Tasik Varsiti", "lat": null, "lng": null, "defaultDurationMin": 20, "intensity": "LIGHT", "indoor": false },
+    { "id": "walk-rimba-ilmu", "name": "Nature walk at Rimba Ilmu", "category": "WALK", "locationName": "Rimba Ilmu", "lat": null, "lng": null, "defaultDurationMin": 30, "intensity": "LIGHT", "indoor": false },
+    { "id": "gym-sports-centre", "name": "Gym session at the UM Sports Centre", "category": "GYM", "locationName": "UM Sports Centre", "lat": null, "lng": null, "defaultDurationMin": 45, "intensity": "MODERATE", "indoor": true },
+    { "id": "jog-campus-loop", "name": "Jog around the campus loop", "category": "RUN", "locationName": "UM main campus", "lat": null, "lng": null, "defaultDurationMin": 25, "intensity": "VIGOROUS", "indoor": false },
+    { "id": "walk-to-next-class", "name": "Walk to your next class instead of taking the bus", "category": "WALK", "locationName": "Between faculties", "lat": null, "lng": null, "defaultDurationMin": 15, "intensity": "LIGHT", "indoor": false },
+    { "id": "stairs-faculty", "name": "Take the stairs instead of the lift", "category": "STAIRS", "locationName": "Any faculty building", "lat": null, "lng": null, "defaultDurationMin": 5, "intensity": "MODERATE", "indoor": true },
+    { "id": "stretch-break", "name": "5-minute stretch break", "category": "STRETCH", "locationName": "Anywhere (lecture hall, library)", "lat": null, "lng": null, "defaultDurationMin": 5, "intensity": "LIGHT", "indoor": true },
+    { "id": "walk-library-break", "name": "Short walk outside the library", "category": "WALK", "locationName": "Main Library", "lat": null, "lng": null, "defaultDurationMin": 10, "intensity": "LIGHT", "indoor": false }
+  ]
+}

@@ -1,0 +1,57 @@
+rules_version = '2';
+
+// UMotion Firestore Security Rules (README §5 NFR-02, §6).
+// Owner: Member 3. Every change must be re-tested: cd firebase/tests && npm test
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // users/{uid} and everything under it (timetable, activityLogs, dailySteps,
+    // plannedActivities, recommendations, badges) belongs to that user only.
+    match /users/{uid} {
+      allow read, write: if isUser(uid);
+
+      match /{subcollection=**} {
+        allow read, write: if isUser(uid);
+      }
+    }
+
+    // Seeded, read-only reference data.
+    match /catalogue/{itemId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /badges/{badgeId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Challenges: any signed-in user can see them; only the creator can edit them.
+    match /challenges/{challengeId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+                    && request.resource.data.creatorUid == request.auth.uid;
+      allow update: if signedIn()
+                    && resource.data.creatorUid == request.auth.uid
+                    && request.resource.data.creatorUid == resource.data.creatorUid;
+      allow delete: if signedIn() && resource.data.creatorUid == request.auth.uid;
+
+      // A user can only join as themselves and only increase their own progress.
+      match /participants/{uid} {
+        allow read: if signedIn();
+        allow create: if isUser(uid) && request.resource.data.progress == 0;
+        allow update: if isUser(uid)
+                      && request.resource.data.progress >= resource.data.progress;
+        allow delete: if isUser(uid);
+      }
+    }
+  }
+}
