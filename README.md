@@ -1,8 +1,8 @@
 # UMotion: Project README and Team Task Distribution
 
-**Tagline:** Your university. Your routine. Your movement.
-**Course:** WIA2007 Mobile Application Development, Group Project (S1 2026/2027)
-**Deadlines:** Video **12:00, Sun 3 Jan 2027** · Report **12:00, Sun 10 Jan 2027**
+- **Tagline:** Your university. Your routine. Your movement.
+- **Course:** WIA2007 Mobile Application Development, Group Project (S1 2026/2027)
+- **Deadlines:** Video **12:00, Sun 3 Jan 2027** · Report **12:00, Sun 10 Jan 2027**
 
 ---
 
