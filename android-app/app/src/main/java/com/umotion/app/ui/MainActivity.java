@@ -38,10 +38,10 @@ public class MainActivity extends AppCompatActivity {
         // Bottom-nav tabs are top-level: no back arrow on them.
         Set<Integer> topLevel = new HashSet<>();
         topLevel.add(R.id.homeFragment);
-        topLevel.add(R.id.routineFragment);
-        topLevel.add(R.id.activityFragment);
-        topLevel.add(R.id.recommendationFragment);
-        topLevel.add(R.id.challengeFragment);
+        topLevel.add(R.id.timetableFragment);
+        topLevel.add(R.id.routesFragment);
+        topLevel.add(R.id.assistantFragment);
+        topLevel.add(R.id.reportsFragment);
         topLevel.add(R.id.loginFragment);
         appBarConfiguration = new AppBarConfiguration.Builder(topLevel).build();
 

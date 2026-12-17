@@ -2,9 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- FR-07 step counter (runtime permission, Member 3) -->
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
-    <!-- FR-10 reminders (runtime permission on Android 13+, Member 4) -->
+    <!-- FR-11 rain / heat alerts (runtime permission on Android 13+, Member 4) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application

@@ -16,15 +16,23 @@
         style="?attr/materialButtonOutlinedStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_l"
+        android:layout_marginTop="@dimen/space_s"
         android:minHeight="@dimen/touch_target"
         android:text="@string/action_profile" />
-
     <Button
-        android:id="@+id/btn_reminder_settings"
+        android:id="@+id/btn_alert_settings"
         style="?attr/materialButtonOutlinedStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
         android:minHeight="@dimen/touch_target"
-        android:text="@string/action_reminder_settings" />
+        android:text="@string/action_alert_settings" />
+    <Button
+        android:id="@+id/btn_impact"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:minHeight="@dimen/touch_target"
+        android:text="@string/action_impact" />
 </LinearLayout>

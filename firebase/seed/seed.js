@@ -1,6 +1,6 @@
-// Upload seed/catalogue.json and seed/badges.json to Firestore.
+// Upload seed/places.json and seed/routes.json to Firestore.
 //
-// Real project (Member 3, once):
+// Real project (once the data is checked):
 //   1. Firebase Console > Project settings > Service accounts > Generate new private key.
 //      Save it OUTSIDE the repo. Never commit it.
 //   2. cd firebase/seed && npm install
@@ -32,8 +32,8 @@ async function upload(collection, file) {
 }
 
 (async () => {
-  await upload('catalogue', 'catalogue.json');
-  await upload('badges', 'badges.json');
+  await upload('places', 'places.json');
+  await upload('routes', 'routes.json');
 })().catch((err) => {
   console.error(err);
   process.exit(1);
