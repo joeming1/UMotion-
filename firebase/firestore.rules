@@ -13,8 +13,8 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
-    // users/{uid} and everything under it (timetable, activityLogs, dailySteps,
-    // plannedActivities, recommendations, badges) belongs to that user only.
+    // users/{uid} and everything under it (timetable, trips, assistantHistory)
+    // belongs to that user only.
     match /users/{uid} {
       allow read, write: if isUser(uid);
 
@@ -23,34 +23,32 @@ service cloud.firestore {
       }
     }
 
-    // Seeded, read-only reference data.
-    match /catalogue/{itemId} {
+    // Campus places and routes: seeded by the team, read-only in the app.
+    match /places/{placeId} {
       allow read: if signedIn();
       allow write: if false;
     }
 
-    match /badges/{badgeId} {
+    match /routes/{routeId} {
       allow read: if signedIn();
       allow write: if false;
     }
 
-    // Challenges: any signed-in user can see them; only the creator can edit them.
-    match /challenges/{challengeId} {
+    // Route problem reports: anyone signed in can read; you can only create reports
+    // as yourself; nobody can edit a report; only the reporter can delete it.
+    match /reports/{reportId} {
       allow read: if signedIn();
       allow create: if signedIn()
-                    && request.resource.data.creatorUid == request.auth.uid;
-      allow update: if signedIn()
-                    && resource.data.creatorUid == request.auth.uid
-                    && request.resource.data.creatorUid == resource.data.creatorUid;
-      allow delete: if signedIn() && resource.data.creatorUid == request.auth.uid;
+                    && request.resource.data.reporterUid == request.auth.uid
+                    && request.resource.data.type in ['FLOOD', 'FALLEN_TREE', 'BLOCKED', 'SLIPPERY'];
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.reporterUid == request.auth.uid;
 
-      // A user can only join as themselves and only increase their own progress.
-      match /participants/{uid} {
+      // One confirmation per user, written only by that user.
+      match /confirmations/{uid} {
         allow read: if signedIn();
-        allow create: if isUser(uid) && request.resource.data.progress == 0;
-        allow update: if isUser(uid)
-                      && request.resource.data.progress >= resource.data.progress;
-        allow delete: if isUser(uid);
+        allow write: if isUser(uid)
+                     && request.resource.data.status in ['STILL_THERE', 'CLEARED'];
       }
     }
   }

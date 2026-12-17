@@ -44,29 +44,32 @@
             android:id="@+id/action_home_to_profile"
             app:destination="@id/profileFragment" />
         <action
-            android:id="@+id/action_home_to_reminderSettings"
-            app:destination="@id/reminderSettingsFragment" />
+            android:id="@+id/action_home_to_alertSettings"
+            app:destination="@id/alertSettingsFragment" />
+        <action
+            android:id="@+id/action_home_to_impact"
+            app:destination="@id/impactFragment" />
     </fragment>
 
     <fragment
-        android:id="@+id/routineFragment"
-        android:name="com.umotion.app.ui.routine.RoutineFragment"
-        android:label="@string/nav_plan" />
+        android:id="@+id/timetableFragment"
+        android:name="com.umotion.app.ui.timetable.TimetableFragment"
+        android:label="@string/nav_timetable" />
 
     <fragment
-        android:id="@+id/activityFragment"
-        android:name="com.umotion.app.ui.activity.ActivityFragment"
-        android:label="@string/nav_activity" />
+        android:id="@+id/routesFragment"
+        android:name="com.umotion.app.ui.routes.RoutesFragment"
+        android:label="@string/nav_routes" />
 
     <fragment
-        android:id="@+id/recommendationFragment"
-        android:name="com.umotion.app.ui.recommendation.RecommendationFragment"
-        android:label="@string/nav_suggest" />
+        android:id="@+id/assistantFragment"
+        android:name="com.umotion.app.ui.assistant.AssistantFragment"
+        android:label="@string/nav_assistant" />
 
     <fragment
-        android:id="@+id/challengeFragment"
-        android:name="com.umotion.app.ui.challenge.ChallengeFragment"
-        android:label="@string/nav_challenges" />
+        android:id="@+id/reportsFragment"
+        android:name="com.umotion.app.ui.reports.ReportsFragment"
+        android:label="@string/nav_reports" />
 
     <fragment
         android:id="@+id/profileFragment"
@@ -74,7 +77,12 @@
         android:label="@string/title_profile" />
 
     <fragment
-        android:id="@+id/reminderSettingsFragment"
-        android:name="com.umotion.app.ui.reminder.ReminderSettingsFragment"
-        android:label="@string/title_reminders" />
+        android:id="@+id/alertSettingsFragment"
+        android:name="com.umotion.app.ui.alerts.AlertSettingsFragment"
+        android:label="@string/title_alerts" />
+
+    <fragment
+        android:id="@+id/impactFragment"
+        android:name="com.umotion.app.ui.impact.ImpactFragment"
+        android:label="@string/title_impact" />
 </navigation>

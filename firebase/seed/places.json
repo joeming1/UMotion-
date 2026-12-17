@@ -1,0 +1,11 @@
+{
+  "_note": "Starter campus places. Member 3: check every name, alias and coordinate on site / Google Maps before seeding. Aliases are what students type (used by the AI assistant).",
+  "items": [
+    { "id": "fsktm", "name": "Faculty of Computer Science & Information Technology", "aliases": ["FSKTM", "FCSIT"], "type": "FACULTY", "lat": null, "lng": null },
+    { "id": "engineering", "name": "Faculty of Engineering", "aliases": ["Engineering", "FK"], "type": "FACULTY", "lat": null, "lng": null },
+    { "id": "main-library", "name": "Main Library", "aliases": ["Library", "Perpustakaan Utama"], "type": "LIBRARY", "lat": null, "lng": null },
+    { "id": "dtc", "name": "Dewan Tunku Canselor", "aliases": ["DTC"], "type": "HALL", "lat": null, "lng": null },
+    { "id": "kk-a", "name": "Residential College A (replace)", "aliases": ["KK?"], "type": "COLLEGE", "lat": null, "lng": null },
+    { "id": "kk-b", "name": "Residential College B (replace)", "aliases": ["KK?"], "type": "COLLEGE", "lat": null, "lng": null }
+  ]
+}

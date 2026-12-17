@@ -15,7 +15,7 @@ import com.umotion.app.R;
 import com.umotion.app.databinding.FragmentProfileBinding;
 
 /**
- * FR-03 profile, goals, preferences (+ FR-18 badges shown here). Owner: Member 1.
+ * FR-03 profile, walking preferences and home place. Owner: Member 1.
  */
 public class ProfileFragment extends Fragment {
 

@@ -2,7 +2,6 @@ package com.umotion.app.data.repository;
 
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.umotion.app.data.DataCallback;
-import com.umotion.app.data.model.FreeSlot;
 import com.umotion.app.data.model.TimetableSlot;
 
 import java.time.LocalDate;
@@ -32,8 +31,13 @@ public class TimetableRepository {
         callback.onError(notImplemented()); // TODO (Member 2)
     }
 
-    /** FR-05: gaps of at least 15 min between classes on this date. Used by Members 4 and 5. */
-    public void getFreeSlots(LocalDate date, DataCallback<List<FreeSlot>> callback) {
+    /** FR-05: classes on this date, in time order. */
+    public void getSchedule(LocalDate date, DataCallback<List<TimetableSlot>> callback) {
+        callback.onError(notImplemented()); // TODO (Member 2)
+    }
+
+    /** FR-06 / FR-10 / FR-11: the next class from now (null if none today). Used by Member 4. */
+    public void getNextClass(DataCallback<TimetableSlot> callback) {
         callback.onError(notImplemented()); // TODO (Member 2)
     }
 

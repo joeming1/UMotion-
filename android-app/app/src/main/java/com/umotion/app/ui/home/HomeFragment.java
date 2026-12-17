@@ -15,8 +15,9 @@ import com.umotion.app.R;
 import com.umotion.app.databinding.FragmentHomeBinding;
 
 /**
- * FR-12 Home dashboard. Owner: Member 4.
- * TODO (Member 4): today's steps vs goal, next free slot + suggestion, challenge rank.
+ * FR-10 Home dashboard. Owner: Member 4.
+ * TODO (Member 4): weather card (rain / feels-like temperature) and next-trip card
+ *  (next class, leave time, recommended route).
  */
 public class HomeFragment extends Fragment {
 
@@ -37,8 +38,10 @@ public class HomeFragment extends Fragment {
 
         binding.btnProfile.setOnClickListener(v -> NavHostFragment.findNavController(this)
                 .navigate(R.id.action_home_to_profile));
-        binding.btnReminderSettings.setOnClickListener(v -> NavHostFragment.findNavController(this)
-                .navigate(R.id.action_home_to_reminderSettings));
+        binding.btnAlertSettings.setOnClickListener(v -> NavHostFragment.findNavController(this)
+                .navigate(R.id.action_home_to_alertSettings));
+        binding.btnImpact.setOnClickListener(v -> NavHostFragment.findNavController(this)
+                .navigate(R.id.action_home_to_impact));
     }
 
     @Override

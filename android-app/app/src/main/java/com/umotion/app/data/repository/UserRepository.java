@@ -18,7 +18,7 @@ public class UserRepository {
         callback.onError(notImplemented()); // TODO (Member 1)
     }
 
-    /** FR-01 / FR-03: create or update users/{uid}. */
+    /** FR-01 / FR-03: create or update users/{uid} (profile, preferences, home place). */
     public void saveProfile(UserProfile profile, DataCallback<Void> callback) {
         callback.onError(notImplemented()); // TODO (Member 1)
     }

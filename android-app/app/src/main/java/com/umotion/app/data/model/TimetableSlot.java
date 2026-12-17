@@ -10,7 +10,7 @@ public class TimetableSlot {
     public int dayOfWeek;      // 1 = Monday ... 7 = Sunday (java.time.DayOfWeek)
     public String startTime;   // HH:mm
     public String endTime;     // HH:mm
-    public String location;    // e.g. faculty / building
+    public String placeId;     // places/{placeId}
 
     public TimetableSlot() { }
 }
