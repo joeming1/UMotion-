@@ -1,19 +1,20 @@
 <resources>
     <string name="app_name">UMotion</string>
-    <string name="tagline">Your university. Your routine. Your movement.</string>
+    <string name="tagline">Walk UM, rain or shine.</string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
-    <string name="nav_plan">Plan</string>
-    <string name="nav_activity">Activity</string>
-    <string name="nav_suggest">Suggest</string>
-    <string name="nav_challenges">Challenges</string>
+    <string name="nav_timetable">Timetable</string>
+    <string name="nav_routes">Routes</string>
+    <string name="nav_assistant">Ask</string>
+    <string name="nav_reports">Reports</string>
 
     <!-- Screen titles -->
     <string name="title_login">Log in</string>
     <string name="title_register">Create account</string>
     <string name="title_profile">Profile</string>
-    <string name="title_reminders">Reminder settings</string>
+    <string name="title_alerts">Alert settings</string>
+    <string name="title_impact">My impact</string>
 
     <!-- Auth -->
     <string name="hint_um_email">UM email</string>
@@ -26,14 +27,16 @@
 
     <!-- Home -->
     <string name="action_profile">Profile</string>
-    <string name="action_reminder_settings">Reminder settings</string>
+    <string name="action_alert_settings">Alert settings</string>
+    <string name="action_impact">My impact</string>
 
     <!-- Placeholders (replace when the module is built) -->
-    <string name="placeholder_home">Dashboard: today\'s steps, next free slot, challenge rank (Member 4)</string>
-    <string name="placeholder_routine">Timetable and routine planner (Member 2)</string>
-    <string name="placeholder_activity">Activity tracking and history (Member 3)</string>
-    <string name="placeholder_recommendation">AI activity suggestions (Member 5)</string>
-    <string name="placeholder_challenge">Challenges, leaderboard and badges (Member 6)</string>
-    <string name="placeholder_profile">Profile, goals and preferences (Member 1)</string>
-    <string name="placeholder_reminders">Reminder settings (Member 4)</string>
+    <string name="placeholder_home">Weather now and your next trip (Member 4)</string>
+    <string name="placeholder_timetable">Weekly timetable and today\'s schedule (Member 2)</string>
+    <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
+    <string name="placeholder_assistant">Ask the AI trip assistant (Member 5)</string>
+    <string name="placeholder_reports">Report flooded or blocked routes (Member 6)</string>
+    <string name="placeholder_impact">Walking trips, km walked, trips kept dry (Member 6)</string>
+    <string name="placeholder_profile">Profile, walking preferences and home place (Member 1)</string>
+    <string name="placeholder_alerts">Rain and heat alert settings (Member 4)</string>
 </resources>

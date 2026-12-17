@@ -1,0 +1,15 @@
+{
+  "_note": "EXAMPLE VALUES ONLY. Member 3 + team: walk each route, time it, estimate how much is covered/shaded, and write the steps. Add 2 routes (fastest + most covered) for each pair of places you support.",
+  "items": [
+    {
+      "id": "kka-fsktm-fastest", "fromPlaceId": "kk-a", "toPlaceId": "fsktm", "label": "FASTEST",
+      "minutes": 10, "distanceKm": 0.8, "coveredPercent": 20, "shadedPercent": 40, "hasStairs": false,
+      "steps": ["Leave the college by the main gate", "Walk along the main road", "Enter FSKTM by the side entrance"]
+    },
+    {
+      "id": "kka-fsktm-covered", "fromPlaceId": "kk-a", "toPlaceId": "fsktm", "label": "MOST_COVERED",
+      "minutes": 14, "distanceKm": 1.0, "coveredPercent": 85, "shadedPercent": 90, "hasStairs": true,
+      "steps": ["Take the covered walkway behind the dining hall", "Go through the faculty building", "Use the stairs to FSKTM level 1"]
+    }
+  ]
+}

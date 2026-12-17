@@ -1,26 +1,27 @@
 # UMotion
 
-**Your university. Your routine. Your movement.**
+**Walk UM, rain or shine.**
 
-UMotion is an Android app that helps Universiti Malaya students build physical activity into their academic routines. It finds the free gaps in a student's lecture timetable, suggests activities at real UM locations, reminds them to move after long lecture blocks, and motivates them through inter-college challenges.
+UMotion is an Android app that helps Universiti Malaya students walk between faculties, libraries and residential colleges without getting caught in heavy rain or heat. It recommends covered and shaded walking routes based on the weather and students' timetables, warns them before the rain, and lets them report flooded or blocked paths. This cuts down on short Grab and car trips around campus.
 
 WIA2007 Mobile Application Development, Group Project (S1 2026/2027).
 
 ## SDG
 
-**SDG 3: Good Health and Well-being, Target 3.4.** Reduce premature mortality from non-communicable diseases through prevention, and promote mental health and well-being.
+**SDG 13: Climate Action, Target 13.1.** Strengthen resilience and adaptive capacity to climate-related hazards and natural disasters.
 
-UMotion supports the prevention side by encouraging regular physical activity among UM students. It is a general wellness app, not a medical tool.
+UM's campus is large and hilly, and heavy afternoon storms, flash floods and heat are common. UMotion helps students adapt their daily movement to these conditions safely. As a co-benefit, it encourages walking instead of short motorised trips.
 
 ## Key Features
 
-- **Timetable-aware planning:** enter your weekly lectures, see free slots, and plan activities into them.
-- **Activity tracking:** automatic step counting plus manual logging, with daily, weekly and monthly summaries.
-- **Movement reminders:** a nudge after 2+ hours of back-to-back lectures, or after a long inactive period.
-- **AI recommendations:** Gemini suggests activities that fit your free slot, goals and preferences, and explains why.
-- **Social challenges:** individual, faculty and **inter-residential-college** challenges, with live leaderboards and badges.
+- **Weather-aware route planner:** pick where you're going and get the best walking route: the fastest in good weather, the most covered or shaded in rain or heat.
+- **Timetable-based trips:** enter your lectures once and see how long the walk to your next class takes.
+- **Rain and heat alerts:** a reminder before your next class if rain or heat is coming, with the best leave time and route.
+- **AI trip assistant:** ask in plain language, e.g. *"15 min from my college to FSKTM, don't want to get wet"*, and get a route with a short explanation.
+- **Route problem reports:** report flooded paths, fallen trees or blocked walkways. Routes avoid them automatically, and reports expire after a few hours.
+- **My impact:** walking trips, km walked, and trips kept dry in the rain.
 
-**UM-specific:** UM email sign-up, an activity catalogue of real UM places (e.g. Tasik Varsiti, Rimba Ilmu, the Sports Centre), and challenges between residential colleges.
+**UM-specific:** the team measures real UM routes between faculties, libraries and residential colleges, including how much of each one is covered or shaded.
 
 ## Tech Stack
 
@@ -30,6 +31,7 @@ UMotion supports the prevention side by encouraging regular physical activity am
 | Login | Firebase Authentication |
 | Database | Cloud Firestore |
 | AI | Gemini via Firebase AI Logic |
+| Weather | Free weather API (e.g. Open-Meteo) |
 | Security | Firestore Security Rules, Firebase App Check |
 | Collaboration | Git & GitHub |
 
@@ -37,6 +39,7 @@ UMotion supports the prevention side by encouraging regular physical activity am
 Android app (Java / XML / MVVM)
   Fragment → ViewModel → Repository ──► Firebase Auth
                                      ├─► Cloud Firestore
+                                     ├─► Weather API
                                      └─► Firebase AI Logic ──► Gemini
 ```
 
@@ -45,42 +48,39 @@ Android app (Java / XML / MVVM)
 | # | Member | Role | Module | Also responsible for |
 |---|---|---|---|---|
 | 1 | _TBD_ | Project Leader | Authentication & Profile | Firebase setup, integration, code review |
-| 2 | _TBD_ | Developer | Routine Planner & Timetable | UI/UX design, theme, navigation |
-| 3 | _TBD_ | Database Developer | Activity Tracking | Firestore structure, Security Rules, UM activity data |
-| 4 | _TBD_ | Developer | Reminders & Home Dashboard | User survey and stakeholder contact |
-| 5 | _TBD_ | AI Developer | AI Recommendations | AI evaluation |
-| 6 | _TBD_ | Developer | Challenges & Badges | Testing lead |
+| 2 | _TBD_ | Developer | Timetable & Next Trip | UI/UX design, theme, navigation |
+| 3 | _TBD_ | Database Developer | Campus Places & Route Planner | Firestore structure, Security Rules, route data collection |
+| 4 | _TBD_ | Developer | Weather Alerts & Home | User survey and stakeholder contact |
+| 5 | _TBD_ | AI Developer | AI Trip Assistant | AI evaluation |
+| 6 | _TBD_ | Developer | Route Reports & My Impact | Testing lead |
 
 ## Functional Requirements
 
 | Module | Requirements |
 |---|---|
-| **Authentication & Profile** | FR-01 Register with a UM email · FR-02 Log in / log out with a saved session · FR-03 Edit profile, goals and preferences |
-| **Routine Planner & Timetable** | FR-04 Manage weekly lecture slots · FR-05 View free slots and plan activities into them · FR-06 Reschedule, complete or skip planned activities |
-| **Activity Tracking** | FR-07 Automatic step counting · FR-08 Manual activity logging · FR-09 History and daily/weekly/monthly summaries |
-| **Reminders & Home** | FR-10 Movement-break reminders after long lecture blocks or inactivity · FR-11 Configure, snooze and dismiss reminders · FR-12 Home dashboard (steps vs goal, next free slot, challenge rank) |
-| **AI Recommendations** | FR-13 AI-suggested activities for a free slot · FR-14 Done / skip / 👍 👎 feedback that improves later suggestions · FR-15 A short reason for each suggestion, with a basic fallback if AI is unavailable |
-| **Challenges & Badges** | FR-16 Create, join and leave challenges (open, faculty or college) · FR-17 Live individual and college leaderboards · FR-18 Automatic badges |
+| **Authentication & Profile** | FR-01 Register with a UM email · FR-02 Log in / log out with a saved session · FR-03 Edit profile, home college and walking preferences (avoid rain, heat, stairs) |
+| **Timetable & Next Trip** | FR-04 Manage weekly lecture slots, each linked to a campus place · FR-05 View today's schedule with the walking time between classes · FR-06 Plan the trip to the next class in one tap |
+| **Campus Places & Route Planner** | FR-07 Browse and search campus places · FR-08 View route options between two places (time, % covered, stairs) · FR-09 Get a recommended route based on weather, reports and preferences, with step-by-step directions |
+| **Weather Alerts & Home** | FR-10 Home shows the weather now and the next trip · FR-11 Alert before the next class when rain or heat is expected, with leave time and route · FR-12 Configure alerts (on/off, minutes before class, quiet hours) |
+| **AI Trip Assistant** | FR-13 Ask a trip question in plain language (English, BM or Manglish) · FR-14 Get the recommended route with a short AI explanation · FR-15 Fall back to a manual place picker if the AI can't help; AI answers are labelled |
+| **Route Reports & My Impact** | FR-16 Report a problem on a route (flood, fallen tree, blocked, slippery) · FR-17 See active reports on routes, confirm or clear them; reports expire after 3 hours · FR-18 View my impact: walking trips, km walked, trips kept dry |
 
 ## Non-Functional Requirements
 
-- **NFR-01 Performance:** with 50 concurrent users, main screens load within 3 seconds and AI suggestions within 8 seconds.
-- **NFR-02 Security & privacy:** users can only access their own data, enforced by Firestore Security Rules. No API keys are stored in the app, and no personal data is sent to the AI.
+- **NFR-01 Performance:** with 50 concurrent users, main screens load within 3 seconds and AI answers within 8 seconds.
+- **NFR-02 Security & privacy:** users can only access their own data, enforced by Firestore Security Rules. Reports can't be edited by others. No API keys are stored in the app, and no personal data is sent to the AI.
 
 ## Data Model (Firestore)
 
 ```text
-users/{uid}                      profile, goals, preferences, reminder settings
-  ├─ timetable/{slotId}          weekly lecture slots
-  ├─ activityLogs/{logId}        logged activities
-  ├─ dailySteps/{date}           daily step totals
-  ├─ plannedActivities/{id}      activities planned into free slots
-  ├─ recommendations/{id}        AI suggestions + feedback
-  └─ badges/{badgeId}            earned badges
-catalogue/{id}                   UM activity catalogue (read-only)
-badges/{badgeId}                 badge definitions (read-only)
-challenges/{challengeId}         challenge details
-  └─ participants/{uid}          progress for the leaderboard
+users/{uid}                      profile, walking preferences, alert settings
+  ├─ timetable/{slotId}          weekly lecture slots (linked to a place)
+  ├─ trips/{tripId}              completed walks
+  └─ assistantHistory/{id}       AI questions and answers
+places/{placeId}                 campus places + aliases (read-only)
+routes/{routeId}                 measured routes: minutes, % covered, steps (read-only)
+reports/{reportId}               route problem reports (expire after 3 h)
+  └─ confirmations/{uid}         "still there" / "cleared"
 ```
 
 ## Project Structure
@@ -88,7 +88,7 @@ challenges/{challengeId}         challenge details
 ```text
 UMotion/
 ├── android-app/   Android Studio project (open this folder)
-├── firebase/      Security Rules, rule tests, seed data
+├── firebase/      Security Rules, rule tests, seed data (places, routes)
 ├── docs/          Setup guide and project documents
 └── README.md
 ```

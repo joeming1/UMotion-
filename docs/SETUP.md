@@ -15,7 +15,7 @@
    firebase login
    cd firebase && firebase deploy --only firestore --project <project-id>
    ```
-6. Seed the UM activity catalogue (Member 3, after verifying place names and coordinates in `firebase/seed/catalogue.json`):
+6. Seed the campus places and routes (Member 3, after checking every place and measuring every route in `firebase/seed/places.json` and `firebase/seed/routes.json`):
    - Download a service-account key: Project settings → Service accounts → Generate new private key.
    - Save the key **outside the repo**. Never commit it.
    - Then run:
@@ -34,14 +34,15 @@
 | Member | Screens (`ui/…`) | Data (`data/repository/…`) |
 |---|---|---|
 | 1 | `auth/`, `profile/` | `AuthRepository`, `UserRepository` |
-| 2 | `routine/` | `TimetableRepository`, `PlanRepository` |
-| 3 | `activity/` | `ActivityRepository` (+ `firebase/seed`, `firebase/firestore.rules`) |
-| 4 | `home/`, `reminder/` | `ReminderRepository`, `MovementReminderWorker` |
-| 5 | `recommendation/` | `RecommendationRepository` |
-| 6 | `challenge/` | `ChallengeRepository`, `BadgeRepository` |
+| 2 | `timetable/` | `TimetableRepository` |
+| 3 | `routes/` | `PlaceRepository`, `RouteRepository`, `RoutePlanner` (+ `firebase/seed`, `firebase/firestore.rules`) |
+| 4 | `home/`, `alerts/` | `WeatherRepository`, `AlertRepository`, `WeatherAlertWorker` |
+| 5 | `assistant/` | `AssistantRepository` |
+| 6 | `reports/`, `impact/` | `ReportRepository`, `TripRepository` |
 
 Rules:
 - Firestore models are in `data/model/`.
+- `RoutePlanner` is plain Java, so it has unit tests in `app/src/test/` (run with `./gradlew testDebugUnitTest`).
 - Collection names are in `data/FirestorePaths.java`.
 - `ui/auth/AuthViewModel` + `LoginFragment` are the worked example of the MVVM pattern (Fragment → ViewModel → Repository → Firebase → LiveData). Copy that structure.
 - Each repository method is a stub that returns "Not implemented yet". Replace the body and keep the method signature, because other members call it. Changing a signature affects other members, so agree in the group chat first.
