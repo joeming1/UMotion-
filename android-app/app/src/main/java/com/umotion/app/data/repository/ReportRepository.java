@@ -1,15 +1,23 @@
 package com.umotion.app.data.repository;
 
+import com.google.firebase.Timestamp;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 import com.umotion.app.data.DataCallback;
+import com.umotion.app.data.FirestorePaths;
 import com.umotion.app.data.model.HazardReport;
+import com.umotion.app.data.model.ReportConfirmation;
 
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
-/**
- * Owner: Member 6. Public methods are the module's data contract: other modules call them.
- * Agree any signature change with the members who call it.
- */
 public class ReportRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -18,22 +26,89 @@ public class ReportRepository {
     /** How long a report stays active unless confirmed again. */
     public static final long REPORT_LIFETIME_HOURS = 3;
 
+    private static final Set<String> VALID_TYPES = new HashSet<>(Arrays.asList(
+            "FLOOD", "FALLEN_TREE", "BLOCKED", "SLIPPERY"
+    ));
+
+    private static final Set<String> VALID_STATUSES = new HashSet<>(Arrays.asList(
+            "STILL_THERE", "CLEARED"
+    ));
+
     /** FR-16: create a report (reporterUid = current user, expiresAt = now + 3 h). */
     public void report(HazardReport report, DataCallback<String> callback) {
-        callback.onError(notImplemented()); // TODO (Member 6)
+        String uid = getCurrentUid();
+        if (uid == null) {
+            callback.onError(new IllegalStateException("Please sign in first."));
+            return;
+        }
+        if (report == null || report.routeId == null || report.routeId.trim().isEmpty()) {
+            callback.onError(new IllegalArgumentException("Route ID is required."));
+            return;
+        }
+        if (report.type == null || !VALID_TYPES.contains(report.type)) {
+            callback.onError(new IllegalArgumentException("Invalid report type."));
+            return;
+        }
+
+        long nowMs = System.currentTimeMillis();
+        long expiresMs = nowMs + TimeUnit.HOURS.toMillis(REPORT_LIFETIME_HOURS);
+
+        report.reporterUid = uid;
+        report.createdAt = new Timestamp(new Date(nowMs));
+        report.expiresAt = new Timestamp(new Date(expiresMs));
+
+        DocumentReference ref = db.collection(FirestorePaths.REPORTS).document();
+        ref.set(report)
+                .addOnSuccessListener(unused -> callback.onSuccess(ref.getId()))
+                .addOnFailureListener(callback::onError);
     }
 
     /** FR-17: reports that have not expired. Used by RoutePlanner (Member 3) to avoid routes. */
     public void getActiveReports(DataCallback<List<HazardReport>> callback) {
-        callback.onError(notImplemented()); // TODO (Member 6)
+        Timestamp now = Timestamp.now();
+        db.collection(FirestorePaths.REPORTS)
+                .whereGreaterThan("expiresAt", now)
+                .orderBy("expiresAt", Query.Direction.ASCENDING)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    List<HazardReport> list = snapshot.toObjects(HazardReport.class);
+                    callback.onSuccess(list);
+                })
+                .addOnFailureListener(callback::onError);
     }
 
     /** FR-17: status = STILL_THERE / CLEARED (one confirmation per user). */
     public void confirm(String reportId, String status, DataCallback<Void> callback) {
-        callback.onError(notImplemented()); // TODO (Member 6)
+        String uid = getCurrentUid();
+        if (uid == null) {
+            callback.onError(new IllegalStateException("Please sign in first."));
+            return;
+        }
+        if (reportId == null || reportId.trim().isEmpty()) {
+            callback.onError(new IllegalArgumentException("Report ID is required."));
+            return;
+        }
+        if (status == null || !VALID_STATUSES.contains(status)) {
+            callback.onError(new IllegalArgumentException("Status must be STILL_THERE or CLEARED."));
+            return;
+        }
+
+        ReportConfirmation confirmation = new ReportConfirmation();
+        confirmation.uid = uid;
+        confirmation.status = status;
+        confirmation.updatedAt = Timestamp.now();
+
+        db.collection(FirestorePaths.REPORTS)
+                .document(reportId)
+                .collection(FirestorePaths.CONFIRMATIONS)
+                .document(uid)
+                .set(confirmation)
+                .addOnSuccessListener(unused -> callback.onSuccess(null))
+                .addOnFailureListener(callback::onError);
     }
 
-    private static Exception notImplemented() {
-        return new UnsupportedOperationException("Not implemented yet");
+    private String getCurrentUid() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        return user != null ? user.getUid() : null;
     }
 }
