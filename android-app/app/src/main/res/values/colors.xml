@@ -1,10 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Colours (light mode), from the tweakcn "Nature" theme:
+    https://tweakcn.com/editor/theme?theme=nature
+    Dark mode: values-night/colors.xml. In layouts use ?attr/colorPrimary etc., not these names.
+-->
 <resources>
-    <!-- Placeholder palette. Member 2 (UI lead) finalises the colour scheme. -->
-    <color name="umotion_primary">#0B6E4F</color>
+    <color name="umotion_primary">#2E7D32</color>
     <color name="umotion_on_primary">#FFFFFF</color>
-    <color name="umotion_secondary">#F2A900</color>
-    <color name="umotion_on_secondary">#1B1B1B</color>
-    <color name="umotion_background">#FAFAF7</color>
-    <color name="umotion_surface">#FFFFFF</color>
-    <color name="umotion_on_surface">#1B1B1B</color>
+    <color name="umotion_primary_container">#C8E6C9</color>
+    <color name="umotion_on_primary_container">#1B5E20</color>
+
+    <color name="umotion_secondary">#1B5E20</color>
+    <color name="umotion_on_secondary">#FFFFFF</color>
+    <color name="umotion_secondary_container">#E8F5E9</color>
+    <color name="umotion_on_secondary_container">#1B5E20</color>
+
+    <color name="umotion_error">#C62828</color>
+    <color name="umotion_on_error">#FFFFFF</color>
+    <color name="umotion_error_container">#FFDAD6</color>
+    <color name="umotion_on_error_container">#410002</color>
+
+    <color name="umotion_background">#F8F5F0</color>
+    <color name="umotion_on_background">#3E2723</color>
+    <color name="umotion_surface">#F8F5F0</color>
+    <color name="umotion_on_surface">#3E2723</color>
+    <color name="umotion_surface_variant">#F0E9E0</color>
+    <color name="umotion_on_surface_variant">#6D4C41</color>
+    <color name="umotion_surface_container_lowest">#FFFFFF</color>
+    <color name="umotion_surface_container_low">#F8F5F0</color>
+    <color name="umotion_surface_container">#F0E9E0</color>
+    <color name="umotion_surface_container_high">#E9E2D8</color>
+    <color name="umotion_surface_container_highest">#E4DBD0</color>
+    <!-- Slightly darker than Nature's border so text fields stay visible -->
+    <color name="umotion_outline">#AD9A8C</color>
+    <color name="umotion_outline_variant">#E0D6C9</color>
 </resources>
