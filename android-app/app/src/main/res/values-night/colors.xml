@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colours (dark mode), from the tweakcn "Nature" theme. Same names as values/colors.xml. -->
+<resources>
+    <color name="umotion_primary">#4CAF50</color>
+    <color name="umotion_on_primary">#0A1F0C</color>
+    <color name="umotion_primary_container">#388E3C</color>
+    <color name="umotion_on_primary_container">#F0EBE5</color>
+
+    <color name="umotion_secondary">#D7E0D6</color>
+    <color name="umotion_on_secondary">#1C2A1F</color>
+    <color name="umotion_secondary_container">#3E4A3D</color>
+    <color name="umotion_on_secondary_container">#D7E0D6</color>
+
+    <!-- Lighter red than Nature's so error text is readable on the dark background -->
+    <color name="umotion_error">#F8A49D</color>
+    <color name="umotion_on_error">#410002</color>
+    <color name="umotion_error_container">#C62828</color>
+    <color name="umotion_on_error_container">#F0EBE5</color>
+
+    <color name="umotion_background">#1C2A1F</color>
+    <color name="umotion_on_background">#F0EBE5</color>
+    <color name="umotion_surface">#1C2A1F</color>
+    <color name="umotion_on_surface">#F0EBE5</color>
+    <color name="umotion_surface_variant">#3E4A3D</color>
+    <color name="umotion_on_surface_variant">#D7CFC4</color>
+    <color name="umotion_surface_container_lowest">#152218</color>
+    <color name="umotion_surface_container_low">#2D3A2E</color>
+    <color name="umotion_surface_container">#354236</color>
+    <color name="umotion_surface_container_high">#3F4C3F</color>
+    <color name="umotion_surface_container_highest">#475447</color>
+    <color name="umotion_outline">#778477</color>
+    <color name="umotion_outline_variant">#3E4A3D</color>
+</resources>
