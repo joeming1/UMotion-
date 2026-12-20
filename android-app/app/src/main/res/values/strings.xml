@@ -196,8 +196,32 @@
 
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
-    <string name="placeholder_assistant">Ask the AI trip assistant (Member 5)</string>
     <string name="placeholder_reports">Report flooded or blocked routes (Member 6)</string>
     <string name="placeholder_impact">Walking trips, km walked, trips kept dry (Member 6)</string>
     <string name="placeholder_profile">Profile, walking preferences and home place (Member 1)</string>
+    <!-- AI trip assistant (FR-13 to FR-15). Owner: Member 5 -->
+    <string name="assistant_title">Where do you want to walk?</string>
+    <string name="assistant_subtitle">Ask in English, BM or Manglish. The route comes from the routes our team measured; the AI only reads your question and explains the choice.</string>
+    <string name="assistant_hint">e.g. KK12 to FSKTM, hujan, 10 min</string>
+    <string name="assistant_example_1">Library to FSKTM, don\'t want to get wet</string>
+    <string name="assistant_example_2">Nak pergi DTC dari FSKTM dalam 10 min</string>
+    <string name="assistant_example_3">Engineering to Main Library, panas gila</string>
+    <string name="assistant_ask">Ask</string>
+    <string name="assistant_steps">Directions</string>
+    <string name="assistant_no_steps">No step-by-step directions for this route yet.</string>
+    <string name="assistant_route_title">%1$s → %2$s</string>
+    <string name="assistant_route_stats">%1$s · %2$d min · %3$.1f km · %4$d%% covered · %5$s</string>
+    <string name="assistant_stairs">has stairs</string>
+    <string name="assistant_no_stairs">no stairs</string>
+    <string name="assistant_label_ai">✦ AI answer: please check before you go</string>
+    <string name="assistant_label_ai_template">✦ AI understood your question · standard explanation</string>
+    <string name="assistant_label_fallback">Matched without AI (AI not available)</string>
+    <string name="assistant_label_manual">Places you picked</string>
+    <string name="assistant_response_time">Answered in %1$.1f s</string>
+    <string name="assistant_need_places">I\'m not sure which places you mean. Pick them below:</string>
+    <string name="assistant_no_route">We don\'t have a measured route between %1$s and %2$s yet. Try other places.</string>
+    <string name="assistant_from">From</string>
+    <string name="assistant_to">To</string>
+    <string name="assistant_find_route">Find route</string>
+    <string name="assistant_pick_both">Choose both places first.</string>
 </resources>
