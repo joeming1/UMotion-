@@ -97,14 +97,47 @@ public class TimetableRepository {
                 .addOnFailureListener(callback::onError);
     }
 
-    /** FR-04 */
+    /** FR-04: delete one of the user's slots. Deleting a slot that no longer exists still succeeds. */
     public void deleteSlot(String slotId, DataCallback<Void> callback) {
-        callback.onError(notImplemented()); // TODO (Member 2)
+        String uid = auth.getCurrentUid();
+        if (uid == null) {
+            callback.onError(new IllegalStateException("Please sign in first."));
+            return;
+        }
+        if (slotId == null || slotId.trim().isEmpty()) {
+            callback.onError(new IllegalArgumentException("Slot is missing."));
+            return;
+        }
+
+        db.collection(FirestorePaths.USERS)
+                .document(uid)
+                .collection(FirestorePaths.TIMETABLE)
+                .document(slotId.trim())
+                .delete()
+                .addOnSuccessListener(unused -> callback.onSuccess(null))
+                .addOnFailureListener(callback::onError);
     }
 
-    /** FR-05: classes on this date, in time order. */
+    /**
+     * FR-05: classes on this date, in time order. Slots repeat weekly, so this is every slot
+     * on the date's weekday. An empty list means no classes that day.
+     */
     public void getSchedule(LocalDate date, DataCallback<List<TimetableSlot>> callback) {
-        callback.onError(notImplemented()); // TODO (Member 2)
+        if (date == null) {
+            callback.onError(new IllegalArgumentException("Date is missing."));
+            return;
+        }
+        getSlots(new DataCallback<List<TimetableSlot>>() {
+            @Override
+            public void onSuccess(List<TimetableSlot> slots) {
+                callback.onSuccess(scheduleFor(slots, date));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                callback.onError(e);
+            }
+        });
     }
 
     /**
@@ -141,6 +174,25 @@ public class TimetableRepository {
         }
         sorted.sort(WEEK_ORDER);
         return sorted;
+    }
+
+    /**
+     * The slots on {@code date}'s weekday, sorted by start time (bad start times last).
+     * Null-safe: returns an empty list if there are no slots or no date.
+     */
+    public static List<TimetableSlot> scheduleFor(@Nullable List<TimetableSlot> slots,
+                                                  @Nullable LocalDate date) {
+        List<TimetableSlot> day = new ArrayList<>();
+        if (slots == null || date == null) {
+            return day;
+        }
+        int weekday = date.getDayOfWeek().getValue();   // 1 = Monday ... 7 = Sunday
+        for (TimetableSlot slot : slots) {
+            if (slot != null && slot.dayOfWeek == weekday) {
+                day.add(slot);
+            }
+        }
+        return sortByWeek(day);   // all on one day, so this sorts by start time
     }
 
     /**
@@ -223,9 +275,5 @@ public class TimetableRepository {
         } catch (DateTimeParseException e) {
             return null;
         }
-    }
-
-    private static Exception notImplemented() {
-        return new UnsupportedOperationException("Not implemented yet");
     }
 }
