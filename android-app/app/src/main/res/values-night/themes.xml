@@ -1,9 +1,0 @@
-<resources>
-    <!-- Dark mode: Member 2 tunes these colours. -->
-    <style name="Theme.UMotion" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#7FD6B1</item>
-        <item name="colorOnPrimary">#003825</item>
-        <item name="colorSecondary">@color/umotion_secondary</item>
-        <item name="colorOnSecondary">@color/umotion_on_secondary</item>
-    </style>
-</resources>
