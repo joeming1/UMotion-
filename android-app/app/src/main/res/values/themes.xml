@@ -1,11 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App theme, based on the tweakcn "Nature" theme. Owner: Member 2.
+    Dark mode: the colours change in values-night/colors.xml.
+-->
 <resources>
     <style name="Theme.UMotion" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/umotion_primary</item>
         <item name="colorOnPrimary">@color/umotion_on_primary</item>
+        <item name="colorPrimaryContainer">@color/umotion_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/umotion_on_primary_container</item>
+
         <item name="colorSecondary">@color/umotion_secondary</item>
         <item name="colorOnSecondary">@color/umotion_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/umotion_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/umotion_on_secondary_container</item>
+
+        <item name="colorError">@color/umotion_error</item>
+        <item name="colorOnError">@color/umotion_on_error</item>
+        <item name="colorErrorContainer">@color/umotion_error_container</item>
+        <item name="colorOnErrorContainer">@color/umotion_on_error_container</item>
+
         <item name="android:colorBackground">@color/umotion_background</item>
+        <item name="colorOnBackground">@color/umotion_on_background</item>
         <item name="colorSurface">@color/umotion_surface</item>
         <item name="colorOnSurface">@color/umotion_on_surface</item>
+        <item name="colorSurfaceVariant">@color/umotion_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/umotion_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/umotion_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/umotion_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/umotion_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/umotion_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/umotion_surface_container_highest</item>
+        <item name="colorOutline">@color/umotion_outline</item>
+        <item name="colorOutlineVariant">@color/umotion_outline_variant</item>
+
+        <!-- Dark status bar icons in light mode -->
+        <item name="android:windowLightStatusBar">@bool/is_light_theme</item>
+
+        <!-- Montserrat font for the whole app -->
+        <item name="android:fontFamily">@font/montserrat</item>
+        <item name="fontFamily">@font/montserrat</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.UMotion.TitleLarge</item>
+
+        <!-- So a plain <Button> and <MaterialCardView> already use our styles -->
+        <item name="materialButtonStyle">@style/Widget.UMotion.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.UMotion.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Widget.UMotion.Card</item>
     </style>
 </resources>
