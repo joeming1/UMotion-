@@ -1,5 +1,6 @@
 package com.umotion.app.data.repository;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -59,6 +60,22 @@ public class WeatherRepository {
 
     /** "Simulate rain" switch for demos and testing (stored on the device only). */
     public static boolean simulateRain = false;
+
+    private static final String PREFS = "umotion_weather";
+    private static final String KEY_SIMULATE_RAIN = "simulate_rain";
+
+    /** Reads the saved "Simulate rain" switch into {@link #simulateRain}. Called by UMotionApp. */
+    public static void loadSimulateRain(Context context) {
+        simulateRain = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getBoolean(KEY_SIMULATE_RAIN, false);
+    }
+
+    /** Turns "Simulate rain" on or off and remembers it on this device. */
+    public static void setSimulateRain(Context context, boolean on) {
+        simulateRain = on;
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().putBoolean(KEY_SIMULATE_RAIN, on).apply();
+    }
 
     /**
      * FR-10: current and next-hour weather. Used by Members 3 (route choice), 4 and 5.

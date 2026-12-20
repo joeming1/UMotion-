@@ -61,6 +61,9 @@ public class HomeFragment extends Fragment {
             showNextClass(state);
             showTip();
         });
+
+        // Reload every time the screen is shown, e.g. after "Simulate rain" was changed.
+        viewModel.refresh();
     }
 
     private void showWeather(Resource<Weather> state) {

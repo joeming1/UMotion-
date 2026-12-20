@@ -21,10 +21,6 @@ public class HomeViewModel extends ViewModel {
     /** SUCCESS with null data means no more classes today. */
     private final MutableLiveData<Resource<TimetableSlot>> nextClass = new MutableLiveData<>();
 
-    public HomeViewModel() {
-        refresh();
-    }
-
     public LiveData<Resource<Weather>> getWeather() {
         return weather;
     }

@@ -53,6 +53,25 @@
     <string name="home_tip_hot">🥤 It\'s hot: take a shaded route and bring water.</string>
     <string name="home_tip_clear">🚶 Good time to walk.</string>
 
+    <!-- Alert settings (FR-12) -->
+    <string name="action_save">Save</string>
+    <string name="alerts_enabled_title">Rain &amp; heat alerts</string>
+    <string name="alerts_enabled_desc">Get a reminder before class when rain or heat is expected.</string>
+    <string name="alerts_minutes_title">Remind me</string>
+    <string name="alerts_minutes_desc">How long before class</string>
+    <string name="alerts_minutes_chip">%1$d min</string>
+    <string name="alerts_quiet_title">Quiet hours</string>
+    <string name="alerts_quiet_desc">No alerts during this time</string>
+    <string name="alerts_quiet_from">From %1$s</string>
+    <string name="alerts_quiet_to">To %1$s</string>
+    <string name="alerts_quiet_pick_start">Quiet hours start</string>
+    <string name="alerts_quiet_pick_end">Quiet hours end</string>
+    <string name="alerts_simulate_title">Simulate rain</string>
+    <string name="alerts_simulate_desc">For demos: the app acts as if it is raining. Only on this phone.</string>
+    <string name="alerts_saved">Alert settings saved</string>
+    <string name="alerts_loading">Loading your settings…</string>
+    <string name="alerts_notifications_denied">Notifications are off. Turn them on in phone Settings to get alerts.</string>
+
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_timetable">Weekly timetable and today\'s schedule (Member 2)</string>
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
@@ -60,5 +79,4 @@
     <string name="placeholder_reports">Report flooded or blocked routes (Member 6)</string>
     <string name="placeholder_impact">Walking trips, km walked, trips kept dry (Member 6)</string>
     <string name="placeholder_profile">Profile, walking preferences and home place (Member 1)</string>
-    <string name="placeholder_alerts">Rain and heat alert settings (Member 4)</string>
 </resources>
