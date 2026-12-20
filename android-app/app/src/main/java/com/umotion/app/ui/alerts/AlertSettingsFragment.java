@@ -85,6 +85,11 @@ public class AlertSettingsFragment extends Fragment {
                 (button, checked) -> viewModel.setSimulateRain(checked));
 
         binding.btnSave.setOnClickListener(v -> viewModel.save());
+        binding.btnCheckNow.setOnClickListener(v -> {
+            askForNotificationPermission();
+            WeatherAlertWorker.checkNow(requireContext());
+            Snackbar.make(view, R.string.alerts_check_now_started, Snackbar.LENGTH_LONG).show();
+        });
 
         viewModel.getSettings().observe(getViewLifecycleOwner(), this::showSettings);
         viewModel.getSaveState().observe(getViewLifecycleOwner(), this::showSaveState);

@@ -70,6 +70,15 @@
     <string name="alerts_simulate_desc">For demos: the app acts as if it is raining. Only on this phone.</string>
     <string name="alerts_saved">Alert settings saved</string>
     <string name="alerts_loading">Loading your settings…</string>
+    <string name="alerts_check_now">Check now</string>
+    <string name="alerts_check_now_started">Checking… you\'ll get a notification if rain or heat is expected before your next class.</string>
+    <string name="alert_channel_name">Rain &amp; heat alerts</string>
+    <string name="alert_channel_desc">Reminders before class when rain or heat is expected</string>
+    <string name="alert_notification_title_rain">🌧️ Rain expected before class</string>
+    <string name="alert_notification_title_hot">🔥 Very hot before class</string>
+    <string name="alert_notification_text">%1$s starts at %2$s. %3$s</string>
+    <string name="alert_notification_tip_rain">Take a covered route and bring an umbrella.</string>
+    <string name="alert_notification_tip_hot">Take a shaded route and bring water.</string>
     <string name="alerts_notifications_denied">Notifications are off. Turn them on in phone Settings to get alerts.</string>
 
     <!-- Placeholders (replace when the module is built) -->

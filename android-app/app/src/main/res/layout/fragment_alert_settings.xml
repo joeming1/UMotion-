@@ -182,10 +182,19 @@
         </com.google.android.material.card.MaterialCardView>
 
         <Button
-            android:id="@+id/btn_save"
+            android:id="@+id/btn_check_now"
+            style="@style/Widget.UMotion.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/alerts_check_now" />
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
             android:minHeight="@dimen/touch_target"
             android:text="@string/action_save" />
 
