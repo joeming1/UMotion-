@@ -30,22 +30,28 @@
     <string name="action_alert_settings">Alert settings</string>
     <string name="action_impact">My impact</string>
     <string name="action_refresh">Refresh</string>
+    <string name="home_section_more">More</string>
     <string name="home_weather_title">Weather on campus</string>
     <string name="home_weather_rain_now">Raining now</string>
-    <string name="home_weather_rain_soon">Rain likely in the next hour</string>
+    <string name="home_weather_rain_soon">Rain likely within the hour</string>
     <string name="home_weather_hot">Very hot outside</string>
     <string name="home_weather_clear">Good weather for walking</string>
+    <string name="home_weather_icon_rain">🌧️</string>
+    <string name="home_weather_icon_hot">🔥</string>
+    <string name="home_weather_icon_clear">⛅</string>
     <string name="home_temperature">%1$.0f°C</string>
-    <string name="home_weather_details">Feels like %1$.0f°C · %2$d%% chance of rain next hour</string>
+    <string name="home_weather_details">Feels like %1$.0f°C · Rain chance %2$d%%</string>
     <string name="home_weather_loading">Checking the weather…</string>
     <string name="home_weather_attribution">Weather data by Open-Meteo.com</string>
     <string name="home_next_class_title">Next class</string>
-    <string name="home_next_class_time">%1$s – %2$s · %3$s</string>
+    <string name="home_next_class_time">%1$s – %2$s</string>
+    <string name="home_starts_in_min">Starts in %1$d min</string>
+    <string name="home_starts_in_hours">Starts in %1$d h %2$d min</string>
     <string name="home_next_class_none">No more classes today.</string>
     <string name="home_next_class_loading">Loading your timetable…</string>
-    <string name="home_tip_rain">Rain expected: take a covered route and bring an umbrella.</string>
-    <string name="home_tip_hot">It\'s hot: take a shaded route and bring water.</string>
-    <string name="home_tip_clear">Weather looks fine for walking.</string>
+    <string name="home_tip_rain">☂️ Rain expected: take a covered route.</string>
+    <string name="home_tip_hot">🥤 It\'s hot: take a shaded route and bring water.</string>
+    <string name="home_tip_clear">🚶 Good time to walk.</string>
 
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_timetable">Weekly timetable and today\'s schedule (Member 2)</string>

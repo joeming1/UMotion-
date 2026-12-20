@@ -16,7 +16,12 @@ import com.umotion.app.R;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.TimetableSlot;
 import com.umotion.app.data.model.Weather;
+import com.umotion.app.data.repository.TimetableRepository;
 import com.umotion.app.databinding.FragmentHomeBinding;
+
+import java.time.Duration;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 
 /**
  * FR-10 Home dashboard: weather card and next-trip card. Owner: Member 4.
@@ -63,21 +68,35 @@ public class HomeFragment extends Fragment {
         binding.progressWeather.setVisibility(loading ? View.VISIBLE : View.GONE);
         binding.btnRefresh.setEnabled(!loading);
 
+        Weather weather = state.status == Resource.Status.SUCCESS ? state.data : null;
+        binding.rowTemperature.setVisibility(weather != null ? View.VISIBLE : View.GONE);
+        binding.tvWeatherDetails.setVisibility(weather != null ? View.VISIBLE : View.GONE);
         if (loading) {
             binding.tvWeatherHeadline.setText(R.string.home_weather_loading);
             return;
         }
-        if (state.status == Resource.Status.ERROR || state.data == null) {
-            binding.tvTemperature.setText("");
-            binding.tvWeatherHeadline.setText(getString(R.string.error_generic, state.message));
-            binding.tvWeatherDetails.setText("");
+        if (weather == null) {
+            binding.tvWeatherHeadline.setText(state.message);
             return;
         }
-        Weather weather = state.data;
+        binding.tvWeatherIcon.setText(icon(weather));
         binding.tvTemperature.setText(getString(R.string.home_temperature, weather.temperatureC));
         binding.tvWeatherHeadline.setText(headline(weather));
         binding.tvWeatherDetails.setText(getString(R.string.home_weather_details,
                 weather.feelsLikeC, weather.rainProbabilityNextHour));
+    }
+
+    private static boolean rainExpected(Weather weather) {
+        return weather.now == Weather.Condition.RAIN || weather.nextHour == Weather.Condition.RAIN;
+    }
+
+    @StringRes
+    private static int icon(Weather weather) {
+        if (rainExpected(weather)) {
+            return R.string.home_weather_icon_rain;
+        }
+        return weather.isBadForWalking() ? R.string.home_weather_icon_hot
+                : R.string.home_weather_icon_clear;
     }
 
     @StringRes
@@ -88,33 +107,43 @@ public class HomeFragment extends Fragment {
         if (weather.nextHour == Weather.Condition.RAIN) {
             return R.string.home_weather_rain_soon;
         }
-        if (weather.now == Weather.Condition.HOT || weather.nextHour == Weather.Condition.HOT) {
-            return R.string.home_weather_hot;
-        }
-        return R.string.home_weather_clear;
+        return weather.isBadForWalking() ? R.string.home_weather_hot : R.string.home_weather_clear;
     }
 
     private void showNextClass(Resource<TimetableSlot> state) {
+        TimetableSlot slot = state.status == Resource.Status.SUCCESS ? state.data : null;
+        binding.tvNextTime.setVisibility(slot != null ? View.VISIBLE : View.GONE);
         if (state.status == Resource.Status.LOADING) {
             binding.tvNextCourse.setText(R.string.home_next_class_loading);
-            binding.tvNextTime.setVisibility(View.GONE);
-            return;
-        }
-        if (state.status == Resource.Status.ERROR) {
-            binding.tvNextCourse.setText(getString(R.string.error_generic, state.message));
-            binding.tvNextTime.setVisibility(View.GONE);
-            return;
-        }
-        TimetableSlot slot = state.data;
-        if (slot == null) {
+        } else if (state.status == Resource.Status.ERROR) {
+            binding.tvNextCourse.setText(state.message);
+        } else if (slot == null) {
             binding.tvNextCourse.setText(R.string.home_next_class_none);
-            binding.tvNextTime.setVisibility(View.GONE);
-            return;
+        } else {
+            // The place name needs Member 3's PlaceRepository, so it is left out for now.
+            binding.tvNextCourse.setText(slot.courseCode);
+            String time = getString(R.string.home_next_class_time, slot.startTime, slot.endTime);
+            String startsIn = startsIn(slot.startTime);
+            binding.tvNextTime.setText(startsIn == null ? time : time + " · " + startsIn);
         }
-        binding.tvNextCourse.setText(slot.courseCode);
-        binding.tvNextTime.setText(getString(R.string.home_next_class_time,
-                slot.startTime, slot.endTime, slot.placeId));
-        binding.tvNextTime.setVisibility(View.VISIBLE);
+    }
+
+    /** "Starts in 45 min" / "Starts in 1 h 30 min", in campus time. Null if the time is unreadable. */
+    @Nullable
+    private String startsIn(String startTime) {
+        try {
+            LocalTime start = LocalTime.parse(startTime);
+            long minutes = Duration.between(
+                    LocalTime.now(TimetableRepository.CAMPUS_ZONE).withSecond(0).withNano(0),
+                    start).toMinutes();
+            if (minutes < 0) {
+                return null;
+            }
+            return minutes < 60 ? getString(R.string.home_starts_in_min, (int) minutes)
+                    : getString(R.string.home_starts_in_hours, (int) (minutes / 60), (int) (minutes % 60));
+        } catch (DateTimeParseException | NullPointerException e) {
+            return null;
+        }
     }
 
     /** Walking tip on the next-trip card: only when there is a class and the weather is known. */
@@ -129,7 +158,7 @@ public class HomeFragment extends Fragment {
             return;
         }
         Weather w = weather.data;
-        if (w.now == Weather.Condition.RAIN || w.nextHour == Weather.Condition.RAIN) {
+        if (rainExpected(w)) {
             binding.tvTripTip.setText(R.string.home_tip_rain);
         } else if (w.isBadForWalking()) {
             binding.tvTripTip.setText(R.string.home_tip_hot);

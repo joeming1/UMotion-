@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -9,66 +10,11 @@
         android:orientation="vertical"
         android:padding="@dimen/space_m">
 
-        <!-- FR-10 weather card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_s">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    style="@style/Widget.UMotion.Text.StatLabel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/home_weather_title" />
-
-                <TextView
-                    android:id="@+id/tv_temperature"
-                    style="@style/Widget.UMotion.Text.StatValue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs" />
-
-                <TextView
-                    android:id="@+id/tv_weather_headline"
-                    style="@style/Widget.UMotion.Text.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/home_weather_loading" />
-
-                <TextView
-                    android:id="@+id/tv_weather_details"
-                    style="@style/Widget.UMotion.Text.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_xs" />
-
-                <ProgressBar
-                    android:id="@+id/progress_weather"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
-                    android:visibility="gone" />
-
-                <TextView
-                    style="@style/Widget.UMotion.Text.Caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_s"
-                    android:text="@string/home_weather_attribution" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- FR-10 next-trip card -->
+        <!-- FR-10 next class: the most important card, so it comes first and is highlighted -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.UMotion.Card.Highlight"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_s">
+            android:layout_height="wrap_content">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -76,7 +22,7 @@
                 android:orientation="vertical">
 
                 <TextView
-                    style="@style/Widget.UMotion.Text.StatLabel"
+                    style="@style/Widget.UMotion.Text.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/home_next_class_title"
@@ -96,12 +42,13 @@
                     style="@style/Widget.UMotion.Text.Body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
                     android:textColor="?attr/colorOnPrimaryContainer"
                     android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/tv_trip_tip"
-                    style="@style/Widget.UMotion.Text.Caption"
+                    style="@style/Widget.UMotion.Text.Body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
@@ -110,39 +57,164 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <Button
-            android:id="@+id/btn_refresh"
-            style="@style/Widget.UMotion.Button.Outlined"
+        <!-- FR-10 weather -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="@dimen/touch_target"
-            android:text="@string/action_refresh" />
+            android:layout_marginTop="@dimen/space_m">
 
-        <Button
-            android:id="@+id/btn_profile"
-            style="@style/Widget.UMotion.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:minHeight="@dimen/touch_target"
-            android:text="@string/action_profile" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btn_alert_settings"
-            style="@style/Widget.UMotion.Button.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:minHeight="@dimen/touch_target"
-            android:text="@string/action_alert_settings" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btn_impact"
-            style="@style/Widget.UMotion.Button.Outlined"
+                    <TextView
+                        style="@style/Widget.UMotion.Text.Caption"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/home_weather_title" />
+
+                    <ProgressBar
+                        android:id="@+id/progress_weather"
+                        style="?android:attr/progressBarStyleSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btn_refresh"
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="@dimen/touch_target"
+                        android:layout_height="@dimen/touch_target"
+                        android:contentDescription="@string/action_refresh"
+                        android:tooltipText="@string/action_refresh"
+                        app:icon="@drawable/ic_refresh"
+                        app:iconTint="?attr/colorPrimary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/row_temperature"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_weather_icon"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_s"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/tv_temperature"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_weather_headline"
+                    style="@style/Widget.UMotion.Text.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:text="@string/home_weather_loading" />
+
+                <TextView
+                    android:id="@+id/tv_weather_details"
+                    style="@style/Widget.UMotion.Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:visibility="gone" />
+
+                <TextView
+                    style="@style/Widget.UMotion.Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/home_weather_attribution" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Shortcuts to other screens -->
+        <TextView
+            style="@style/Widget.UMotion.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:layout_marginBottom="@dimen/space_s"
+            android:text="@string/home_section_more" />
+
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_s"
-            android:minHeight="@dimen/touch_target"
-            android:text="@string/action_impact" />
+            android:layout_marginBottom="@dimen/space_m"
+            app:contentPaddingBottom="0dp"
+            app:contentPaddingTop="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/btn_profile"
+                    style="@style/Widget.UMotion.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    app:drawableEndCompat="@drawable/ic_chevron_right"
+                    app:drawableTint="?attr/colorOnSurfaceVariant"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="@dimen/space_s"
+                    android:text="@string/action_profile" />
+
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/btn_alert_settings"
+                    style="@style/Widget.UMotion.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    app:drawableEndCompat="@drawable/ic_chevron_right"
+                    app:drawableTint="?attr/colorOnSurfaceVariant"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="@dimen/space_s"
+                    android:text="@string/action_alert_settings" />
+
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/btn_impact"
+                    style="@style/Widget.UMotion.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    app:drawableEndCompat="@drawable/ic_chevron_right"
+                    app:drawableTint="?attr/colorOnSurfaceVariant"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="@dimen/space_s"
+                    android:text="@string/action_impact" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 </ScrollView>
