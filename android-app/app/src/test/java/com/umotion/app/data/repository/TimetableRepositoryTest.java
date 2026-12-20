@@ -9,12 +9,13 @@ import com.umotion.app.data.model.TimetableSlot;
 
 import org.junit.Test;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** Unit tests for TimetableRepository's pure helpers (FR-04, FR-06). Owner: Member 2. */
+/** Unit tests for TimetableRepository's pure helpers (FR-04, FR-05, FR-06). Owner: Member 2. */
 public class TimetableRepositoryTest {
 
     // 2026-12-21 is a Monday (dayOfWeek = 1).
@@ -106,6 +107,73 @@ public class TimetableRepositoryTest {
     public void sortByWeek_nullSafe() {
         assertEquals(0, TimetableRepository.sortByWeek(null).size());
         assertEquals(1, TimetableRepository.sortByWeek(Arrays.asList(null, slot("A", 1, "09:00"))).size());
+    }
+
+    // ---- scheduleFor (getSchedule, FR-05) ----
+
+    @Test
+    public void scheduleFor_onlyThatWeekday_inTimeOrder() {
+        TimetableSlot mon14 = slot("M14", 1, "14:00");
+        TimetableSlot tue9 = slot("T9", 2, "09:00");
+        TimetableSlot mon9 = slot("M9", 1, "9:00");
+        TimetableSlot mon11 = slot("M11", 1, "11:00");
+
+        List<TimetableSlot> monday = TimetableRepository.scheduleFor(
+                Arrays.asList(mon14, tue9, mon9, mon11), MONDAY_10_00.toLocalDate());
+
+        assertEquals(Arrays.asList(mon9, mon11, mon14), monday);
+    }
+
+    @Test
+    public void scheduleFor_includesClassesAlreadyOver() {
+        // Unlike pickNextClass, the day's schedule shows the whole day, not just what's left.
+        TimetableSlot morning = slot("A", 1, "08:00");
+
+        assertEquals(Collections.singletonList(morning), TimetableRepository.scheduleFor(
+                Collections.singletonList(morning), MONDAY_10_00.toLocalDate()));
+    }
+
+    @Test
+    public void scheduleFor_sunday_usesDaySeven() {
+        TimetableSlot sunday = slot("S", 7, "10:00");
+        LocalDate sundayDate = LocalDate.of(2026, 12, 27);
+
+        assertEquals(Collections.singletonList(sunday), TimetableRepository.scheduleFor(
+                Arrays.asList(slot("M", 1, "10:00"), sunday), sundayDate));
+    }
+
+    @Test
+    public void scheduleFor_sameWeekdayAnyWeek() {
+        // Slots repeat every week: a Monday two weeks later gets the same classes.
+        TimetableSlot mon = slot("M", 1, "10:00");
+        LocalDate laterMonday = LocalDate.of(2027, 1, 4);
+
+        assertEquals(Collections.singletonList(mon), TimetableRepository.scheduleFor(
+                Collections.singletonList(mon), laterMonday));
+    }
+
+    @Test
+    public void scheduleFor_noClassesThatDay_isEmpty() {
+        assertEquals(0, TimetableRepository.scheduleFor(
+                Collections.singletonList(slot("T", 2, "09:00")), MONDAY_10_00.toLocalDate()).size());
+    }
+
+    @Test
+    public void scheduleFor_badStartTimeGoesLast() {
+        TimetableSlot broken = slot("X", 1, "soon");
+        TimetableSlot ok = slot("A", 1, "15:00");
+
+        assertEquals(Arrays.asList(ok, broken), TimetableRepository.scheduleFor(
+                Arrays.asList(broken, ok), MONDAY_10_00.toLocalDate()));
+    }
+
+    @Test
+    public void scheduleFor_nullSafe() {
+        assertEquals(0, TimetableRepository.scheduleFor(null, MONDAY_10_00.toLocalDate()).size());
+        assertEquals(0, TimetableRepository.scheduleFor(
+                Collections.singletonList(slot("A", 1, "09:00")), null).size());
+        assertEquals(1, TimetableRepository.scheduleFor(
+                Arrays.asList(null, slot("A", 1, "09:00")), MONDAY_10_00.toLocalDate()).size());
     }
 
     // ---- validateSlot / normalizeTime (saveSlot) ----
