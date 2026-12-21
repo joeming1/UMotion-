@@ -7,6 +7,8 @@ import com.google.firebase.FirebaseApp;
 import com.google.firebase.appcheck.AppCheckProviderFactory;
 import com.google.firebase.appcheck.FirebaseAppCheck;
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory;
+import com.umotion.app.data.repository.WeatherRepository;
+import com.umotion.app.ui.alerts.WeatherAlertWorker;
 
 /**
  * Application entry point. Initialises Firebase once for the whole app.
@@ -20,6 +22,8 @@ public class UMotionApp extends Application {
     public void onCreate() {
         super.onCreate();
         FirebaseApp.initializeApp(this);
+        WeatherRepository.loadSimulateRain(this);
+        WeatherAlertWorker.schedule(this); // FR-11 background check (Member 4)
 
         FirebaseAppCheck appCheck = FirebaseAppCheck.getInstance();
         appCheck.installAppCheckProviderFactory(createAppCheckFactory());

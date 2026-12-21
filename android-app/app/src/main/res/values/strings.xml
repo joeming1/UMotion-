@@ -49,14 +49,63 @@
     <string name="action_profile">Profile</string>
     <string name="action_alert_settings">Alert settings</string>
     <string name="action_impact">My impact</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="home_section_more">More</string>
+    <string name="home_weather_title">Weather on campus</string>
+    <string name="home_weather_rain_now">Raining now</string>
+    <string name="home_weather_rain_soon">Rain likely within the hour</string>
+    <string name="home_weather_hot">Very hot outside</string>
+    <string name="home_weather_clear">Good weather for walking</string>
+    <string name="home_weather_icon_rain">🌧️</string>
+    <string name="home_weather_icon_hot">🔥</string>
+    <string name="home_weather_icon_clear">⛅</string>
+    <string name="home_temperature">%1$.0f°C</string>
+    <string name="home_weather_details">Feels like %1$.0f°C · Rain chance %2$d%%</string>
+    <string name="home_weather_loading">Checking the weather…</string>
+    <string name="home_weather_attribution">Weather data by Open-Meteo.com</string>
+    <string name="home_next_class_title">Next class</string>
+    <string name="home_next_class_time">%1$s – %2$s</string>
+    <string name="home_starts_in_min">Starts in %1$d min</string>
+    <string name="home_starts_in_hours">Starts in %1$d h %2$d min</string>
+    <string name="home_next_class_none">No more classes today.</string>
+    <string name="home_next_class_loading">Loading your timetable…</string>
+    <string name="home_tip_rain">☂️ Rain expected: take a covered route.</string>
+    <string name="home_tip_hot">🥤 It\'s hot: take a shaded route and bring water.</string>
+    <string name="home_tip_clear">🚶 Good time to walk.</string>
+
+    <!-- Alert settings (FR-12) -->
+    <string name="action_save">Save</string>
+    <string name="alerts_enabled_title">Rain &amp; heat alerts</string>
+    <string name="alerts_enabled_desc">Get a reminder before class when rain or heat is expected.</string>
+    <string name="alerts_minutes_title">Remind me</string>
+    <string name="alerts_minutes_desc">How long before class</string>
+    <string name="alerts_minutes_chip">%1$d min</string>
+    <string name="alerts_quiet_title">Quiet hours</string>
+    <string name="alerts_quiet_desc">No alerts during this time</string>
+    <string name="alerts_quiet_from">From %1$s</string>
+    <string name="alerts_quiet_to">To %1$s</string>
+    <string name="alerts_quiet_pick_start">Quiet hours start</string>
+    <string name="alerts_quiet_pick_end">Quiet hours end</string>
+    <string name="alerts_simulate_title">Simulate rain</string>
+    <string name="alerts_simulate_desc">For demos: the app acts as if it is raining. Only on this phone.</string>
+    <string name="alerts_saved">Alert settings saved</string>
+    <string name="alerts_loading">Loading your settings…</string>
+    <string name="alerts_check_now">Check now</string>
+    <string name="alerts_check_now_started">Checking… you\'ll get a notification if rain or heat is expected before your next class.</string>
+    <string name="alert_channel_name">Rain &amp; heat alerts</string>
+    <string name="alert_channel_desc">Reminders before class when rain or heat is expected</string>
+    <string name="alert_notification_title_rain">🌧️ Rain expected before class</string>
+    <string name="alert_notification_title_hot">🔥 Very hot before class</string>
+    <string name="alert_notification_text">%1$s starts at %2$s. %3$s</string>
+    <string name="alert_notification_tip_rain">Take a covered route and bring an umbrella.</string>
+    <string name="alert_notification_tip_hot">Take a shaded route and bring water.</string>
+    <string name="alerts_notifications_denied">Notifications are off. Turn them on in phone Settings to get alerts.</string>
 
     <!-- Placeholders (replace when the module is built) -->
-    <string name="placeholder_home">Weather now and your next trip (Member 4)</string>
     <string name="placeholder_timetable">Weekly timetable and today\'s schedule (Member 2)</string>
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
     <string name="placeholder_assistant">Ask the AI trip assistant (Member 5)</string>
     <string name="placeholder_reports">Report flooded or blocked routes (Member 6)</string>
     <string name="placeholder_impact">Walking trips, km walked, trips kept dry (Member 6)</string>
     <string name="placeholder_profile">Profile, walking preferences and home place (Member 1)</string>
-    <string name="placeholder_alerts">Rain and heat alert settings (Member 4)</string>
 </resources>
