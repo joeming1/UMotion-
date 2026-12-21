@@ -1,0 +1,125 @@
+package com.umotion.app.ui.routes;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+import com.umotion.app.data.Resource;
+import com.umotion.app.data.model.Place;
+
+import org.junit.Test;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/** Unit tests for RoutesViewModel pure helpers (FR-07 place search/aliases). */
+public class RoutesViewModelTest {
+
+    @Test
+    public void filterPlaces_emptyQuery_returnsAllPlaces() {
+        List<Place> all = Arrays.asList(
+                place("fsktm", "Faculty of Computer Science & Information Technology", Arrays.asList("FSKTM", "FCSIT")),
+                place("main-library", "Main Library", Arrays.asList("Library", "Perpustakaan Utama"))
+        );
+
+        assertEquals(2, RoutesViewModel.filterPlaces(all, "").size());
+        assertEquals(2, RoutesViewModel.filterPlaces(all, null).size());
+        assertEquals(2, RoutesViewModel.filterPlaces(all, "   ").size());
+    }
+
+    @Test
+    public void filterPlaces_matchesNameCaseInsensitively() {
+        List<Place> all = Arrays.asList(
+                place("fsktm", "Faculty of Computer Science & Information Technology", Collections.singletonList("FSKTM")),
+                place("main-library", "Main Library", Collections.singletonList("Library"))
+        );
+
+        List<Place> result = RoutesViewModel.filterPlaces(all, "library");
+        assertEquals(1, result.size());
+        assertEquals("main-library", result.get(0).id);
+    }
+
+    @Test
+    public void filterPlaces_matchesAliasCaseInsensitively() {
+        List<Place> all = Arrays.asList(
+                place("fsktm", "Faculty of Computer Science & Information Technology", Arrays.asList("FSKTM", "FCSIT")),
+                place("main-library", "Main Library", Arrays.asList("Library", "Perpustakaan Utama"))
+        );
+
+        List<Place> result = RoutesViewModel.filterPlaces(all, "fcsit");
+        assertEquals(1, result.size());
+        assertEquals("fsktm", result.get(0).id);
+    }
+
+    @Test
+    public void filterPlaces_noMatch_returnsEmptyList() {
+        List<Place> all = Collections.singletonList(
+                place("dtc", "Dewan Tunku Canselor", Collections.singletonList("DTC"))
+        );
+
+        assertTrue(RoutesViewModel.filterPlaces(all, "stadium").isEmpty());
+        assertTrue(RoutesViewModel.filterPlaces(null, "dtc").isEmpty());
+    }
+
+    @Test
+    public void placesLoadState_emptySuccess_resetsIsLoadingToFalse() {
+        RoutesViewModel.PlacesLoadState state = new RoutesViewModel.PlacesLoadState();
+        state.onStart();
+        assertTrue(state.isLoading);
+        assertEquals(Resource.Status.LOADING, state.resource.status);
+
+        state.onSuccess(Collections.emptyList());
+        assertFalse(state.isLoading);
+        assertEquals(Resource.Status.SUCCESS, state.resource.status);
+        assertNotNull(state.resource.data);
+        assertTrue(state.resource.data.isEmpty());
+    }
+
+    @Test
+    public void placesLoadState_nullSuccess_resetsIsLoadingToFalseWithEmptyList() {
+        RoutesViewModel.PlacesLoadState state = new RoutesViewModel.PlacesLoadState();
+        state.onStart();
+        assertTrue(state.isLoading);
+
+        state.onSuccess(null);
+        assertFalse(state.isLoading);
+        assertEquals(Resource.Status.SUCCESS, state.resource.status);
+        assertNotNull(state.resource.data);
+        assertTrue(state.resource.data.isEmpty());
+    }
+
+    @Test
+    public void placesLoadState_authGuardError_resetsIsLoadingToFalse() {
+        RoutesViewModel.PlacesLoadState state = new RoutesViewModel.PlacesLoadState();
+        state.onStart();
+        assertTrue(state.isLoading);
+
+        state.onError(new IllegalStateException("User must be signed in to load places."));
+        assertFalse(state.isLoading);
+        assertEquals(Resource.Status.ERROR, state.resource.status);
+        assertEquals("User must be signed in to load places.", state.resource.message);
+    }
+
+    @Test
+    public void placesLoadState_nullError_resetsIsLoadingWithFallbackMessage() {
+        RoutesViewModel.PlacesLoadState state = new RoutesViewModel.PlacesLoadState();
+        state.onStart();
+        assertTrue(state.isLoading);
+
+        state.onError(null);
+        assertFalse(state.isLoading);
+        assertEquals(Resource.Status.ERROR, state.resource.status);
+        assertNotNull(state.resource.message);
+        assertFalse(state.resource.message.trim().isEmpty());
+    }
+
+    private static Place place(String id, String name, List<String> aliases) {
+        Place p = new Place();
+        p.id = id;
+        p.name = name;
+        p.aliases = aliases;
+        return p;
+    }
+}
