@@ -47,12 +47,12 @@ Android app (Java / XML / MVVM)
 
 | # | Member | Role | Module | Also responsible for |
 |---|---|---|---|---|
-| 1 | _TBD_ | Project Leader | Authentication & Profile | Firebase setup, integration, code review |
-| 2 | _TBD_ | Developer | Timetable & Next Trip | UI/UX design, theme, navigation |
-| 3 | _TBD_ | Database Developer | Campus Places & Route Planner | Firestore structure, Security Rules, route data collection |
-| 4 | _TBD_ | Developer | Weather Alerts & Home | User survey and stakeholder contact |
-| 5 | _TBD_ | AI Developer | AI Trip Assistant | AI evaluation |
-| 6 | _TBD_ | Developer | Route Reports & My Impact | Testing lead |
+| 1 | Lai Joe Ming | Project Leader | Authentication & Profile | Firebase setup, integration, code review |
+| 2 | Ang Ying En| Developer | Timetable & Next Trip | UI/UX design, theme, navigation |
+| 3 | Ng Yoo Zheng | Database Developer | Campus Places & Route Planner | Firestore structure, Security Rules, route data collection |
+| 4 | Khoo Jun Xi | Developer | Weather Alerts & Home | User survey and stakeholder contact |
+| 5 | Wong Zi Xin | AI Developer | AI Trip Assistant | AI evaluation |
+| 6 | Ho Hann Yi | Developer | Route Reports & My Impact | Testing lead |
 
 ## Functional Requirements
 
