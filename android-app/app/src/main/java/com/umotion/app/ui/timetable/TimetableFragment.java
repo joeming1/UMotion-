@@ -14,14 +14,17 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.umotion.app.R;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.TimetableSlot;
+import com.umotion.app.data.repository.TimetableRepository;
 import com.umotion.app.databinding.FragmentTimetableBinding;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
  * FR-04 to FR-06 timetable, today's schedule, plan trip to next class. Owner: Member 2.
- * Done: the weekly list and the add/edit/delete form (FR-04, see SlotFormSheet).
- * TODO (Member 2): today's schedule and next-class card, "Plan trip" button.
+ * Done: the weekly list and the add/edit/delete form (FR-04, see SlotFormSheet),
+ * today's schedule with walking times (FR-05).
+ * TODO (Member 2): next-class card, "Plan trip" button.
  */
 public class TimetableFragment extends Fragment {
 
@@ -50,6 +53,8 @@ public class TimetableFragment extends Fragment {
         binding.fabAdd.setOnClickListener(v -> openForm(null));
         binding.buttonRetry.setOnClickListener(v -> viewModel.loadAll());
         viewModel.getSlots().observe(getViewLifecycleOwner(), this::showSlots);
+        viewModel.getTodaySchedule().observe(getViewLifecycleOwner(), today -> showRows());
+        viewModel.getWalkMinutes().observe(getViewLifecycleOwner(), walks -> showRows());
 
         // Load once. After a rotation the ViewModel still has the data, so don't reload.
         if (viewModel.getSlots().getValue() == null) {
@@ -76,7 +81,7 @@ public class TimetableFragment extends Fragment {
                 if (result.data == null || result.data.isEmpty()) {
                     showMessage(getString(R.string.timetable_empty), false);
                 } else {
-                    adapter.submitSlots(result.data);
+                    showRows();
                     show(binding.listSlots);
                 }
                 break;
@@ -84,6 +89,19 @@ public class TimetableFragment extends Fragment {
                 showMessage(result.message, true);
                 break;
         }
+    }
+
+    /** Fills the list with today's classes and the weekly timetable, once both are loaded. */
+    private void showRows() {
+        Resource<List<TimetableSlot>> week = viewModel.getSlots().getValue();
+        Resource<List<TimetableSlot>> today = viewModel.getTodaySchedule().getValue();
+        if (week == null || week.status != Resource.Status.SUCCESS
+                || today == null || today.status != Resource.Status.SUCCESS) {
+            return;
+        }
+        int dayOfWeek = LocalDate.now(TimetableRepository.CAMPUS_ZONE).getDayOfWeek().getValue();
+        adapter.submitRows(TimetableRow.buildScreen(
+                dayOfWeek, today.data, week.data, viewModel.getWalkMinutes().getValue()));
     }
 
     private void showMessage(@Nullable String message, boolean canRetry) {
@@ -97,6 +115,12 @@ public class TimetableFragment extends Fragment {
         binding.listSlots.setVisibility(visible == binding.listSlots ? View.VISIBLE : View.GONE);
         binding.progress.setVisibility(visible == binding.progress ? View.VISIBLE : View.GONE);
         binding.groupMessage.setVisibility(visible == binding.groupMessage ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        viewModel.refreshToday();   // the day may have changed while the app was in the background
     }
 
     @Override

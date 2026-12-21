@@ -8,10 +8,15 @@ import androidx.lifecycle.ViewModel;
 import com.umotion.app.data.DataCallback;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.TimetableSlot;
+import com.umotion.app.data.model.Route;
+import com.umotion.app.data.repository.RouteRepository;
 import com.umotion.app.data.repository.TimetableRepository;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Holds UI state for TimetableFragment and talks only to repositories. Owner: Member 2.
@@ -21,11 +26,14 @@ import java.util.List;
 public class TimetableViewModel extends ViewModel {
 
     private final TimetableRepository repository = new TimetableRepository();
+    private final RouteRepository routeRepository = new RouteRepository();
 
     private final MutableLiveData<Resource<List<TimetableSlot>>> slots = new MutableLiveData<>();
     private final MutableLiveData<Resource<List<TimetableSlot>>> todaySchedule = new MutableLiveData<>();
     private final MutableLiveData<Resource<TimetableSlot>> nextClass = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> saveResult = new MutableLiveData<>();
+    private final MutableLiveData<Map<String, Long>> walkMinutes =
+            new MutableLiveData<>(Collections.emptyMap());
 
     /** FR-04: every weekly slot, Monday first, then by start time. */
     public LiveData<Resource<List<TimetableSlot>>> getSlots() {
@@ -43,6 +51,14 @@ public class TimetableViewModel extends ViewModel {
     }
 
     /**
+     * FR-05: walking minutes between today's classes, by {@link WalkTimes#key}. Never null.
+     * It fills in as answers arrive. A pair with no route, or whose lookup failed, is left out.
+     */
+    public LiveData<Map<String, Long>> getWalkMinutes() {
+        return walkMinutes;
+    }
+
+    /**
      * Result of the last save or delete. SUCCESS = close the form / show "Saved";
      * ERROR = keep the form open and show the message. Call {@link #clearSaveResult()}
      * once the Fragment has handled it, so it isn't handled again after a screen rotation.
@@ -57,9 +73,38 @@ public class TimetableViewModel extends ViewModel {
         todaySchedule.setValue(Resource.loading());
         nextClass.setValue(Resource.loading());
 
-        repository.getSlots(into(slots));
-        repository.getSchedule(LocalDate.now(TimetableRepository.CAMPUS_ZONE), into(todaySchedule));
-        repository.getNextClass(into(nextClass));
+        // One read is enough: today's schedule and the next class come from the same slots.
+        repository.getSlots(new DataCallback<List<TimetableSlot>>() {
+            @Override
+            public void onSuccess(List<TimetableSlot> data) {
+                slots.setValue(Resource.success(data));
+                refreshToday();
+            }
+
+            @Override
+            public void onError(Exception e) {
+                String message = messageOf(e);
+                slots.setValue(Resource.error(message));
+                todaySchedule.setValue(Resource.error(message));
+                nextClass.setValue(Resource.error(message));
+            }
+        });
+    }
+
+    /**
+     * Works out today's schedule and the next class again from the loaded slots, without reading
+     * Firestore. Call it when the screen comes back: the time, or even the day, may have changed.
+     */
+    public void refreshToday() {
+        Resource<List<TimetableSlot>> loaded = slots.getValue();
+        if (loaded == null || loaded.status != Resource.Status.SUCCESS) {
+            return;
+        }
+        LocalDateTime now = LocalDateTime.now(TimetableRepository.CAMPUS_ZONE);
+        List<TimetableSlot> today = TimetableRepository.scheduleFor(loaded.data, now.toLocalDate());
+        todaySchedule.setValue(Resource.success(today));
+        nextClass.setValue(Resource.success(TimetableRepository.pickNextClass(loaded.data, now)));
+        loadWalks(today);
     }
 
     /** FR-04: add (slot.id == null) or update a slot, then reload on success. */
@@ -81,19 +126,32 @@ public class TimetableViewModel extends ViewModel {
 
     // ---- helpers ----
 
-    /** A callback that puts the repository's answer into the given LiveData. */
-    private static <T> DataCallback<T> into(MutableLiveData<Resource<T>> target) {
-        return new DataCallback<T>() {
-            @Override
-            public void onSuccess(T data) {
-                target.setValue(Resource.success(data));
+    /** Looks up the walk between each class and the one after it, unless it is already known. */
+    private void loadWalks(List<TimetableSlot> today) {
+        for (int i = 1; i < today.size(); i++) {
+            String from = today.get(i - 1).placeId;
+            String to = today.get(i).placeId;
+            if (from == null || to == null || from.equals(to)
+                    || walkMinutes.getValue().containsKey(WalkTimes.key(from, to))) {
+                continue;
             }
+            routeRepository.getRoutesBetween(from, to, new DataCallback<List<Route>>() {
+                @Override
+                public void onSuccess(List<Route> routes) {
+                    Long minutes = WalkTimes.shortestMinutes(routes);
+                    if (minutes != null) {
+                        Map<String, Long> updated = new HashMap<>(walkMinutes.getValue());
+                        updated.put(WalkTimes.key(from, to), minutes);
+                        walkMinutes.setValue(updated);
+                    }
+                }
 
-            @Override
-            public void onError(Exception e) {
-                target.setValue(Resource.error(messageOf(e)));
-            }
-        };
+                @Override
+                public void onError(Exception e) {
+                    // The walking time is extra: today's classes are still shown without it.
+                }
+            });
+        }
     }
 
     /** Reports the save/delete result, and reloads everything if it worked. */

@@ -103,6 +103,11 @@
 
     <!-- Timetable (Member 2) -->
     <string name="timetable_empty">No classes yet. Tap + to add your first one.</string>
+    <string name="timetable_today">Today · %1$s</string>
+    <string name="timetable_today_none">No classes today.</string>
+    <string name="timetable_every_week">Every week</string>
+    <string name="timetable_walk_minutes">%1$d min walk to the next class</string>
+    <string name="timetable_walk_same_place">Next class is in the same place</string>
     <string name="timetable_time_range">%1$s – %2$s</string>
     <string name="action_retry">Retry</string>
     <string name="timetable_add">Add class</string>

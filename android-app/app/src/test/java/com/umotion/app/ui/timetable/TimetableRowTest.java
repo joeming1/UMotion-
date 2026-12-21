@@ -1,5 +1,6 @@
 package com.umotion.app.ui.timetable;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -9,6 +10,7 @@ import com.umotion.app.data.model.TimetableSlot;
 import org.junit.Test;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 /** Unit tests for TimetableRow.build (weekly list rows). Owner: Member 2. */
@@ -50,6 +52,52 @@ public class TimetableRowTest {
 
         assertEquals(2, rows.size());
         assertDay(rows.get(0), 2);
+    }
+
+    @Test
+    public void screen_showsTodayWithWalksThenTheWeek() {
+        TimetableSlot first = slot(1, "09:00", "fsktm");
+        TimetableSlot second = slot(1, "11:00", "dtc");
+        TimetableSlot third = slot(1, "14:00", "dtc");
+        TimetableSlot fourth = slot(1, "16:00", "engineering");
+        List<TimetableSlot> today = Arrays.asList(first, second, third, fourth);
+
+        List<TimetableRow> rows = TimetableRow.buildScreen(1, today, today,
+                Collections.singletonMap(WalkTimes.key("fsktm", "dtc"), 7L));
+
+        assertTypes(rows, TimetableRow.TYPE_TODAY,
+                TimetableRow.TYPE_SLOT, TimetableRow.TYPE_WALK,    // 7 min
+                TimetableRow.TYPE_SLOT, TimetableRow.TYPE_WALK,    // same place
+                TimetableRow.TYPE_SLOT, TimetableRow.TYPE_SLOT,    // walk not known: no row
+                TimetableRow.TYPE_WEEK, TimetableRow.TYPE_DAY,
+                TimetableRow.TYPE_SLOT, TimetableRow.TYPE_SLOT,
+                TimetableRow.TYPE_SLOT, TimetableRow.TYPE_SLOT);
+        assertEquals(7, rows.get(2).walkMinutes);
+        assertEquals(0, rows.get(4).walkMinutes);
+    }
+
+    @Test
+    public void screen_saysWhenThereAreNoClassesToday() {
+        List<TimetableRow> rows = TimetableRow.buildScreen(2, Collections.emptyList(),
+                Arrays.asList(slot(1, "09:00")), Collections.emptyMap());
+
+        assertTypes(rows, TimetableRow.TYPE_TODAY, TimetableRow.TYPE_TODAY_NONE,
+                TimetableRow.TYPE_WEEK, TimetableRow.TYPE_DAY, TimetableRow.TYPE_SLOT);
+        assertEquals(2, rows.get(0).dayOfWeek);
+    }
+
+    private static void assertTypes(List<TimetableRow> rows, int... types) {
+        int[] actual = new int[rows.size()];
+        for (int i = 0; i < actual.length; i++) {
+            actual[i] = rows.get(i).type;
+        }
+        assertArrayEquals(types, actual);
+    }
+
+    private static TimetableSlot slot(int dayOfWeek, String startTime, String placeId) {
+        TimetableSlot s = slot(dayOfWeek, startTime);
+        s.placeId = placeId;
+        return s;
     }
 
     private static void assertDay(TimetableRow row, int dayOfWeek) {
