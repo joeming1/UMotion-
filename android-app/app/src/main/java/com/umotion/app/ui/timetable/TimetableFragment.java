@@ -20,10 +20,12 @@ import java.util.List;
 
 /**
  * FR-04 to FR-06 timetable, today's schedule, plan trip to next class. Owner: Member 2.
- * Done: the weekly list (FR-04, read).
- * TODO (Member 2): add/edit/delete form, today's schedule and next-class card, "Plan trip" button.
+ * Done: the weekly list and the add/edit/delete form (FR-04, see SlotFormSheet).
+ * TODO (Member 2): today's schedule and next-class card, "Plan trip" button.
  */
 public class TimetableFragment extends Fragment {
+
+    private static final String TAG_FORM = "slotForm";
 
     private FragmentTimetableBinding binding;
     private TimetableViewModel viewModel;
@@ -41,16 +43,24 @@ public class TimetableFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(TimetableViewModel.class);
 
-        adapter = new TimetableAdapter(null);   // tap-to-edit comes with the add/edit form
+        adapter = new TimetableAdapter(this::openForm);   // tap a class to edit it
         binding.listSlots.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listSlots.setAdapter(adapter);
 
+        binding.fabAdd.setOnClickListener(v -> openForm(null));
         binding.buttonRetry.setOnClickListener(v -> viewModel.loadAll());
         viewModel.getSlots().observe(getViewLifecycleOwner(), this::showSlots);
 
         // Load once. After a rotation the ViewModel still has the data, so don't reload.
         if (viewModel.getSlots().getValue() == null) {
             viewModel.loadAll();
+        }
+    }
+
+    /** Opens the class form: empty for null, otherwise filled in for editing. */
+    private void openForm(@Nullable TimetableSlot slot) {
+        if (getChildFragmentManager().findFragmentByTag(TAG_FORM) == null) {   // ignore double taps
+            SlotFormSheet.newInstance(slot).show(getChildFragmentManager(), TAG_FORM);
         }
     }
 

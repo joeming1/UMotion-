@@ -102,9 +102,23 @@
     <string name="alerts_notifications_denied">Notifications are off. Turn them on in phone Settings to get alerts.</string>
 
     <!-- Timetable (Member 2) -->
-    <string name="timetable_empty">No classes yet. Your weekly lectures will show up here.</string>
+    <string name="timetable_empty">No classes yet. Tap + to add your first one.</string>
     <string name="timetable_time_range">%1$s – %2$s</string>
     <string name="action_retry">Retry</string>
+    <string name="timetable_add">Add class</string>
+    <string name="timetable_edit">Edit class</string>
+    <string name="hint_course_code">Course code</string>
+    <string name="hint_day">Day</string>
+    <string name="hint_start_time">Start time</string>
+    <string name="hint_end_time">End time</string>
+    <string name="hint_place">Place</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="timetable_clash_title">Classes overlap</string>
+    <string name="timetable_clash_message">This overlaps with %1$s (%2$s – %3$s) on the same day.</string>
+    <string name="action_save_anyway">Save anyway</string>
+    <string name="timetable_delete_title">Delete this class?</string>
+    <string name="timetable_delete_message">It will be removed from every week.</string>
 
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>

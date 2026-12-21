@@ -11,7 +11,10 @@
         android:clipToPadding="false"
         android:paddingStart="@dimen/space_m"
         android:paddingEnd="@dimen/space_m"
-        android:paddingBottom="@dimen/space_l"
+        android:fadeScrollbars="false"
+        android:paddingBottom="@dimen/fab_clearance"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbars="vertical"
         android:visibility="gone" />
 
     <com.google.android.material.progressindicator.CircularProgressIndicator
@@ -50,5 +53,14 @@
             android:text="@string/action_retry"
             android:visibility="gone" />
     </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/space_m"
+        android:contentDescription="@string/timetable_add"
+        android:src="@drawable/ic_add" />
 
 </FrameLayout>

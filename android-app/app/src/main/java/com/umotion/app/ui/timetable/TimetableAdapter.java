@@ -103,8 +103,8 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             binding.textCourse.setText(slot.courseCode);
             binding.textTime.setText(binding.getRoot().getContext().getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
-            // TODO (Member 2): show the place name once PlaceRepository.getPlaces() (Member 3) is ready.
-            binding.textPlace.setText(slot.placeId);
+            // TODO (Member 2): use PlaceRepository.getPlaces() once Member 3 has built it.
+            binding.textPlace.setText(TempPlaces.nameOf(slot.placeId));
 
             binding.getRoot().setOnClickListener(listener == null ? null
                     : v -> listener.onSlotClick(slot));
