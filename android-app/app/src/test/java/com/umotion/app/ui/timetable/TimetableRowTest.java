@@ -62,7 +62,7 @@ public class TimetableRowTest {
         TimetableSlot fourth = slot(1, "16:00", "engineering");
         List<TimetableSlot> today = Arrays.asList(first, second, third, fourth);
 
-        List<TimetableRow> rows = TimetableRow.buildScreen(1, today, today,
+        List<TimetableRow> rows = TimetableRow.buildScreen(null, 1, today, today,
                 Collections.singletonMap(WalkTimes.key("fsktm", "dtc"), 7L));
 
         assertTypes(rows, TimetableRow.TYPE_TODAY,
@@ -78,12 +78,23 @@ public class TimetableRowTest {
 
     @Test
     public void screen_saysWhenThereAreNoClassesToday() {
-        List<TimetableRow> rows = TimetableRow.buildScreen(2, Collections.emptyList(),
+        List<TimetableRow> rows = TimetableRow.buildScreen(null, 2, Collections.emptyList(),
                 Arrays.asList(slot(1, "09:00")), Collections.emptyMap());
 
         assertTypes(rows, TimetableRow.TYPE_TODAY, TimetableRow.TYPE_TODAY_NONE,
                 TimetableRow.TYPE_WEEK, TimetableRow.TYPE_DAY, TimetableRow.TYPE_SLOT);
         assertEquals(2, rows.get(0).dayOfWeek);
+    }
+
+    @Test
+    public void screen_startsWithTheNextClass() {
+        TimetableSlot next = slot(1, "09:00");
+        List<TimetableRow> rows = TimetableRow.buildScreen(next, 1, Arrays.asList(next),
+                Arrays.asList(next), Collections.emptyMap());
+
+        assertTypes(rows, TimetableRow.TYPE_NEXT, TimetableRow.TYPE_TODAY, TimetableRow.TYPE_SLOT,
+                TimetableRow.TYPE_WEEK, TimetableRow.TYPE_DAY, TimetableRow.TYPE_SLOT);
+        assertSame(next, rows.get(0).slot);
     }
 
     private static void assertTypes(List<TimetableRow> rows, int... types) {

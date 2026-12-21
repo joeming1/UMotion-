@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.TimetableSlot;
 
 import org.junit.Test;
 
@@ -27,6 +28,24 @@ public class WalkTimesTest {
     public void shortestMinutes_isNullWithoutRoutes() {
         assertNull(WalkTimes.shortestMinutes(null));
         assertNull(WalkTimes.shortestMinutes(Collections.emptyList()));
+    }
+
+    @Test
+    public void startPlace_isThePlaceOfTheClassBefore() {
+        TimetableSlot first = slotAt("fsktm");
+        TimetableSlot second = slotAt("dtc");
+        TimetableSlot third = slotAt("dtc");
+
+        assertNull(WalkTimes.startPlace(Arrays.asList(first, second, third), first));
+        assertEquals("fsktm", WalkTimes.startPlace(Arrays.asList(first, second, third), second));
+        assertNull(WalkTimes.startPlace(Arrays.asList(first, second, third), third));   // same place
+        assertNull(WalkTimes.startPlace(null, first));
+    }
+
+    private static TimetableSlot slotAt(String placeId) {
+        TimetableSlot slot = new TimetableSlot();
+        slot.placeId = placeId;
+        return slot;
     }
 
     private static Route route(long minutes) {

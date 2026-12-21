@@ -15,8 +15,10 @@ import com.umotion.app.data.repository.TimetableRepository;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Holds UI state for TimetableFragment and talks only to repositories. Owner: Member 2.
@@ -34,6 +36,8 @@ public class TimetableViewModel extends ViewModel {
     private final MutableLiveData<Resource<Void>> saveResult = new MutableLiveData<>();
     private final MutableLiveData<Map<String, Long>> walkMinutes =
             new MutableLiveData<>(Collections.emptyMap());
+    /** Pairs already looked up, so the refresh every minute doesn't ask Firestore again. */
+    private final Set<String> requestedWalks = new HashSet<>();
 
     /** FR-04: every weekly slot, Monday first, then by start time. */
     public LiveData<Resource<List<TimetableSlot>>> getSlots() {
@@ -69,6 +73,7 @@ public class TimetableViewModel extends ViewModel {
 
     /** Loads (or reloads) the weekly list, today's schedule and the next class. */
     public void loadAll() {
+        requestedWalks.clear();   // try again any walking times that were not found
         slots.setValue(Resource.loading());
         todaySchedule.setValue(Resource.loading());
         nextClass.setValue(Resource.loading());
@@ -93,7 +98,7 @@ public class TimetableViewModel extends ViewModel {
 
     /**
      * Works out today's schedule and the next class again from the loaded slots, without reading
-     * Firestore. Call it when the screen comes back: the time, or even the day, may have changed.
+     * Firestore. The screen calls it when it opens and every minute after that.
      */
     public void refreshToday() {
         Resource<List<TimetableSlot>> loaded = slots.getValue();
@@ -126,13 +131,13 @@ public class TimetableViewModel extends ViewModel {
 
     // ---- helpers ----
 
-    /** Looks up the walk between each class and the one after it, unless it is already known. */
+    /** Looks up the walk between each class and the one after it, unless it was already looked up. */
     private void loadWalks(List<TimetableSlot> today) {
         for (int i = 1; i < today.size(); i++) {
             String from = today.get(i - 1).placeId;
             String to = today.get(i).placeId;
             if (from == null || to == null || from.equals(to)
-                    || walkMinutes.getValue().containsKey(WalkTimes.key(from, to))) {
+                    || !requestedWalks.add(WalkTimes.key(from, to))) {
                 continue;
             }
             routeRepository.getRoutesBetween(from, to, new DataCallback<List<Route>>() {

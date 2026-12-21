@@ -1,5 +1,6 @@
 package com.umotion.app.ui.timetable;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,28 +12,35 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.umotion.app.R;
 import com.umotion.app.data.model.TimetableSlot;
+import com.umotion.app.data.repository.TimetableRepository;
 import com.umotion.app.databinding.ItemTimetableDayBinding;
+import com.umotion.app.databinding.ItemTimetableNextBinding;
 import com.umotion.app.databinding.ItemTimetableSlotBinding;
 
 import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.time.format.TextStyle;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Timetable screen: today's classes, then the weekly list. Owner: Member 2. */
+/** Timetable screen: the next class, today's classes, then the weekly list. Owner: Member 2. */
 public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
-    /** Called when the user taps a slot (used by the add/edit form). */
+    /** Called when the user taps a slot (add/edit form) or "Plan trip" on the next class. */
     public interface OnSlotClickListener {
         void onSlotClick(TimetableSlot slot);
     }
 
     private final List<TimetableRow> rows = new ArrayList<>();
     @Nullable private final OnSlotClickListener listener;
+    private final OnSlotClickListener planTripListener;
 
-    public TimetableAdapter(@Nullable OnSlotClickListener listener) {
+    public TimetableAdapter(@Nullable OnSlotClickListener listener,
+                            OnSlotClickListener planTripListener) {
         this.listener = listener;
+        this.planTripListener = planTripListener;
     }
 
     /** Replaces the list. Get the rows from {@link TimetableRow#buildScreen}. */
@@ -65,6 +73,9 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         if (viewType == TimetableRow.TYPE_WALK || viewType == TimetableRow.TYPE_TODAY_NONE) {
             return new TextHolder(inflater.inflate(R.layout.item_timetable_note, parent, false));
         }
+        if (viewType == TimetableRow.TYPE_NEXT) {
+            return new NextHolder(ItemTimetableNextBinding.inflate(inflater, parent, false));
+        }
         return new SlotHolder(ItemTimetableSlotBinding.inflate(inflater, parent, false));
     }
 
@@ -75,6 +86,8 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             ((DayHolder) holder).bind(row.dayOfWeek);
         } else if (holder instanceof SlotHolder && row.slot != null) {
             ((SlotHolder) holder).bind(row.slot);
+        } else if (holder instanceof NextHolder && row.slot != null) {
+            ((NextHolder) holder).bind(row.slot);
         } else if (holder instanceof TextHolder) {
             ((TextHolder) holder).bind(row);
         }
@@ -133,6 +146,45 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                 text.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
             }
         }
+    }
+
+    /** FR-06 next class card. */
+    class NextHolder extends RecyclerView.ViewHolder {
+        private final ItemTimetableNextBinding binding;
+
+        NextHolder(ItemTimetableNextBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+        void bind(TimetableSlot slot) {
+            Context context = binding.getRoot().getContext();
+            String startsIn = startsIn(context, slot.startTime);
+            binding.textNextLabel.setText(startsIn == null
+                    ? context.getString(R.string.timetable_next_class)
+                    : context.getString(R.string.timetable_next_class_soon, startsIn));
+            binding.textNextCourse.setText(slot.courseCode);
+            binding.textNextTime.setText(context.getString(
+                    R.string.timetable_time_range, slot.startTime, slot.endTime));
+            binding.textNextPlace.setText(TempPlaces.nameOf(slot.placeId));
+            binding.buttonPlanTrip.setOnClickListener(v -> planTripListener.onSlotClick(slot));
+        }
+    }
+
+    /** "Starts in 45 min", in campus time. Same wording as Home. Null if it can't be worked out. */
+    @Nullable
+    private static String startsIn(Context context, @Nullable String startTime) {
+        String start = TimetableRepository.normalizeTime(startTime);
+        if (start == null) {
+            return null;
+        }
+        LocalTime now = LocalTime.now(TimetableRepository.CAMPUS_ZONE).truncatedTo(ChronoUnit.MINUTES);
+        int minutes = (int) ChronoUnit.MINUTES.between(now, LocalTime.parse(start));
+        if (minutes < 0) {
+            return null;
+        }
+        return minutes < 60 ? context.getString(R.string.home_starts_in_min, minutes)
+                : context.getString(R.string.home_starts_in_hours, minutes / 60, minutes % 60);
     }
 
     class SlotHolder extends RecyclerView.ViewHolder {

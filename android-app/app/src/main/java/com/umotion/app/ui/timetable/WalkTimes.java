@@ -3,10 +3,11 @@ package com.umotion.app.ui.timetable;
 import androidx.annotation.Nullable;
 
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.TimetableSlot;
 
 import java.util.List;
 
-/** FR-05 helpers for the walking time between two classes. Plain Java, unit-tested. Owner: Member 2. */
+/** FR-05 and FR-06 helpers for walking between classes. Plain Java, unit-tested. Owner: Member 2. */
 final class WalkTimes {
 
     private WalkTimes() { }
@@ -29,5 +30,24 @@ final class WalkTimes {
             }
         }
         return shortest;
+    }
+
+    /**
+     * FR-06: where the trip to {@code next} starts: the place of the class before it today.
+     * Null if it is the first class, or if the class before is in the same place.
+     */
+    @Nullable
+    static String startPlace(@Nullable List<TimetableSlot> today, TimetableSlot next) {
+        String previousPlace = null;
+        if (today != null) {
+            for (TimetableSlot slot : today) {
+                if (slot == next) {
+                    return previousPlace == null || previousPlace.equals(next.placeId)
+                            ? null : previousPlace;
+                }
+                previousPlace = slot.placeId;
+            }
+        }
+        return null;
     }
 }

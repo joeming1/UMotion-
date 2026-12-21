@@ -1,6 +1,8 @@
 package com.umotion.app.ui.timetable;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +12,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.umotion.app.R;
 import com.umotion.app.data.Resource;
@@ -23,8 +27,7 @@ import java.util.List;
 /**
  * FR-04 to FR-06 timetable, today's schedule, plan trip to next class. Owner: Member 2.
  * Done: the weekly list and the add/edit/delete form (FR-04, see SlotFormSheet),
- * today's schedule with walking times (FR-05).
- * TODO (Member 2): next-class card, "Plan trip" button.
+ * today's schedule with walking times (FR-05), next-class card with "Plan trip" (FR-06).
  */
 public class TimetableFragment extends Fragment {
 
@@ -33,6 +36,16 @@ public class TimetableFragment extends Fragment {
     private FragmentTimetableBinding binding;
     private TimetableViewModel viewModel;
     private TimetableAdapter adapter;
+
+    /** Keeps "Starts in 45 min", the next class and today's date right while the screen is open. */
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable everyMinute = new Runnable() {
+        @Override
+        public void run() {
+            viewModel.refreshToday();
+            handler.postDelayed(this, 60_000);
+        }
+    };
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -46,7 +59,7 @@ public class TimetableFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(TimetableViewModel.class);
 
-        adapter = new TimetableAdapter(this::openForm);   // tap a class to edit it
+        adapter = new TimetableAdapter(this::openForm, this::planTrip);   // tap a class to edit it
         binding.listSlots.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listSlots.setAdapter(adapter);
 
@@ -54,6 +67,7 @@ public class TimetableFragment extends Fragment {
         binding.buttonRetry.setOnClickListener(v -> viewModel.loadAll());
         viewModel.getSlots().observe(getViewLifecycleOwner(), this::showSlots);
         viewModel.getTodaySchedule().observe(getViewLifecycleOwner(), today -> showRows());
+        viewModel.getNextClass().observe(getViewLifecycleOwner(), next -> showRows());
         viewModel.getWalkMinutes().observe(getViewLifecycleOwner(), walks -> showRows());
 
         // Load once. After a rotation the ViewModel still has the data, so don't reload.
@@ -67,6 +81,20 @@ public class TimetableFragment extends Fragment {
         if (getChildFragmentManager().findFragmentByTag(TAG_FORM) == null) {   // ignore double taps
             SlotFormSheet.newInstance(slot).show(getChildFragmentManager(), TAG_FORM);
         }
+    }
+
+    /** FR-06: opens Routes with the trip to the next class filled in. */
+    private void planTrip(TimetableSlot next) {
+        NavController navController = NavHostFragment.findNavController(this);
+        if (navController.getCurrentDestination() == null
+                || navController.getCurrentDestination().getId() != R.id.timetableFragment) {
+            return;   // already leaving this screen (double tap)
+        }
+        Resource<List<TimetableSlot>> today = viewModel.getTodaySchedule().getValue();
+        Bundle args = new Bundle();
+        args.putString("fromPlaceId", WalkTimes.startPlace(today == null ? null : today.data, next));
+        args.putString("toPlaceId", next.placeId);
+        navController.navigate(R.id.action_timetable_to_routes, args);
     }
 
     private void showSlots(@Nullable Resource<List<TimetableSlot>> result) {
@@ -99,9 +127,11 @@ public class TimetableFragment extends Fragment {
                 || today == null || today.status != Resource.Status.SUCCESS) {
             return;
         }
+        Resource<TimetableSlot> next = viewModel.getNextClass().getValue();
         int dayOfWeek = LocalDate.now(TimetableRepository.CAMPUS_ZONE).getDayOfWeek().getValue();
         adapter.submitRows(TimetableRow.buildScreen(
-                dayOfWeek, today.data, week.data, viewModel.getWalkMinutes().getValue()));
+                next == null ? null : next.data, dayOfWeek, today.data, week.data,
+                viewModel.getWalkMinutes().getValue()));
     }
 
     private void showMessage(@Nullable String message, boolean canRetry) {
@@ -120,7 +150,13 @@ public class TimetableFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
-        viewModel.refreshToday();   // the day may have changed while the app was in the background
+        everyMinute.run();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        handler.removeCallbacks(everyMinute);
     }
 
     @Override

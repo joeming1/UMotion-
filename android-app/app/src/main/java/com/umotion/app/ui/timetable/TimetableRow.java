@@ -24,11 +24,13 @@ public final class TimetableRow {
     public static final int TYPE_WALK = 4;
     /** "Every week" heading. */
     public static final int TYPE_WEEK = 5;
+    /** Next class card with "Plan trip" (FR-06). */
+    public static final int TYPE_NEXT = 6;
 
     public final int type;
     /** 1 = Monday ... 7 = Sunday. Set for days, slots and the Today heading. */
     public final int dayOfWeek;
-    /** Only for TYPE_SLOT; null for the other rows. */
+    /** Only for TYPE_SLOT and TYPE_NEXT; null for the other rows. */
     @Nullable public final TimetableSlot slot;
     /** Only for TYPE_WALK; 0 = both classes are in the same place. */
     public final long walkMinutes;
@@ -49,16 +51,21 @@ public final class TimetableRow {
     }
 
     /**
-     * The whole screen: today's classes with the walking time between them (FR-05),
+     * The whole screen: the next class (FR-06), today's classes with the walking time between them (FR-05),
      * then the weekly timetable (FR-04).
      *
+     * @param next        null = no more classes today, so no card
      * @param todayOfWeek 1 = Monday ... 7 = Sunday
      * @param walks       minutes by {@link WalkTimes#key}. A pair that isn't there gets no walk row.
      */
-    public static List<TimetableRow> buildScreen(int todayOfWeek, @Nullable List<TimetableSlot> today,
+    public static List<TimetableRow> buildScreen(@Nullable TimetableSlot next, int todayOfWeek,
+                                                 @Nullable List<TimetableSlot> today,
                                                  @Nullable List<TimetableSlot> week,
                                                  Map<String, Long> walks) {
         List<TimetableRow> rows = new ArrayList<>();
+        if (next != null) {
+            rows.add(new TimetableRow(TYPE_NEXT, next.dayOfWeek, next, 0));
+        }
         rows.add(new TimetableRow(TYPE_TODAY, todayOfWeek, null, 0));
         if (today == null || today.isEmpty()) {
             rows.add(new TimetableRow(TYPE_TODAY_NONE, todayOfWeek, null, 0));

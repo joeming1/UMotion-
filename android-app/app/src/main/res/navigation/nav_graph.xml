@@ -54,12 +54,30 @@
     <fragment
         android:id="@+id/timetableFragment"
         android:name="com.umotion.app.ui.timetable.TimetableFragment"
-        android:label="@string/nav_timetable" />
+        android:label="@string/nav_timetable">
+        <!-- FR-06 "Plan trip": pass fromPlaceId and toPlaceId (see routesFragment) -->
+        <action
+            android:id="@+id/action_timetable_to_routes"
+            app:destination="@id/routesFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/routesFragment"
         android:name="com.umotion.app.ui.routes.RoutesFragment"
-        android:label="@string/nav_routes" />
+        android:label="@string/nav_routes">
+        <!-- Set when opened from "Plan trip" on the timetable; null when opened from the tab.
+             fromPlaceId can also be null after "Plan trip": then let the user pick the start. -->
+        <argument
+            android:name="fromPlaceId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="toPlaceId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/assistantFragment"
