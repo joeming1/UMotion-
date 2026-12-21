@@ -19,6 +19,19 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/hint_display_name">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_display_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPersonName" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
             android:hint="@string/hint_um_email">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -41,6 +54,32 @@
                 android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:hint="@string/hint_faculty">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_faculty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:hint="@string/hint_residential_college">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_residential_college"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <Button
             android:id="@+id/btn_register"
             android:layout_width="match_parent"
@@ -48,8 +87,6 @@
             android:layout_marginTop="@dimen/space_l"
             android:minHeight="@dimen/touch_target"
             android:text="@string/action_register" />
-
-        <!-- TODO (Member 1): display name, faculty, residential college fields -->
 
         <ProgressBar
             android:id="@+id/progress"

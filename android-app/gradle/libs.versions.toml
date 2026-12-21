@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.3"
+agp = "9.4.0"
 googleServices = "4.6.0"
 firebaseBom = "35.3.0"
 appcompat = "1.8.0"
@@ -9,6 +9,8 @@ lifecycle = "2.11.1"
 navigation = "2.10.2"
 work = "2.12.0"
 guava = "33.8.0-android"
+credentials = "1.5.0"
+googleid = "1.1.1"
 junit = "4.13.2"
 
 [libraries]
@@ -27,6 +29,9 @@ firebase-ai = { group = "com.google.firebase", name = "firebase-ai" }
 firebase-appcheck-playintegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }
 firebase-appcheck-debug = { group = "com.google.firebase", name = "firebase-appcheck-debug" }
 guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
+credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
