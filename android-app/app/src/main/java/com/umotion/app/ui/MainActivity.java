@@ -53,11 +53,18 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
 
-        // Hide the bottom bar on login / register.
+        // Hide the bottom bar on login, register, and mandatory first-time profile setup.
         navController.addOnDestinationChangedListener((controller, destination, args) -> {
             int id = destination.getId();
-            boolean authScreen = id == R.id.loginFragment || id == R.id.registerFragment;
-            binding.bottomNav.setVisibility(authScreen ? View.GONE : View.VISIBLE);
+            boolean setupRequired = id == R.id.profileFragment
+                    && args != null && args.getBoolean("setupRequired", false);
+            boolean hideBottomNav = id == R.id.loginFragment
+                    || id == R.id.registerFragment
+                    || setupRequired;
+            binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
+            if (getSupportActionBar() != null && setupRequired) {
+                getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+            }
         });
     }
 
