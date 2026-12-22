@@ -49,12 +49,23 @@ public class LoginFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
         credentialManager = CredentialManager.create(requireContext());
 
-        // Already signed in (session persists across restarts): skip login.
+        viewModel.getProfileCompleteState().observe(getViewLifecycleOwner(), complete -> {
+            if (Boolean.TRUE.equals(complete)) {
+                goHome();
+            } else {
+                goCompleteProfile();
+            }
+        });
+
+        // Already signed in (session persists across restarts): check if profile is complete.
         if (viewModel.isSignedIn()) {
-            goHome();
+            binding.progress.setVisibility(View.VISIBLE);
+            viewModel.checkProfileComplete();
             return;
         }
 
+        binding.btnForgotPassword.setOnClickListener(v -> viewModel.resetPassword(
+                text(binding.etEmail)));
         binding.btnLogin.setOnClickListener(v -> viewModel.login(
                 text(binding.etEmail), text(binding.etPassword)));
         binding.btnGoogleLogin.setOnClickListener(v -> startGoogleSignIn(view));
@@ -66,8 +77,24 @@ public class LoginFragment extends Fragment {
             binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             binding.btnLogin.setEnabled(!loading);
             binding.btnGoogleLogin.setEnabled(!loading);
+            binding.btnForgotPassword.setEnabled(!loading);
             if (state.status == Resource.Status.SUCCESS) {
-                goHome();
+                binding.progress.setVisibility(View.VISIBLE);
+                viewModel.checkProfileComplete();
+            } else if (state.status == Resource.Status.ERROR) {
+                Snackbar.make(view, state.message == null
+                        ? getString(R.string.error_generic, "")
+                        : state.message,
+                        Snackbar.LENGTH_LONG).show();
+            }
+        });
+
+        viewModel.getResetPasswordState().observe(getViewLifecycleOwner(), state -> {
+            boolean loading = state.status == Resource.Status.LOADING;
+            binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
+            binding.btnForgotPassword.setEnabled(!loading);
+            if (state.status == Resource.Status.SUCCESS) {
+                Snackbar.make(view, R.string.msg_reset_email_sent, Snackbar.LENGTH_LONG).show();
             } else if (state.status == Resource.Status.ERROR) {
                 Snackbar.make(view, state.message == null
                         ? getString(R.string.error_generic, "")
@@ -151,6 +178,12 @@ public class LoginFragment extends Fragment {
 
     private void goHome() {
         NavHostFragment.findNavController(this).navigate(R.id.action_login_to_home);
+    }
+
+    private void goCompleteProfile() {
+        Bundle args = new Bundle();
+        args.putBoolean("setupRequired", true);
+        NavHostFragment.findNavController(this).navigate(R.id.action_login_to_profile, args);
     }
 
     private static String text(com.google.android.material.textfield.TextInputEditText field) {

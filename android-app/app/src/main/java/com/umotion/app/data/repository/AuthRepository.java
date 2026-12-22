@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
@@ -59,12 +60,13 @@ public class AuthRepository {
 
     /** FR-01: register with a UM email, send verification email, and create users/{uid}. */
     public void register(String email, String password, DataCallback<FirebaseUser> callback) {
-        register(email, password, "", "", "", callback);
+        register(email, password, "", "", "", "", callback);
     }
 
     /** FR-01: register with a UM email and initial profile details. */
-    public void register(String email, String password, String displayName, String faculty,
-                         String residentialCollege, DataCallback<FirebaseUser> callback) {
+    public void register(String email, String password, String firstName, String lastName,
+                         String faculty, String residentialCollege,
+                         DataCallback<FirebaseUser> callback) {
         if (!isUmEmail(email)) {
             callback.onError(new IllegalArgumentException(
                     "Please use a UM email (@siswa.um.edu.my or @um.edu.my)."));
@@ -79,9 +81,13 @@ public class AuthRepository {
                     }
                     user.sendEmailVerification();
 
+                    String cleanFirst = firstName == null ? "" : firstName.trim();
+                    String cleanLast = lastName == null ? "" : lastName.trim();
                     UserProfile profile = new UserProfile();
                     profile.email = user.getEmail();
-                    profile.displayName = displayName == null ? "" : displayName.trim();
+                    profile.firstName = cleanFirst;
+                    profile.lastName = cleanLast;
+                    profile.displayName = (cleanFirst + " " + cleanLast).trim();
                     profile.faculty = faculty == null ? "" : faculty.trim();
                     profile.residentialCollege = residentialCollege == null ? "" : residentialCollege.trim();
                     profile.createdAt = Timestamp.now();
@@ -134,6 +140,37 @@ public class AuthRepository {
                             })
                             .addOnFailureListener(callback::onError);
                 })
+                .addOnFailureListener(callback::onError);
+    }
+
+    public void sendPasswordResetEmail(String email, DataCallback<Void> callback) {
+        if (!isUmEmail(email)) {
+            callback.onError(new IllegalArgumentException(
+                    "Please enter a valid UM email (@siswa.um.edu.my or @um.edu.my)."));
+            return;
+        }
+        auth.sendPasswordResetEmail(email.trim())
+                .addOnSuccessListener(unused -> callback.onSuccess(null))
+                .addOnFailureListener(callback::onError);
+    }
+
+    public void changePassword(String currentPassword, String newPassword,
+                               DataCallback<Void> callback) {
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            callback.onError(new IllegalStateException("Not signed in."));
+            return;
+        }
+        if (newPassword == null || newPassword.length() < 8) {
+            callback.onError(new IllegalArgumentException(
+                    "New password must be at least 8 characters."));
+            return;
+        }
+        AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), currentPassword);
+        user.reauthenticate(credential)
+                .addOnSuccessListener(unused -> user.updatePassword(newPassword)
+                        .addOnSuccessListener(v -> callback.onSuccess(null))
+                        .addOnFailureListener(callback::onError))
                 .addOnFailureListener(callback::onError);
     }
 

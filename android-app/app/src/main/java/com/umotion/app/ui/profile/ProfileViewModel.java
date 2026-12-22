@@ -18,6 +18,8 @@ public class ProfileViewModel extends ViewModel {
 
     private final MutableLiveData<Resource<UserProfile>> profileState = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> saveState = new MutableLiveData<>();
+    private final MutableLiveData<Resource<Void>> changePasswordState = new MutableLiveData<>();
+    private final MutableLiveData<Resource<Void>> resetPasswordState = new MutableLiveData<>();
     private UserProfile currentProfile;
 
     public LiveData<Resource<UserProfile>> getProfileState() {
@@ -26,6 +28,14 @@ public class ProfileViewModel extends ViewModel {
 
     public LiveData<Resource<Void>> getSaveState() {
         return saveState;
+    }
+
+    public LiveData<Resource<Void>> getChangePasswordState() {
+        return changePasswordState;
+    }
+
+    public LiveData<Resource<Void>> getResetPasswordState() {
+        return resetPasswordState;
     }
 
     public void loadProfile() {
@@ -44,17 +54,26 @@ public class ProfileViewModel extends ViewModel {
         });
     }
 
-    public void saveProfile(String displayName, String faculty, String residentialCollege,
-                            String homePlaceId, boolean avoidRain, boolean avoidHeat,
-                            boolean avoidStairs) {
+    public void saveProfile(String firstName, String lastName, String faculty,
+            String residentialCollege, boolean avoidRain, boolean avoidHeat,
+            boolean avoidStairs) {
+        String cleanFirst = firstName == null ? "" : firstName.trim();
+        String cleanLast = lastName == null ? "" : lastName.trim();
+        if (cleanFirst.isEmpty() || cleanLast.isEmpty()) {
+            saveState.setValue(Resource.error(
+                    "Please enter both your first name and last name."));
+            return;
+        }
+
         UserProfile profile = currentProfile != null ? currentProfile : new UserProfile();
         if (profile.email == null && authRepository.getCurrentUser() != null) {
             profile.email = authRepository.getCurrentUser().getEmail();
         }
-        profile.displayName = displayName == null ? "" : displayName.trim();
+        profile.firstName = cleanFirst;
+        profile.lastName = cleanLast;
+        profile.displayName = (cleanFirst + " " + cleanLast).trim();
         profile.faculty = faculty == null ? "" : faculty.trim();
         profile.residentialCollege = residentialCollege == null ? "" : residentialCollege.trim();
-        profile.homePlaceId = homePlaceId == null ? "" : homePlaceId.trim();
         if (profile.preferences == null) {
             profile.preferences = new UserProfile.Preferences();
         }
@@ -73,6 +92,49 @@ public class ProfileViewModel extends ViewModel {
             @Override
             public void onError(Exception e) {
                 saveState.setValue(Resource.error(e.getMessage()));
+            }
+        });
+    }
+
+    public void changePassword(String currentPassword, String newPassword) {
+        if (currentPassword == null || currentPassword.isEmpty()
+                || newPassword == null || newPassword.length() < 8) {
+            changePasswordState.setValue(Resource.error(
+                    "Enter your current password and a new password (at least 8 characters)."));
+            return;
+        }
+        changePasswordState.setValue(Resource.loading());
+        authRepository.changePassword(currentPassword, newPassword, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                changePasswordState.setValue(Resource.success(null));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                changePasswordState.setValue(Resource.error(e.getMessage()));
+            }
+        });
+    }
+
+    public void sendPasswordResetEmail() {
+        String email = authRepository.getCurrentUser() == null
+                ? null
+                : authRepository.getCurrentUser().getEmail();
+        if (email == null || email.trim().isEmpty()) {
+            resetPasswordState.setValue(Resource.error("No email found for this account."));
+            return;
+        }
+        resetPasswordState.setValue(Resource.loading());
+        authRepository.sendPasswordResetEmail(email, new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                resetPasswordState.setValue(Resource.success(null));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                resetPasswordState.setValue(Resource.error(e.getMessage()));
             }
         });
     }

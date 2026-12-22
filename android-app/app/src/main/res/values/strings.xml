@@ -19,11 +19,16 @@
     <!-- Auth -->
     <string name="hint_um_email">UM email</string>
     <string name="hint_password">Password</string>
+    <string name="hint_first_name">First name</string>
+    <string name="hint_last_name">Last name</string>
     <string name="hint_display_name">Full name</string>
     <string name="hint_faculty">Faculty</string>
-    <string name="hint_residential_college">Residential college</string>
-    <string name="hint_home_place_id">Home place ID (optional)</string>
+    <string name="hint_residential_college">Residential college (optional)</string>
+    <string name="hint_current_password">Current password</string>
+    <string name="hint_new_password">New password (min 8 chars)</string>
     <string name="action_login">Log in</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="msg_reset_email_sent">Password reset email sent. Check your inbox.</string>
     <string name="action_google_login">Continue with Google</string>
     <string name="action_register">Create account</string>
     <string name="action_go_register">No account? Register</string>
@@ -36,14 +41,21 @@
     <string name="error_password_length">Password must be at least 8 characters.</string>
     <string name="error_empty_credentials">Please enter both email and password.</string>
     <string name="error_display_name_required">Please enter your full name.</string>
+    <string name="error_first_last_name_required">Please enter both your first name and last name.</string>
 
     <!-- Profile -->
+    <string name="msg_complete_profile_first">Please complete your profile (first name and last name) before continuing.</string>
     <string name="section_walking_preferences">Walking preferences</string>
     <string name="pref_avoid_rain">Avoid rain (prefer covered walkways)</string>
     <string name="pref_avoid_heat">Avoid heat (prefer shaded routes)</string>
     <string name="pref_avoid_stairs">Avoid stairs</string>
     <string name="action_save_profile">Save profile</string>
     <string name="msg_profile_saved">Profile saved.</string>
+    <string name="section_security">Password &amp; security</string>
+    <string name="action_change_password">Change password</string>
+    <string name="action_send_reset_email">Send password reset email</string>
+    <string name="msg_password_changed">Password updated.</string>
+    <string name="error_change_password_fields">Enter your current password and a new password (at least 8 characters).</string>
 
     <!-- Home -->
     <string name="action_profile">Profile</string>
