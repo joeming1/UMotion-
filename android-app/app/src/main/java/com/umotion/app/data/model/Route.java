@@ -26,6 +26,9 @@ public class Route {
 
     /** True if this route connects the two places, in either direction. */
     public boolean connects(String a, String b) {
+        if (a == null || b == null) {
+            return false;
+        }
         return (a.equals(fromPlaceId) && b.equals(toPlaceId))
                 || (a.equals(toPlaceId) && b.equals(fromPlaceId));
     }

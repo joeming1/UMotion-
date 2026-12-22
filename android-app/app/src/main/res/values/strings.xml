@@ -140,6 +140,44 @@
     <string name="timetable_delete_title">Delete this class?</string>
     <string name="timetable_delete_message">It will be removed from every week.</string>
 
+    <!-- Routes (FR-07 to FR-09) -->
+    <string name="routes_title">Plan a campus walk</string>
+    <string name="routes_search_hint">Filter places by name or alias (e.g. FSKTM, Library)</string>
+    <string name="routes_origin_hint">From</string>
+    <string name="routes_destination_hint">To</string>
+    <string name="routes_max_minutes_hint">Max walk time in min (optional)</string>
+    <string name="routes_action_swap">Swap</string>
+    <string name="routes_action_find">Find routes</string>
+    <string name="routes_action_retry">Retry</string>
+    <string name="routes_loading_places">Loading campus places…</string>
+    <string name="routes_places_empty">No campus places found yet. Seed places or tap Retry.</string>
+    <string name="routes_loading_routes">Finding the best routes…</string>
+    <string name="routes_places_count">%1$d places available</string>
+    <string name="routes_places_filtered_count">%1$d matching places</string>
+    <string name="routes_pick_origin">Select starting place</string>
+    <string name="routes_pick_destination">Select destination</string>
+    <string name="routes_no_matching_places">No places match "%1$s". Clear the filter to see all places.</string>
+    <string name="routes_error_select_both">Please select both a starting place and a destination.</string>
+    <string name="routes_error_same_place">Starting place and destination must be different.</string>
+    <string name="routes_error_invalid_minutes">Enter a valid number of minutes (1 or more).</string>
+    <string name="routes_recommended_badge">Recommended for you</string>
+    <string name="routes_reason_rain">Best covered route for rain</string>
+    <string name="routes_reason_heat">Best shaded route for hot weather</string>
+    <string name="routes_reason_clear">Fastest route</string>
+    <string name="routes_no_recommended">No route fits all conditions (active hazards or max time). Compare available options below.</string>
+    <string name="routes_section_all">All route options</string>
+    <string name="routes_empty">No routes found between these places yet.</string>
+    <string name="routes_stats">%1$d min · %2$.2f km · %3$d%% covered · %4$d%% shaded</string>
+    <string name="routes_stairs_yes">Has stairs</string>
+    <string name="routes_stairs_no">No stairs</string>
+    <string name="routes_hazard_warning">Active hazard reported (%1$s)</string>
+    <string name="routes_steps_show">Show directions (%1$d steps)</string>
+    <string name="routes_steps_hide">Hide directions</string>
+    <string name="routes_steps_empty">No step-by-step directions available.</string>
+    <string name="routes_step_line">%1$d. %2$s</string>
+    <string name="routes_label_fastest">Fastest</string>
+    <string name="routes_label_covered">Most covered</string>
+
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
     <string name="placeholder_assistant">Ask the AI trip assistant (Member 5)</string>
