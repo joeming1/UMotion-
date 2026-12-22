@@ -18,8 +18,6 @@ import com.umotion.app.databinding.FragmentRegisterBinding;
 
 /**
  * FR-01. Owner: Member 1.
- * TODO (Member 1): add display name, faculty and residential college fields,
- *  then save the users/{uid} profile through UserRepository.
  */
 public class RegisterFragment extends Fragment {
 
@@ -39,21 +37,38 @@ public class RegisterFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
         binding.btnRegister.setOnClickListener(v -> {
-            String email = binding.etEmail.getText() == null ? "" : binding.etEmail.getText().toString().trim();
-            String password = binding.etPassword.getText() == null ? "" : binding.etPassword.getText().toString();
-            viewModel.register(email, password);
+            String displayName = text(binding.etDisplayName);
+            String email = text(binding.etEmail);
+            String password = binding.etPassword.getText() == null
+                    ? "" : binding.etPassword.getText().toString();
+            String faculty = text(binding.etFaculty);
+            String college = text(binding.etResidentialCollege);
+
+            if (displayName.isEmpty()) {
+                Snackbar.make(view, R.string.error_display_name_required,
+                        Snackbar.LENGTH_LONG).show();
+                return;
+            }
+            viewModel.register(email, password, displayName, faculty, college);
         });
 
         viewModel.getAuthState().observe(getViewLifecycleOwner(), state -> {
-            binding.progress.setVisibility(
-                    state.status == Resource.Status.LOADING ? View.VISIBLE : View.GONE);
+            boolean loading = state.status == Resource.Status.LOADING;
+            binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
+            binding.btnRegister.setEnabled(!loading);
             if (state.status == Resource.Status.SUCCESS) {
                 NavHostFragment.findNavController(this).navigate(R.id.action_register_to_home);
             } else if (state.status == Resource.Status.ERROR) {
-                Snackbar.make(view, getString(R.string.error_generic, state.message),
+                Snackbar.make(view, state.message == null
+                                ? getString(R.string.error_generic, "")
+                                : state.message,
                         Snackbar.LENGTH_LONG).show();
             }
         });
+    }
+
+    private static String text(com.google.android.material.textfield.TextInputEditText field) {
+        return field.getText() == null ? "" : field.getText().toString().trim();
     }
 
     @Override

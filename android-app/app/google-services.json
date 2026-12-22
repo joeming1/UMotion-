@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1760208284",
+    "project_id": "umotion-a2667",
+    "storage_bucket": "umotion-a2667.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1760208284:android:bb2b905a89f9451dfb9459",
+        "android_client_info": {
+          "package_name": "com.umotion.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1760208284-rhop5gqs18o1s763voshch78paj6et2o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.umotion.app",
+            "certificate_hash": "347db51a1884a37ac2565084cc718f1d4744c382"
+          }
+        },
+        {
+          "client_id": "1760208284-r12vuaadfemck1h6rbhbrna673hh8c78.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD74iyVYohDjzZurSGpOxYYCzerJKzKEUQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1760208284-r12vuaadfemck1h6rbhbrna673hh8c78.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
