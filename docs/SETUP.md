@@ -1,4 +1,4 @@
-fir# UMotion: Developer Setup
+# UMotion: Developer Setup
 
 ## 1. One-time setup (Member 1)
 1. Go to https://console.firebase.google.com and create the project **UMotion**.
