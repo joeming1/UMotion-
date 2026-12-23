@@ -120,6 +120,22 @@
     <string name="hint_start_time">Start time</string>
     <string name="hint_end_time">End time</string>
     <string name="hint_place">Place</string>
+    <string name="hint_course_code_catalogue">Course code or name</string>
+    <string name="hint_catalogue_class">Class (UM timetable)</string>
+    <!-- One class of a course in the picker, e.g. "Tutorial · group 2 · Monday 08:00 – 09:00 · MM3" -->
+    <string name="catalogue_session">%1$s · %2$s %3$s – %4$s · %5$s</string>
+    <string name="catalogue_session_group">%1$s · group %2$s</string>
+    <string name="catalogue_session_groups">%1$s · groups %2$s</string>
+    <string name="catalogue_room">Room %1$s</string>
+    <string name="catalogue_room_pick_place">Room %1$s · pick its place below</string>
+    <string name="catalogue_online">Online class · pick any place below</string>
+    <string name="catalogue_type_lec">Lecture</string>
+    <string name="catalogue_type_tut">Tutorial</string>
+    <string name="catalogue_type_lab">Lab</string>
+    <string name="catalogue_type_pra">Practical</string>
+    <string name="catalogue_type_sem">Seminar</string>
+    <string name="catalogue_type_onl">Online</string>
+    <string name="catalogue_type_project">Project</string>
     <string name="action_delete">Delete</string>
     <string name="action_cancel">Cancel</string>
     <string name="timetable_clash_title">Classes overlap</string>

@@ -2,6 +2,8 @@ package com.umotion.app.ui.timetable;
 
 import androidx.annotation.Nullable;
 
+import java.util.Locale;
+
 /**
  * Temporary campus places for the class form. Owner: Member 2.
  * TODO (Member 2): delete this and use PlaceRepository.getPlaces() once Member 3 has built it.
@@ -28,6 +30,24 @@ final class TempPlaces {
     @Nullable
     static String nameOf(@Nullable String id) {
         return convert(id, IDS, NAMES);
+    }
+
+    /**
+     * TODO (Member 2): look up the room code first, once Member 3 has a room -> building list.
+     */
+    @Nullable
+    static String idForFaculty(@Nullable String faculty) {
+        if (faculty == null) {
+            return null;
+        }
+        String f = faculty.toUpperCase(Locale.ROOT);
+        if (f.contains("COMPUTER SCIENCE")) {
+            return "fsktm";
+        }
+        if (f.contains("ENGINEERING")) {
+            return "engineering";
+        }
+        return null;
     }
 
     /** The reverse of {@link #nameOf}. Unknown text is returned as it is, so editing keeps the id. */

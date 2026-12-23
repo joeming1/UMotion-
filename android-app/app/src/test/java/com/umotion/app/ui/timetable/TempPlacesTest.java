@@ -16,6 +16,15 @@ public class TempPlacesTest {
     }
 
     @Test
+    public void idForFaculty_guessesKnownFacultiesOnly() {
+        assertEquals("fsktm",
+                TempPlaces.idForFaculty("FACULTY OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY"));
+        assertEquals("engineering", TempPlaces.idForFaculty("Faculty of Engineering"));
+        assertNull(TempPlaces.idForFaculty("FACULTY OF LAW"));
+        assertNull(TempPlaces.idForFaculty(null));
+    }
+
+    @Test
     public void unknownOrMissingValue_isKept() {
         assertEquals("kk-a", TempPlaces.nameOf("kk-a"));
         assertEquals("kk-a", TempPlaces.idOf("kk-a"));
