@@ -19,11 +19,16 @@
     <!-- Auth -->
     <string name="hint_um_email">UM email</string>
     <string name="hint_password">Password</string>
+    <string name="hint_first_name">First name</string>
+    <string name="hint_last_name">Last name</string>
     <string name="hint_display_name">Full name</string>
     <string name="hint_faculty">Faculty</string>
-    <string name="hint_residential_college">Residential college</string>
-    <string name="hint_home_place_id">Home place ID (optional)</string>
+    <string name="hint_residential_college">Residential college (optional)</string>
+    <string name="hint_current_password">Current password</string>
+    <string name="hint_new_password">New password (min 8 chars)</string>
     <string name="action_login">Log in</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="msg_reset_email_sent">Password reset email sent. Check your inbox.</string>
     <string name="action_google_login">Continue with Google</string>
     <string name="action_register">Create account</string>
     <string name="action_go_register">No account? Register</string>
@@ -36,14 +41,21 @@
     <string name="error_password_length">Password must be at least 8 characters.</string>
     <string name="error_empty_credentials">Please enter both email and password.</string>
     <string name="error_display_name_required">Please enter your full name.</string>
+    <string name="error_first_last_name_required">Please enter both your first name and last name.</string>
 
     <!-- Profile -->
+    <string name="msg_complete_profile_first">Please complete your profile (first name and last name) before continuing.</string>
     <string name="section_walking_preferences">Walking preferences</string>
     <string name="pref_avoid_rain">Avoid rain (prefer covered walkways)</string>
     <string name="pref_avoid_heat">Avoid heat (prefer shaded routes)</string>
     <string name="pref_avoid_stairs">Avoid stairs</string>
     <string name="action_save_profile">Save profile</string>
     <string name="msg_profile_saved">Profile saved.</string>
+    <string name="section_security">Password &amp; security</string>
+    <string name="action_change_password">Change password</string>
+    <string name="action_send_reset_email">Send password reset email</string>
+    <string name="msg_password_changed">Password updated.</string>
+    <string name="error_change_password_fields">Enter your current password and a new password (at least 8 characters).</string>
 
     <!-- Home -->
     <string name="action_profile">Profile</string>
@@ -101,6 +113,49 @@
     <string name="alert_notification_tip_hot">Take a shaded route and bring water.</string>
     <string name="alerts_notifications_denied">Notifications are off. Turn them on in phone Settings to get alerts.</string>
 
+    <!-- Timetable (Member 2) -->
+    <string name="timetable_empty">No classes yet. Tap + to add your first one.</string>
+    <string name="timetable_next_class">Next class</string>
+    <string name="timetable_next_class_soon">Next class · %1$s</string>
+    <string name="action_plan_trip">Plan trip</string>
+    <string name="timetable_today">Today · %1$s</string>
+    <string name="timetable_today_none">No classes today.</string>
+    <string name="timetable_every_week">Every week</string>
+    <string name="timetable_walk_minutes">%1$d min walk to the next class</string>
+    <string name="timetable_walk_same_place">Next class is in the same place</string>
+    <string name="timetable_time_range">%1$s – %2$s</string>
+    <string name="action_retry">Retry</string>
+    <string name="timetable_add">Add class</string>
+    <string name="timetable_edit">Edit class</string>
+    <string name="hint_course_code">Course code</string>
+    <string name="hint_day">Day</string>
+    <string name="hint_start_time">Start time</string>
+    <string name="hint_end_time">End time</string>
+    <string name="hint_place">Place</string>
+    <string name="hint_course_code_catalogue">Course code or name</string>
+    <string name="hint_catalogue_class">Class (UM timetable)</string>
+    <!-- One class of a course in the picker, e.g. "Tutorial · group 2 · Monday 08:00 – 09:00 · MM3" -->
+    <string name="catalogue_session">%1$s · %2$s %3$s – %4$s · %5$s</string>
+    <string name="catalogue_session_group">%1$s · group %2$s</string>
+    <string name="catalogue_session_groups">%1$s · groups %2$s</string>
+    <string name="catalogue_room">Room %1$s</string>
+    <string name="catalogue_room_pick_place">Room %1$s · pick its place below</string>
+    <string name="catalogue_online">Online class · pick any place below</string>
+    <string name="catalogue_type_lec">Lecture</string>
+    <string name="catalogue_type_tut">Tutorial</string>
+    <string name="catalogue_type_lab">Lab</string>
+    <string name="catalogue_type_pra">Practical</string>
+    <string name="catalogue_type_sem">Seminar</string>
+    <string name="catalogue_type_onl">Online</string>
+    <string name="catalogue_type_project">Project</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="timetable_clash_title">Classes overlap</string>
+    <string name="timetable_clash_message">This overlaps with %1$s (%2$s – %3$s) on the same day.</string>
+    <string name="action_save_anyway">Save anyway</string>
+    <string name="timetable_delete_title">Delete this class?</string>
+    <string name="timetable_delete_message">It will be removed from every week.</string>
+
     <!-- Routes (FR-07 to FR-09) -->
     <string name="routes_title">Plan a campus walk</string>
     <string name="routes_search_hint">Filter places by name or alias (e.g. FSKTM, Library)</string>
@@ -140,7 +195,6 @@
     <string name="routes_label_covered">Most covered</string>
 
     <!-- Placeholders (replace when the module is built) -->
-    <string name="placeholder_timetable">Weekly timetable and today\'s schedule (Member 2)</string>
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
     <string name="placeholder_assistant">Ask the AI trip assistant (Member 5)</string>
     <string name="placeholder_reports">Report flooded or blocked routes (Member 6)</string>

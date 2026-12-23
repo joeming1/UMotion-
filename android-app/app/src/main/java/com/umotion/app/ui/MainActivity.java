@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -31,6 +32,10 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
 
+        // The root layout (fitsSystemWindows) already leaves room for the system bar. Without this,
+        // the bottom bar adds that space again and covers the bottom of every screen.
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav, (v, insets) -> insets);
+
         NavHostFragment navHostFragment = (NavHostFragment)
                 getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
         navController = navHostFragment.getNavController();
@@ -48,11 +53,18 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
 
-        // Hide the bottom bar on login / register.
+        // Hide the bottom bar on login, register, and mandatory first-time profile setup.
         navController.addOnDestinationChangedListener((controller, destination, args) -> {
             int id = destination.getId();
-            boolean authScreen = id == R.id.loginFragment || id == R.id.registerFragment;
-            binding.bottomNav.setVisibility(authScreen ? View.GONE : View.VISIBLE);
+            boolean setupRequired = id == R.id.profileFragment
+                    && args != null && args.getBoolean("setupRequired", false);
+            boolean hideBottomNav = id == R.id.loginFragment
+                    || id == R.id.registerFragment
+                    || setupRequired;
+            binding.bottomNav.setVisibility(hideBottomNav ? View.GONE : View.VISIBLE);
+            if (getSupportActionBar() != null && setupRequired) {
+                getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+            }
         });
     }
 

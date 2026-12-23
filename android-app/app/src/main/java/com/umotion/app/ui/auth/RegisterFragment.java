@@ -37,19 +37,20 @@ public class RegisterFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(AuthViewModel.class);
 
         binding.btnRegister.setOnClickListener(v -> {
-            String displayName = text(binding.etDisplayName);
+            String firstName = text(binding.etFirstName);
+            String lastName = text(binding.etLastName);
             String email = text(binding.etEmail);
             String password = binding.etPassword.getText() == null
                     ? "" : binding.etPassword.getText().toString();
             String faculty = text(binding.etFaculty);
             String college = text(binding.etResidentialCollege);
 
-            if (displayName.isEmpty()) {
-                Snackbar.make(view, R.string.error_display_name_required,
+            if (firstName.isEmpty() || lastName.isEmpty()) {
+                Snackbar.make(view, R.string.error_first_last_name_required,
                         Snackbar.LENGTH_LONG).show();
                 return;
             }
-            viewModel.register(email, password, displayName, faculty, college);
+            viewModel.register(email, password, firstName, lastName, faculty, college);
         });
 
         viewModel.getAuthState().observe(getViewLifecycleOwner(), state -> {
