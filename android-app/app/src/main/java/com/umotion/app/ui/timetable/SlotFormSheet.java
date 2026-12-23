@@ -1,9 +1,13 @@
 package com.umotion.app.ui.timetable;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -44,6 +48,10 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
 
     private SheetSlotFormBinding binding;
     private TimetableViewModel viewModel;
+    /** Null until it is read; then never null (maybe empty). */
+    @Nullable private CourseCatalog catalog;
+    /** The course whose classes the "Class" list shows, or null if the list is hidden. */
+    @Nullable private CourseCatalog.Course shownCourse;
 
     /** slot == null opens an empty form (add); otherwise the form is filled in (edit). */
     public static SlotFormSheet newInstance(@Nullable TimetableSlot slot) {
@@ -87,6 +95,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
 
         setUpTimeField(binding.etStart, R.string.hint_start_time, TAG_START_PICKER);
         setUpTimeField(binding.etEnd, R.string.hint_end_time, TAG_END_PICKER);
+        setUpCatalog();
         binding.buttonSave.setOnClickListener(v -> save(readForm(slotId)));
         binding.buttonDelete.setOnClickListener(v -> confirmDelete(slotId));
         viewModel.getSaveResult().observe(getViewLifecycleOwner(), this::showSaveResult);
@@ -97,7 +106,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         super.onViewStateRestored(savedInstanceState);
         // Set here, not in onViewCreated: restoring the text after a rotation would filter the lists.
         binding.dropdownDay.setSimpleItems(dayNames());
-        binding.dropdownPlace.setSimpleItems(TempPlaces.names());
+        binding.dropdownPlace.setAdapter(new WrapListAdapter(requireContext(), TempPlaces.names()));
     }
 
     private void fillIn(Bundle args) {
@@ -112,7 +121,8 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
     private TimetableSlot readForm(@Nullable String slotId) {
         TimetableSlot slot = new TimetableSlot();
         slot.id = slotId;
-        slot.courseCode = textOf(binding.etCourse);
+        // The box may show "WIA1003 · COMPUTER SYSTEM ARCHITECTURE": only the code is saved.
+        slot.courseCode = CourseCatalog.codeOf(textOf(binding.etCourse));
         slot.dayOfWeek = Arrays.asList(dayNames()).indexOf(textOf(binding.dropdownDay)) + 1; // 0 = none
         slot.startTime = textOf(binding.etStart);
         slot.endTime = textOf(binding.etEnd);
@@ -165,7 +175,154 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         }
     }
 
+    // ---- UM course catalogue: pick a course, then one of its classes, to fill in the form ----
+
+    /**
+     * Suggests courses in the course field and, for a course in the catalogue, shows its classes.
+     * Until the catalogue is read (or if it can't be), the form works by hand as before.
+     */
+    private void setUpCatalog() {
+        // inputType="none" makes the box one line; let a long class wrap onto a second line instead.
+        binding.dropdownSession.setSingleLine(false);
+        binding.dropdownSession.setMaxLines(3);
+        // A picked course is shown in full ("WIA1003 · COMPUTER SYSTEM ARCHITECTURE"), so let it wrap
+        // too. The keyboard's Enter still moves to the next box (no new lines can be typed).
+        binding.etCourse.setHorizontallyScrolling(false);
+        binding.etCourse.setMaxLines(3);
+        keepListAsWideAsBox(binding.etCourse);
+        keepListAsWideAsBox(binding.dropdownSession);
+        keepListAsWideAsBox(binding.dropdownDay);
+        keepListAsWideAsBox(binding.dropdownPlace);
+
+        binding.etCourse.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                showSessionsOf(catalog == null ? null : catalog.find(s.toString()));
+            }
+        });
+        // A course picked from the suggestions: nothing more to type, so close the keyboard,
+        // and open its list of classes straight away.
+        binding.etCourse.setOnItemClickListener((parent, v, position, id) -> {
+            InputMethodManager keyboard = requireContext().getSystemService(InputMethodManager.class);
+            if (keyboard != null) {
+                keyboard.hideSoftInputFromWindow(binding.etCourse.getWindowToken(), 0);
+            }
+            if (binding.layoutSession.getVisibility() == View.VISIBLE) {
+                binding.dropdownSession.requestFocus();
+                binding.dropdownSession.post(() -> {
+                    if (binding != null) {
+                        binding.dropdownSession.showDropDown();
+                    }
+                });
+            }
+        });
+        binding.dropdownSession.setOnItemClickListener((parent, v, position, id) -> {
+            if (shownCourse != null && position < shownCourse.sessions.size()) {
+                applySession(shownCourse, shownCourse.sessions.get(position));
+            }
+        });
+
+        // Delivered after a rotation has restored the fields, so restoring doesn't open the list.
+        CourseCatalogStore.get(requireContext()).observe(getViewLifecycleOwner(), loaded -> {
+            catalog = loaded;
+            if (loaded.size() > 0) {
+                binding.layoutCourse.setHint(R.string.hint_course_code_catalogue);
+                binding.etCourse.setAdapter(new CourseSuggestionAdapter(requireContext(), loaded));
+            }
+            CourseCatalog.Course course = loaded.find(textOf(binding.etCourse));
+            if (course != null && textOf(binding.etCourse).equalsIgnoreCase(course.code)) {
+                // Editing a saved class: show its name too, like a picked suggestion.
+                binding.etCourse.setText(course.toString(), false);
+            }
+            showSessionsOf(course);
+        });
+    }
+
+    /** Shows the "Class" list for this course, or hides it (null = not in the catalogue). */
+    private void showSessionsOf(@Nullable CourseCatalog.Course course) {
+        if (course == shownCourse) {
+            return;   // same course: keep what the user picked
+        }
+        shownCourse = course;
+        binding.dropdownSession.setText(null, false);
+        binding.layoutSession.setHelperText(null);
+        if (course == null || course.sessions.isEmpty()) {
+            binding.layoutSession.setVisibility(View.GONE);
+            return;
+        }
+        String[] labels = new String[course.sessions.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = sessionLabel(course.sessions.get(i));
+        }
+        binding.dropdownSession.setAdapter(new WrapListAdapter(requireContext(), labels));
+        binding.layoutSession.setVisibility(View.VISIBLE);
+    }
+
+    /** Fills in day, times and (if it can tell) the place from a class in the catalogue. */
+    private void applySession(CourseCatalog.Course course, CourseCatalog.Session session) {
+        binding.dropdownDay.setText(TimetableAdapter.dayName(session.dayOfWeek), false);
+        binding.etStart.setText(session.startTime);
+        binding.etEnd.setText(session.endTime);
+
+        String placeId = session.isOnline() ? null : TempPlaces.idForFaculty(course.faculty);
+        if (placeId != null) {
+            binding.dropdownPlace.setText(TempPlaces.nameOf(placeId), false);
+            binding.layoutSession.setHelperText(getString(R.string.catalogue_room, session.room));
+        } else if (session.isOnline()) {
+            binding.layoutSession.setHelperText(getString(R.string.catalogue_online));
+        } else {
+            binding.layoutSession.setHelperText(getString(R.string.catalogue_room_pick_place, session.room));
+        }
+        binding.textError.setVisibility(View.GONE);
+    }
+
+    /** e.g. "Tutorial · group 2 · Monday 08:00 – 09:00 · MM3". */
+    private String sessionLabel(CourseCatalog.Session session) {
+        String what = getString(sessionTypeName(session.type));
+        if (!session.groups.isEmpty()) {
+            int count = session.groups.split(",").length;
+            if (count == 1) {
+                what = getString(R.string.catalogue_session_group, what, session.groups);
+            } else if (count <= 3) {
+                what = getString(R.string.catalogue_session_groups, what, session.groups.replace(",", ", "));
+            }
+            // More groups (usually a lecture everyone attends): leave them out, it's just noise.
+        }
+        return getString(R.string.catalogue_session, what, TimetableAdapter.dayName(session.dayOfWeek),
+                session.startTime, session.endTime, session.room);
+    }
+
+    private static int sessionTypeName(String type) {
+        switch (type) {
+            case "LEC": return R.string.catalogue_type_lec;
+            case "TUT": return R.string.catalogue_type_tut;
+            case "LAB": return R.string.catalogue_type_lab;
+            case "PRA": return R.string.catalogue_type_pra;
+            case "SEM": return R.string.catalogue_type_sem;
+            case "ONL": return R.string.catalogue_type_onl;
+            default:    return R.string.catalogue_type_project;
+        }
+    }
+
     // ---- helpers ----
+
+    /**
+     * Otherwise the list is as wide as its longest line, and long lines run off the screen.
+     * With a fixed width, long lines wrap instead (rows use item_dropdown_wrap).
+     */
+    private static void keepListAsWideAsBox(AutoCompleteTextView field) {
+        field.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft) {
+                field.setDropDownWidth(right - left);
+            }
+        });
+    }
 
     /** Monday to Sunday, so position 0 is day 1. */
     private static String[] dayNames() {
@@ -184,7 +341,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
     private void setUpTimeField(TextView field, int titleRes, String tag) {
         field.setOnClickListener(v -> {
             if (getChildFragmentManager().findFragmentByTag(tag) != null) {
-                return;   // already open (double tap)
+                return;   // already open (double tap )
             }
             int[] time = hourAndMinute(textOf(field));
             MaterialTimePicker picker = new MaterialTimePicker.Builder()

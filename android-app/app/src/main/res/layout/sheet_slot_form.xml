@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- FR-04 add/edit class form. Delete is shown only when editing. Owner: Member 2. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -18,17 +19,43 @@
             android:text="@string/timetable_add" />
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_course"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
             android:hint="@string/hint_course_code">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <!-- Suggests UM courses as you type (code or name); any code can still be typed.
+                 The style gives it the same size as the other boxes (the theme's default is for
+                 filled boxes, which made this one too short). -->
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/et_course"
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textCapCharacters"
-                android:maxLines="1" />
+                android:completionThreshold="2"
+                android:imeOptions="actionNext"
+                android:inputType="textCapCharacters|textNoSuggestions" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Shown only for a course in the catalogue. Picking a class fills in day, times and place. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_session"
+            style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:hint="@string/hint_catalogue_class"
+            android:visibility="gone">
+
+            <!-- Not restored after a rotation: the day and times it filled in are kept anyway.
+                 Long classes wrap onto a second line, in the list and in the box (see SlotFormSheet). -->
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/dropdown_session"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:saveEnabled="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout

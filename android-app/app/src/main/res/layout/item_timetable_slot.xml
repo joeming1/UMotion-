@@ -20,10 +20,20 @@
 
         <TextView
             android:id="@+id/text_course"
+            android:textStyle="bold"
             style="@style/Widget.UMotion.Text.Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xs" />
+
+        <!-- Course name from the UM catalogue, e.g. "Introduction to Data Science". Hidden if unknown. -->
+        <TextView
+            android:id="@+id/text_course_name"
+            android:textStyle="bold"
+            style="@style/Widget.UMotion.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/text_place"

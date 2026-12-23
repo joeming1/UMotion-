@@ -20,11 +20,22 @@
 
         <TextView
             android:id="@+id/text_next_course"
+            android:textStyle="bold"
             style="@style/Widget.UMotion.Text.Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xs"
             android:textColor="?attr/colorOnPrimaryContainer" />
+
+        <!-- Course name from the UM catalogue. Hidden if unknown. -->
+        <TextView
+            android:id="@+id/text_next_course_name"
+            android:textStyle="bold"
+            style="@style/Widget.UMotion.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/colorOnPrimaryContainer"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/text_next_time"

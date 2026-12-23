@@ -34,6 +34,8 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     }
 
     private final List<TimetableRow> rows = new ArrayList<>();
+    /** For course names under the codes. Null until it is read: the cards show codes only. */
+    @Nullable private CourseCatalog catalog;
     @Nullable private final OnSlotClickListener listener;
     private final OnSlotClickListener planTripListener;
 
@@ -48,6 +50,19 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         rows.clear();
         rows.addAll(newRows);
         notifyDataSetChanged();   // the list is small (a week of lectures), so a full refresh is fine
+    }
+
+    /** Shows course names on the cards, e.g. "Introduction to Data Science" under "WIA1007". */
+    public void setCatalog(@Nullable CourseCatalog catalog) {
+        this.catalog = catalog;
+        notifyDataSetChanged();
+    }
+
+    /** The course name for a saved code, or hides the line if the code isn't in the catalogue. */
+    private void showCourseName(TextView view, @Nullable String courseCode) {
+        CourseCatalog.Course course = catalog == null ? null : catalog.find(courseCode);
+        view.setText(course == null ? null : course.displayName());
+        view.setVisibility(course == null ? View.GONE : View.VISIBLE);
     }
 
     @Override
@@ -164,6 +179,7 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
                     ? context.getString(R.string.timetable_next_class)
                     : context.getString(R.string.timetable_next_class_soon, startsIn));
             binding.textNextCourse.setText(slot.courseCode);
+            showCourseName(binding.textNextCourseName, slot.courseCode);
             binding.textNextTime.setText(context.getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
             binding.textNextPlace.setText(TempPlaces.nameOf(slot.placeId));
@@ -197,6 +213,7 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         void bind(TimetableSlot slot) {
             binding.textCourse.setText(slot.courseCode);
+            showCourseName(binding.textCourseName, slot.courseCode);
             binding.textTime.setText(binding.getRoot().getContext().getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
             // TODO (Member 2): use PlaceRepository.getPlaces() once Member 3 has built it.
