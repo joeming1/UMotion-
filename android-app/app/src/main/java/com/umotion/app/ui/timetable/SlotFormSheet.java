@@ -50,6 +50,8 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
     private TimetableViewModel viewModel;
     /** Null until it is read; then never null (maybe empty). */
     @Nullable private CourseCatalog catalog;
+    /** Empty until the campus places are loaded: the place box then holds the saved id. */
+    private CampusPlaces places = CampusPlaces.EMPTY;
     /** The course whose classes the "Class" list shows, or null if the list is hidden. */
     @Nullable private CourseCatalog.Course shownCourse;
 
@@ -96,6 +98,9 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         setUpTimeField(binding.etStart, R.string.hint_start_time, TAG_START_PICKER);
         setUpTimeField(binding.etEnd, R.string.hint_end_time, TAG_END_PICKER);
         setUpCatalog();
+        // Delivered after a rotation has restored the fields, so restoring doesn't filter the list.
+        viewModel.getPlaces().observe(getViewLifecycleOwner(), this::showPlaces);
+        viewModel.loadPlaces();   // tries again if they couldn't be loaded before
         binding.buttonSave.setOnClickListener(v -> save(readForm(slotId)));
         binding.buttonDelete.setOnClickListener(v -> confirmDelete(slotId));
         viewModel.getSaveResult().observe(getViewLifecycleOwner(), this::showSaveResult);
@@ -106,7 +111,21 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         super.onViewStateRestored(savedInstanceState);
         // Set here, not in onViewCreated: restoring the text after a rotation would filter the lists.
         binding.dropdownDay.setSimpleItems(dayNames());
-        binding.dropdownPlace.setAdapter(new WrapListAdapter(requireContext(), TempPlaces.names()));
+    }
+
+    /** Fills the place list, and shows the chosen place's name instead of its id. */
+    private void showPlaces(Resource<CampusPlaces> result) {
+        binding.layoutPlace.setHelperText(result.status == Resource.Status.LOADING
+                ? getString(R.string.timetable_places_loading) : null);
+        binding.layoutPlace.setError(result.status == Resource.Status.ERROR
+                ? getString(R.string.timetable_places_error) : null);
+        if (result.data == null) {
+            return;
+        }
+        places = result.data;
+        binding.dropdownPlace.setAdapter(new WrapListAdapter(requireContext(), places.names()));
+        String placeId = places.idOf(textOf(binding.dropdownPlace));
+        binding.dropdownPlace.setText(places.nameOf(placeId), false);
     }
 
     private void fillIn(Bundle args) {
@@ -114,7 +133,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         binding.dropdownDay.setText(TimetableAdapter.dayName(args.getInt(ARG_DAY)), false);
         binding.etStart.setText(args.getString(ARG_START));
         binding.etEnd.setText(args.getString(ARG_END));
-        binding.dropdownPlace.setText(TempPlaces.nameOf(args.getString(ARG_PLACE)), false);
+        binding.dropdownPlace.setText(places.nameOf(args.getString(ARG_PLACE)), false);
     }
 
     /** What the user entered. The repository checks it (validateSlot) before saving. */
@@ -126,7 +145,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         slot.dayOfWeek = Arrays.asList(dayNames()).indexOf(textOf(binding.dropdownDay)) + 1; // 0 = none
         slot.startTime = textOf(binding.etStart);
         slot.endTime = textOf(binding.etEnd);
-        slot.placeId = TempPlaces.idOf(textOf(binding.dropdownPlace));
+        slot.placeId = places.idOf(textOf(binding.dropdownPlace));
         return slot;
     }
 
@@ -270,9 +289,9 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         binding.etStart.setText(session.startTime);
         binding.etEnd.setText(session.endTime);
 
-        String placeId = session.isOnline() ? null : TempPlaces.idForFaculty(course.faculty);
+        String placeId = session.isOnline() ? null : places.idForFaculty(course.faculty);
         if (placeId != null) {
-            binding.dropdownPlace.setText(TempPlaces.nameOf(placeId), false);
+            binding.dropdownPlace.setText(places.nameOf(placeId), false);
             binding.layoutSession.setHelperText(getString(R.string.catalogue_room, session.room));
         } else if (session.isOnline()) {
             binding.layoutSession.setHelperText(getString(R.string.catalogue_online));

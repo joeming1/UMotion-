@@ -7,8 +7,10 @@ import androidx.lifecycle.ViewModel;
 
 import com.umotion.app.data.DataCallback;
 import com.umotion.app.data.Resource;
+import com.umotion.app.data.model.Place;
 import com.umotion.app.data.model.TimetableSlot;
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.repository.PlaceRepository;
 import com.umotion.app.data.repository.RouteRepository;
 import com.umotion.app.data.repository.TimetableRepository;
 
@@ -29,10 +31,12 @@ public class TimetableViewModel extends ViewModel {
 
     private final TimetableRepository repository = new TimetableRepository();
     private final RouteRepository routeRepository = new RouteRepository();
+    private final PlaceRepository placeRepository = new PlaceRepository();
 
     private final MutableLiveData<Resource<List<TimetableSlot>>> slots = new MutableLiveData<>();
     private final MutableLiveData<Resource<List<TimetableSlot>>> todaySchedule = new MutableLiveData<>();
     private final MutableLiveData<Resource<TimetableSlot>> nextClass = new MutableLiveData<>();
+    private final MutableLiveData<Resource<CampusPlaces>> places = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> saveResult = new MutableLiveData<>();
     private final MutableLiveData<Map<String, Long>> walkMinutes =
             new MutableLiveData<>(Collections.emptyMap());
@@ -62,6 +66,34 @@ public class TimetableViewModel extends ViewModel {
         return walkMinutes;
     }
 
+    /** Campus places for the form's list and the names on the cards. ERROR if there are none. */
+    LiveData<Resource<CampusPlaces>> getPlaces() {
+        return places;
+    }
+
+    /** Loads the campus places, unless they are already loaded or on their way. */
+    void loadPlaces() {
+        Resource<CampusPlaces> current = places.getValue();
+        if (current != null && current.status != Resource.Status.ERROR) {
+            return;
+        }
+        places.setValue(Resource.loading());
+        placeRepository.getPlaces(new DataCallback<List<Place>>() {
+            @Override
+            public void onSuccess(List<Place> data) {
+                CampusPlaces loaded = new CampusPlaces(data);
+                places.setValue(loaded.isEmpty()
+                        ? Resource.error("No campus places found.")
+                        : Resource.success(loaded));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                places.setValue(Resource.error(messageOf(e)));
+            }
+        });
+    }
+
     /**
      * Result of the last save or delete. SUCCESS = close the form / show "Saved";
      * ERROR = keep the form open and show the message. Call {@link #clearSaveResult()}
@@ -73,6 +105,7 @@ public class TimetableViewModel extends ViewModel {
 
     /** Loads (or reloads) the weekly list, today's schedule and the next class. */
     public void loadAll() {
+        loadPlaces();
         requestedWalks.clear();   // try again any walking times that were not found
         slots.setValue(Resource.loading());
         todaySchedule.setValue(Resource.loading());

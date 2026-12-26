@@ -69,12 +69,20 @@ public class TimetableFragment extends Fragment {
         viewModel.getTodaySchedule().observe(getViewLifecycleOwner(), today -> showRows());
         viewModel.getNextClass().observe(getViewLifecycleOwner(), next -> showRows());
         viewModel.getWalkMinutes().observe(getViewLifecycleOwner(), walks -> showRows());
+        viewModel.getPlaces().observe(getViewLifecycleOwner(), this::showPlaceNames);
         // Course names under the codes on the cards, once the UM catalogue is read.
         CourseCatalogStore.get(requireContext()).observe(getViewLifecycleOwner(), adapter::setCatalog);
 
         // Load once. After a rotation the ViewModel still has the data, so don't reload.
         if (viewModel.getSlots().getValue() == null) {
             viewModel.loadAll();
+        }
+    }
+
+    /** Place names on the cards. If they can't be loaded, the cards show the saved ids instead. */
+    private void showPlaceNames(Resource<CampusPlaces> places) {
+        if (places.status != Resource.Status.LOADING) {
+            adapter.setPlaces(places.data == null ? CampusPlaces.EMPTY : places.data);
         }
     }
 

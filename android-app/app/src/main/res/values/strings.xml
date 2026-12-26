@@ -132,6 +132,8 @@
     <string name="hint_start_time">Start time</string>
     <string name="hint_end_time">End time</string>
     <string name="hint_place">Place</string>
+    <string name="timetable_places_loading">Loading campus places…</string>
+    <string name="timetable_places_error">Couldn\'t load the campus places. Close this form and open it again to retry.</string>
     <string name="hint_course_code_catalogue">Course code or name</string>
     <string name="hint_catalogue_class">Class (UM timetable)</string>
     <!-- One class of a course in the picker, e.g. "Tutorial · group 2 · Monday 08:00 – 09:00 · MM3" -->

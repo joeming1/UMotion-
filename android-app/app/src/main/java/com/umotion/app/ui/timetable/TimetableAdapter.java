@@ -36,6 +36,8 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     private final List<TimetableRow> rows = new ArrayList<>();
     /** For course names under the codes. Null until it is read: the cards show codes only. */
     @Nullable private CourseCatalog catalog;
+    /** For place names. Null while they load: the cards leave the place blank. */
+    @Nullable private CampusPlaces places;
     @Nullable private final OnSlotClickListener listener;
     private final OnSlotClickListener planTripListener;
 
@@ -56,6 +58,17 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     public void setCatalog(@Nullable CourseCatalog catalog) {
         this.catalog = catalog;
         notifyDataSetChanged();
+    }
+
+    /** Shows place names on the cards. With CampusPlaces.EMPTY they show the saved place id. */
+    void setPlaces(@Nullable CampusPlaces places) {
+        this.places = places;
+        notifyDataSetChanged();
+    }
+
+    @Nullable
+    private String placeName(TimetableSlot slot) {
+        return places == null ? null : places.nameOf(slot.placeId);
     }
 
     /** The course name for a saved code, or hides the line if the code isn't in the catalogue. */
@@ -182,7 +195,7 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             showCourseName(binding.textNextCourseName, slot.courseCode);
             binding.textNextTime.setText(context.getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
-            binding.textNextPlace.setText(TempPlaces.nameOf(slot.placeId));
+            binding.textNextPlace.setText(placeName(slot));
             binding.buttonPlanTrip.setOnClickListener(v -> planTripListener.onSlotClick(slot));
         }
     }
@@ -216,8 +229,7 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             showCourseName(binding.textCourseName, slot.courseCode);
             binding.textTime.setText(binding.getRoot().getContext().getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
-            // TODO (Member 2): use PlaceRepository.getPlaces() once Member 3 has built it.
-            binding.textPlace.setText(TempPlaces.nameOf(slot.placeId));
+            binding.textPlace.setText(placeName(slot));
 
             binding.getRoot().setOnClickListener(listener == null ? null
                     : v -> listener.onSlotClick(slot));
