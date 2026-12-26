@@ -1,15 +1,325 @@
 {
-  "_note": "EXAMPLE VALUES ONLY. Member 3 + team: walk each route, time it, estimate how much is covered/shaded, and write the steps. Add 2 routes (fastest + most covered) for each pair of places you support.",
+  "_note": "UM campus walking route options (bidirectional via Route.connects). Field-verify minutes, coverage %, and steps on site.",
   "items": [
     {
-      "id": "kka-fsktm-fastest", "fromPlaceId": "kk-a", "toPlaceId": "fsktm", "label": "FASTEST",
-      "minutes": 10, "distanceKm": 0.8, "coveredPercent": 20, "shadedPercent": 40, "hasStairs": false,
-      "steps": ["Leave the college by the main gate", "Walk along the main road", "Enter FSKTM by the side entrance"]
+      "id": "kk8-fsktm-fastest",
+      "fromPlaceId": "kk8",
+      "toPlaceId": "fsktm",
+      "label": "FASTEST",
+      "minutes": 7,
+      "distanceKm": 0.55,
+      "coveredPercent": 20,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Exit KK8 via the east pedestrian gate",
+        "Take the shortcut footpath beside the parking area",
+        "Climb the stairs to FSKTM Block A ground courtyard"
+      ]
     },
     {
-      "id": "kka-fsktm-covered", "fromPlaceId": "kk-a", "toPlaceId": "fsktm", "label": "MOST_COVERED",
-      "minutes": 14, "distanceKm": 1.0, "coveredPercent": 85, "shadedPercent": 90, "hasStairs": true,
-      "steps": ["Take the covered walkway behind the dining hall", "Go through the faculty building", "Use the stairs to FSKTM level 1"]
+      "id": "kk8-fsktm-covered",
+      "fromPlaceId": "kk8",
+      "toPlaceId": "fsktm",
+      "label": "MOST_COVERED",
+      "minutes": 10,
+      "distanceKm": 0.72,
+      "coveredPercent": 80,
+      "shadedPercent": 88,
+      "hasStairs": false,
+      "steps": [
+        "Walk along the KK8 covered walkway toward Lingkaran Budi",
+        "Follow the sheltered roadside path past the bus stop",
+        "Enter FSKTM via the step-free main lobby ramp"
+      ]
+    },
+    {
+      "id": "kk12-fsktm-fastest",
+      "fromPlaceId": "kk12",
+      "toPlaceId": "fsktm",
+      "label": "FASTEST",
+      "minutes": 8,
+      "distanceKm": 0.62,
+      "coveredPercent": 25,
+      "shadedPercent": 50,
+      "hasStairs": false,
+      "steps": [
+        "Leave KK12 through the main guardhouse exit",
+        "Walk south along the road beside the lake",
+        "Turn left into FSKTM Block B entrance"
+      ]
+    },
+    {
+      "id": "kk12-fsktm-covered",
+      "fromPlaceId": "kk12",
+      "toPlaceId": "fsktm",
+      "label": "MOST_COVERED",
+      "minutes": 12,
+      "distanceKm": 0.85,
+      "coveredPercent": 78,
+      "shadedPercent": 85,
+      "hasStairs": true,
+      "steps": [
+        "Take the covered linkway from KK12 Block A",
+        "Follow the sheltered pedestrian path toward the sports complex junction",
+        "Use the covered stairs into FSKTM Block A"
+      ]
+    },
+    {
+      "id": "kk7-library-fastest",
+      "fromPlaceId": "kk7",
+      "toPlaceId": "main-library",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.48,
+      "coveredPercent": 30,
+      "shadedPercent": 55,
+      "hasStairs": true,
+      "steps": [
+        "Exit KK7 toward Jalan Pantai Baru inner loop",
+        "Cross at the pedestrian crossing near the academic square",
+        "Take the outdoor steps up to Main Library plaza"
+      ]
+    },
+    {
+      "id": "kk7-library-covered",
+      "fromPlaceId": "kk7",
+      "toPlaceId": "main-library",
+      "label": "MOST_COVERED",
+      "minutes": 9,
+      "distanceKm": 0.65,
+      "coveredPercent": 85,
+      "shadedPercent": 90,
+      "hasStairs": false,
+      "steps": [
+        "Follow the KK7 covered walkway to UM Sentral",
+        "Continue along the sheltered corridor past Za'ba Memorial Library",
+        "Enter Main Library through the ground-level automatic doors"
+      ]
+    },
+    {
+      "id": "fsktm-library-fastest",
+      "fromPlaceId": "fsktm",
+      "toPlaceId": "main-library",
+      "label": "FASTEST",
+      "minutes": 11,
+      "distanceKm": 0.90,
+      "coveredPercent": 25,
+      "shadedPercent": 50,
+      "hasStairs": false,
+      "steps": [
+        "Exit FSKTM toward Lingkaran Budi",
+        "Walk straight along the main campus road past UM Sports Centre",
+        "Continue past UM Sentral to Main Library"
+      ]
+    },
+    {
+      "id": "fsktm-library-covered",
+      "fromPlaceId": "fsktm",
+      "toPlaceId": "main-library",
+      "label": "MOST_COVERED",
+      "minutes": 15,
+      "distanceKm": 1.10,
+      "coveredPercent": 75,
+      "shadedPercent": 85,
+      "hasStairs": true,
+      "steps": [
+        "Use the covered walkway from FSKTM to UM Sentral bus hub",
+        "Cut through the sheltered academic linkway beside Faculty of Science",
+        "Take the covered steps to Main Library entrance"
+      ]
+    },
+    {
+      "id": "fsktm-engineering-fastest",
+      "fromPlaceId": "fsktm",
+      "toPlaceId": "engineering",
+      "label": "FASTEST",
+      "minutes": 14,
+      "distanceKm": 1.15,
+      "coveredPercent": 20,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Head south from FSKTM along Lingkaran Budi",
+        "Pass UM Sentral and Main Library on your left",
+        "Continue down the hill to Faculty of Engineering main gate"
+      ]
+    },
+    {
+      "id": "fsktm-engineering-covered",
+      "fromPlaceId": "fsktm",
+      "toPlaceId": "engineering",
+      "label": "MOST_COVERED",
+      "minutes": 18,
+      "distanceKm": 1.35,
+      "coveredPercent": 72,
+      "shadedPercent": 82,
+      "hasStairs": true,
+      "steps": [
+        "Take the sheltered walkway from FSKTM to UM Sentral",
+        "Follow the covered corridor through Main Library and Faculty of Business & Economics",
+        "Descend the covered staircase into Faculty of Engineering Block D"
+      ]
+    },
+    {
+      "id": "library-dtc-fastest",
+      "fromPlaceId": "main-library",
+      "toPlaceId": "dtc",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.32,
+      "coveredPercent": 35,
+      "shadedPercent": 50,
+      "hasStairs": true,
+      "steps": [
+        "Exit Main Library toward the central concourse",
+        "Cross the open plaza in front of Chancellery",
+        "Walk up the steps to Dewan Tunku Canselor foyer"
+      ]
+    },
+    {
+      "id": "library-dtc-covered",
+      "fromPlaceId": "main-library",
+      "toPlaceId": "dtc",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.44,
+      "coveredPercent": 85,
+      "shadedPercent": 90,
+      "hasStairs": false,
+      "steps": [
+        "Leave Main Library via the lower covered arcade",
+        "Follow the sheltered walkway beside the Chancellery building",
+        "Enter Dewan Tunku Canselor via the step-free side ramp"
+      ]
+    },
+    {
+      "id": "kk10-engineering-fastest",
+      "fromPlaceId": "kk10",
+      "toPlaceId": "engineering",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.45,
+      "coveredPercent": 25,
+      "shadedPercent": 55,
+      "hasStairs": true,
+      "steps": [
+        "Exit KK10 through the east pedestrian path",
+        "Take the hillside stairs toward the Engineering parking lot",
+        "Enter Faculty of Engineering Block K"
+      ]
+    },
+    {
+      "id": "kk10-engineering-covered",
+      "fromPlaceId": "kk10",
+      "toPlaceId": "engineering",
+      "label": "MOST_COVERED",
+      "minutes": 9,
+      "distanceKm": 0.62,
+      "coveredPercent": 78,
+      "shadedPercent": 85,
+      "hasStairs": false,
+      "steps": [
+        "Walk along the KK10 covered roadside path",
+        "Follow the sheltered pedestrian walkway around the Engineering perimeter",
+        "Enter Faculty of Engineering through the main level-access foyer"
+      ]
+    },
+    {
+      "id": "umsentral-fsktm-fastest",
+      "fromPlaceId": "um-sentral",
+      "toPlaceId": "fsktm",
+      "label": "FASTEST",
+      "minutes": 8,
+      "distanceKm": 0.68,
+      "coveredPercent": 35,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Head north from UM Sentral bus bay",
+        "Walk past UM Sports Centre along the main footpath",
+        "Enter FSKTM via the front plaza"
+      ]
+    },
+    {
+      "id": "umsentral-fsktm-covered",
+      "fromPlaceId": "um-sentral",
+      "toPlaceId": "fsktm",
+      "label": "MOST_COVERED",
+      "minutes": 11,
+      "distanceKm": 0.80,
+      "coveredPercent": 82,
+      "shadedPercent": 88,
+      "hasStairs": true,
+      "steps": [
+        "Follow the UM Sentral covered bus walkway",
+        "Continue under the sheltered linkway past KK7",
+        "Take the covered steps to FSKTM Block A"
+      ]
+    },
+    {
+      "id": "kk8-sports-fastest",
+      "fromPlaceId": "kk8",
+      "toPlaceId": "um-sports-centre",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.40,
+      "coveredPercent": 15,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Exit KK8 main gate and turn right",
+        "Walk along the tree-lined footpath toward UM Arena",
+        "Enter UM Sports Centre main entrance"
+      ]
+    },
+    {
+      "id": "kk8-sports-covered",
+      "fromPlaceId": "kk8",
+      "toPlaceId": "um-sports-centre",
+      "label": "MOST_COVERED",
+      "minutes": 8,
+      "distanceKm": 0.56,
+      "coveredPercent": 70,
+      "shadedPercent": 82,
+      "hasStairs": true,
+      "steps": [
+        "Follow the KK8 covered perimeter walkway",
+        "Cross via the sheltered overhead linkway",
+        "Descend the covered stairs to UM Sports Centre"
+      ]
+    },
+    {
+      "id": "science-library-fastest",
+      "fromPlaceId": "science",
+      "toPlaceId": "main-library",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.28,
+      "coveredPercent": 40,
+      "shadedPercent": 60,
+      "hasStairs": true,
+      "steps": [
+        "Exit Faculty of Science main foyer",
+        "Take the central steps down toward Za'ba Memorial Library",
+        "Walk across to Main Library"
+      ]
+    },
+    {
+      "id": "science-library-covered",
+      "fromPlaceId": "science",
+      "toPlaceId": "main-library",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.40,
+      "coveredPercent": 88,
+      "shadedPercent": 92,
+      "hasStairs": false,
+      "steps": [
+        "Follow the Faculty of Science ground-floor covered corridor",
+        "Use the sheltered linkway past Za'ba Memorial Library",
+        "Enter Main Library via the step-free entrance"
+      ]
     }
   ]
 }
