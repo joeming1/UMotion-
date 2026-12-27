@@ -78,4 +78,13 @@ public class TripQueryValidatorTest {
         assertNull(merged.fromPlaceId);
         assertEquals("fsktm", merged.toPlaceId);
     }
+
+    @Test
+    public void mergeKeepsNextClassFromEither() {
+        TripQuery ai = TripQueryValidator.validate(null, null, null, false, false, false,
+                java.util.Arrays.asList("fsktm"));
+        TripQuery local = new TripQuery();
+        local.nextClass = true;
+        assertTrue(TripQueryValidator.merge(ai, local).nextClass);
+    }
 }

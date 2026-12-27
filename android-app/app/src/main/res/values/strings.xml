@@ -206,7 +206,7 @@
     <string name="assistant_hint">e.g. KK12 to FSKTM, hujan, 10 min</string>
     <string name="assistant_example_1">Library to FSKTM, don\'t want to get wet</string>
     <string name="assistant_example_2">Nak pergi DTC dari FSKTM dalam 10 min</string>
-    <string name="assistant_example_3">Engineering to Main Library, panas gila</string>
+    <string name="assistant_example_3">Bila nak gerak for my next class?</string>
     <string name="assistant_ask">Ask</string>
     <string name="assistant_steps">Directions</string>
     <string name="assistant_no_steps">No step-by-step directions for this route yet.</string>
@@ -225,4 +225,13 @@
     <string name="assistant_to">To</string>
     <string name="assistant_find_route">Find route</string>
     <string name="assistant_pick_both">Choose both places first.</string>
+    <string name="assistant_voice">Ask by voice</string>
+    <string name="assistant_voice_prompt">Where do you want to walk?</string>
+    <string name="assistant_voice_unavailable">Voice input isn\'t available on this device.</string>
+    <string name="assistant_leave_by">Leave by %1$s</string>
+    <string name="assistant_leave_now">Leave now!</string>
+    <string name="assistant_leave_for">for %1$s at %2$s</string>
+    <string name="assistant_start_class">Starting from your %1$s class (%2$s). Not there? Say \"from …\".</string>
+    <string name="assistant_start_college">Starting from your college (%1$s). Not there? Say \"from …\".</string>
+    <string name="assistant_no_class">No more classes today 🎉 Where do you want to go?</string>
 </resources>

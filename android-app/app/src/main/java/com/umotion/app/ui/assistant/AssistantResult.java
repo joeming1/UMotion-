@@ -2,9 +2,13 @@ package com.umotion.app.ui.assistant;
 
 import androidx.annotation.Nullable;
 
+import com.umotion.app.data.assistant.ClassTrip;
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.TimetableSlot;
 import com.umotion.app.data.model.TripQuery;
 import com.umotion.app.data.model.Weather;
+
+import java.time.LocalTime;
 
 /** What the Ask screen shows after a question. Owner: Member 5. */
 public class AssistantResult {
@@ -15,7 +19,9 @@ public class AssistantResult {
         /** The start or destination is unclear: show the manual place picker (FR-15). */
         NEED_PLACES,
         /** Both places are known but there is no usable route between them. */
-        NO_ROUTE
+        NO_ROUTE,
+        /** The student asked about their next class, but there is none left today. */
+        NO_CLASS
     }
 
     public Kind kind;
@@ -32,4 +38,17 @@ public class AssistantResult {
     /** True if the explanation text came from Gemini (false: fixed template). */
     public boolean explainedByAi;
     public long responseMs;
+
+    /** How the start place was guessed when the student didn't give one; null if they gave it. */
+    @Nullable public ClassTrip.StartReason startReason;
+    /** Course code of the class the student is in / just left (startReason CURRENT_CLASS). */
+    @Nullable public String startCourse;
+
+    /** The next class, if the question was about it. */
+    @Nullable public TimetableSlot nextClass;
+    @Nullable public LocalTime classStart;
+    /** When to leave for the next class (class start − walk − buffer). */
+    @Nullable public LocalTime leaveBy;
+    /** True if the leave-by time has already passed. */
+    public boolean late;
 }

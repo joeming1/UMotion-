@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.umotion.app.data.DataCallback;
 import com.umotion.app.data.Resource;
+import com.umotion.app.data.assistant.ClassTrip;
 import com.umotion.app.data.assistant.PlaceMatcher;
 import com.umotion.app.data.assistant.RouteExplainer;
 import com.umotion.app.data.assistant.TripQueryValidator;
@@ -16,6 +17,7 @@ import com.umotion.app.data.model.AssistantEntry;
 import com.umotion.app.data.model.HazardReport;
 import com.umotion.app.data.model.Place;
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.TimetableSlot;
 import com.umotion.app.data.model.TripQuery;
 import com.umotion.app.data.model.UserProfile;
 import com.umotion.app.data.model.Weather;
@@ -24,12 +26,16 @@ import com.umotion.app.data.repository.PlaceRepository;
 import com.umotion.app.data.repository.ReportRepository;
 import com.umotion.app.data.repository.RoutePlanner;
 import com.umotion.app.data.repository.RouteRepository;
+import com.umotion.app.data.repository.TimetableRepository;
 import com.umotion.app.data.repository.UserRepository;
 import com.umotion.app.data.repository.WeatherRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * FR-13 to FR-15. Owner: Member 5. Holds UI state for AssistantFragment; talks only to repositories.
@@ -37,13 +43,19 @@ import java.util.List;
  * Flow for one question:
  *  1. AI turns the question into a TripQuery (place ids checked against the seeded places).
  *     If the AI fails, PlaceMatcher matches place names without AI.
- *  2. Start or destination still unknown → NEED_PLACES: the screen shows the manual picker.
- *  3. Load routes, weather, active reports and the user's preferences, and let RoutePlanner
- *     (Member 3) choose. The AI never chooses or invents a route.
- *  4. AI explains the chosen route; if it fails, RouteExplainer's template is used.
- *  5. Save the question and result to users/{uid}/assistantHistory for the AI evaluation.
+ *  2. Fill the gaps from what the app knows about the student (profile + timetable, Members 1–2):
+ *     "next class" → destination = next class's place; no start → the class they are in /
+ *     just left, else their residential college.
+ *  3. Still unknown → NEED_PLACES: the screen shows the manual picker.
+ *  4. Load routes, weather, active reports, and let RoutePlanner (Member 3) choose.
+ *     The AI never chooses or invents a route.
+ *  5. For a class: leave-by time = class start − walk − buffer (more in bad weather).
+ *  6. AI explains the chosen route; if it fails, RouteExplainer's template is used.
+ *  7. Save the question and result to users/{uid}/assistantHistory for the AI evaluation.
  */
 public class AssistantViewModel extends ViewModel {
+
+    static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH);
 
     private final AssistantRepository repository = new AssistantRepository();
     private final PlaceRepository placeRepository = new PlaceRepository();
@@ -51,6 +63,7 @@ public class AssistantViewModel extends ViewModel {
     private final WeatherRepository weatherRepository = new WeatherRepository();
     private final ReportRepository reportRepository = new ReportRepository();
     private final UserRepository userRepository = new UserRepository();
+    private final TimetableRepository timetableRepository = new TimetableRepository();
     private final RoutePlanner planner = new RoutePlanner();
 
     private final MutableLiveData<Resource<AssistantResult>> state = new MutableLiveData<>();
@@ -59,6 +72,13 @@ public class AssistantViewModel extends ViewModel {
     /** The last question, so a manual place pick keeps its time limit and rain / heat wishes. */
     @Nullable private String lastQuestion;
     @Nullable private TripQuery lastQuery;
+
+    /** What the app knows about the student for one question (either part may be missing). */
+    private static final class Context {
+        @Nullable UserProfile profile;
+        List<TimetableSlot> slots = Collections.emptyList();
+        LocalDateTime now;
+    }
 
     public LiveData<Resource<AssistantResult>> getState() {
         return state;
@@ -79,7 +99,7 @@ public class AssistantViewModel extends ViewModel {
         }
     }
 
-    /** FR-13: the student typed a question. */
+    /** FR-13: the student typed (or said) a question. */
     public void ask(String question) {
         String trimmed = question == null ? "" : question.trim();
         if (trimmed.isEmpty()) {
@@ -98,13 +118,13 @@ public class AssistantViewModel extends ViewModel {
                     @Override
                     public void onSuccess(TripQuery fromAi) {
                         // The AI wins; names the matcher found fill any gaps.
-                        handleQuery(TripQueryValidator.merge(fromAi, local), true, false, start);
+                        onQuery(TripQueryValidator.merge(fromAi, local), true, false, start);
                     }
 
                     @Override
                     public void onError(Exception e) {
                         // FR-15: AI unavailable (offline, App Check, quota, timeout).
-                        handleQuery(local, false, false, start);
+                        onQuery(local, false, false, start);
                     }
                 });
             }
@@ -133,19 +153,94 @@ public class AssistantViewModel extends ViewModel {
             query.maxMinutes = lastQuery.maxMinutes;
             query.avoidRain = lastQuery.avoidRain;
             query.avoidHeat = lastQuery.avoidHeat;
+            query.nextClass = lastQuery.nextClass;
         }
         state.setValue(Resource.loading());
-        handleQuery(query, false, true, SystemClock.elapsedRealtime());
+        onQuery(query, false, true, SystemClock.elapsedRealtime());
     }
 
     // ---------------------------------------------------------------------------------------
 
-    private void handleQuery(TripQuery query, boolean understoodByAi, boolean pickedByHand, long start) {
+    private void onQuery(TripQuery query, boolean understoodByAi, boolean pickedByHand, long start) {
+        loadContext(ctx -> resolve(query, ctx, understoodByAi, pickedByHand, start));
+    }
+
+    private interface ContextCallback {
+        void onReady(Context ctx);
+    }
+
+    /** Profile and timetable are optional: if either fails, carry on without it. */
+    private void loadContext(ContextCallback callback) {
+        Context ctx = new Context();
+        ctx.now = LocalDateTime.now(TimetableRepository.CAMPUS_ZONE);
+        userRepository.getProfile(new DataCallback<UserProfile>() {
+            @Override
+            public void onSuccess(UserProfile profile) {
+                ctx.profile = profile;
+                loadSlots(ctx, callback);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                loadSlots(ctx, callback);
+            }
+        });
+    }
+
+    private void loadSlots(Context ctx, ContextCallback callback) {
+        timetableRepository.getSlots(new DataCallback<List<TimetableSlot>>() {
+            @Override
+            public void onSuccess(List<TimetableSlot> slots) {
+                if (slots != null) ctx.slots = slots;
+                callback.onReady(ctx);
+            }
+
+            @Override
+            public void onError(Exception e) {
+                callback.onReady(ctx);
+            }
+        });
+    }
+
+    /** Step 2: fill the destination / start from the timetable and profile. */
+    private void resolve(TripQuery query, Context ctx, boolean understoodByAi,
+                         boolean pickedByHand, long start) {
         lastQuery = query;
         AssistantResult result = new AssistantResult();
         result.query = query;
         result.understoodByAi = understoodByAi;
         result.pickedByHand = pickedByHand;
+
+        // "When should I leave for my next class?"
+        if (query.nextClass) {
+            TimetableSlot next = TimetableRepository.pickNextClass(ctx.slots, ctx.now);
+            if (next == null && query.toPlaceId == null) {
+                result.kind = AssistantResult.Kind.NO_CLASS;
+                finish(result, start);
+                return;
+            }
+            if (next != null && (query.toPlaceId == null || query.toPlaceId.equals(next.placeId))) {
+                query.toPlaceId = next.placeId;
+                result.nextClass = next;
+                result.classStart = ClassTrip.parse(next.startTime);
+            }
+        }
+
+        // No start given: where is the student now?
+        if (query.fromPlaceId == null && !pickedByHand) {
+            List<Place> placeList = places.getValue();
+            ClassTrip.Start guess = ClassTrip.guessStart(
+                    TimetableRepository.scheduleFor(ctx.slots, ctx.now.toLocalDate()),
+                    ctx.now.toLocalTime(),
+                    ctx.profile != null ? ctx.profile.residentialCollege : null,
+                    new PlaceMatcher(placeList != null ? placeList : Collections.emptyList()));
+            if (guess != null && !guess.placeId.equals(query.toPlaceId)) {
+                query.fromPlaceId = guess.placeId;
+                result.startReason = guess.reason;
+                result.startCourse = guess.courseCode;
+            }
+        }
+
         result.fromName = placeName(query.fromPlaceId);
         result.toName = placeName(query.toPlaceId);
 
@@ -158,12 +253,12 @@ public class AssistantViewModel extends ViewModel {
         routeRepository.getRoutesBetween(query.fromPlaceId, query.toPlaceId, new DataCallback<List<Route>>() {
             @Override
             public void onSuccess(List<Route> routes) {
-                if (routes.isEmpty()) {
+                if (routes == null || routes.isEmpty()) {
                     result.kind = AssistantResult.Kind.NO_ROUTE;
                     finish(result, start);
                     return;
                 }
-                loadConditionsAndChoose(routes, result, start);
+                loadWeather(routes, result, ctx, start);
             }
 
             @Override
@@ -173,57 +268,43 @@ public class AssistantViewModel extends ViewModel {
         });
     }
 
-    /** Weather, reports and preferences are optional: if one fails, carry on without it. */
-    private void loadConditionsAndChoose(List<Route> routes, AssistantResult result, long start) {
+    /** Weather and reports are optional too. */
+    private void loadWeather(List<Route> routes, AssistantResult result, Context ctx, long start) {
         weatherRepository.getWeather(new DataCallback<Weather>() {
             @Override
             public void onSuccess(Weather weather) {
-                loadReports(routes, weather, result, start);
+                loadReports(routes, weather, result, ctx, start);
             }
 
             @Override
             public void onError(Exception e) {
-                loadReports(routes, simulatedWeatherOrNull(), result, start);
+                loadReports(routes, simulatedWeatherOrNull(), result, ctx, start);
             }
         });
     }
 
     private void loadReports(List<Route> routes, @Nullable Weather weather,
-                             AssistantResult result, long start) {
+                             AssistantResult result, Context ctx, long start) {
         reportRepository.getActiveReports(new DataCallback<List<HazardReport>>() {
             @Override
             public void onSuccess(List<HazardReport> reports) {
-                loadPreferences(routes, weather, reports, result, start);
+                choose(routes, weather, reports, result, ctx, start);
             }
 
             @Override
             public void onError(Exception e) {
-                loadPreferences(routes, weather, Collections.emptyList(), result, start);
-            }
-        });
-    }
-
-    private void loadPreferences(List<Route> routes, @Nullable Weather weather,
-                                 List<HazardReport> reports, AssistantResult result, long start) {
-        userRepository.getProfile(new DataCallback<UserProfile>() {
-            @Override
-            public void onSuccess(UserProfile profile) {
-                choose(routes, weather, reports, profile.preferences, result, start);
-            }
-
-            @Override
-            public void onError(Exception e) {
-                choose(routes, weather, reports, null, result, start);
+                choose(routes, weather, Collections.emptyList(), result, ctx, start);
             }
         });
     }
 
     private void choose(List<Route> routes, @Nullable Weather weather, List<HazardReport> reports,
-                        @Nullable UserProfile.Preferences saved, AssistantResult result, long start) {
+                        AssistantResult result, Context ctx, long start) {
         TripQuery query = result.query;
 
         // What the student asked for now adds to their saved preferences.
         UserProfile.Preferences prefs = new UserProfile.Preferences();
+        UserProfile.Preferences saved = ctx.profile != null ? ctx.profile.preferences : null;
         if (saved != null) {
             prefs.avoidRain = saved.avoidRain;
             prefs.avoidHeat = saved.avoidHeat;
@@ -243,14 +324,20 @@ public class AssistantViewModel extends ViewModel {
         result.kind = AssistantResult.Kind.ROUTE;
         result.route = route;
 
+        if (result.classStart != null) {
+            boolean badWeather = weather != null && weather.isBadForWalking();
+            result.leaveBy = ClassTrip.leaveBy(result.classStart, route.minutes, badWeather);
+            result.late = result.leaveBy.isBefore(ctx.now.toLocalTime());
+        }
+
         if (!result.understoodByAi) {
             // The AI already failed for this question (or wasn't used): don't wait for it again.
-            result.explanation = RouteExplainer.explain(route, weather, query);
+            result.explanation = templateExplanation(result);
             finish(result, start);
             return;
         }
         repository.explain(route, weather, query, lastQuestion, result.fromName, result.toName,
-                new DataCallback<String>() {
+                extraFacts(result), new DataCallback<String>() {
                     @Override
                     public void onSuccess(String text) {
                         result.explanation = text;
@@ -260,10 +347,52 @@ public class AssistantViewModel extends ViewModel {
 
                     @Override
                     public void onError(Exception e) {
-                        result.explanation = RouteExplainer.explain(route, weather, query);
+                        result.explanation = templateExplanation(result);
                         finish(result, start);
                     }
                 });
+    }
+
+    /** Facts about the class and the start place, for the AI prompt. */
+    @Nullable
+    static String extraFacts(AssistantResult result) {
+        StringBuilder sb = new StringBuilder();
+        if (result.nextClass != null && result.classStart != null) {
+            sb.append("- Next class: ").append(courseOf(result.nextClass))
+              .append(" at ").append(CLOCK.format(result.classStart)).append('\n');
+        }
+        if (result.leaveBy != null) {
+            sb.append("- Leave by: ").append(CLOCK.format(result.leaveBy))
+              .append(" (walking time plus a few minutes to spare)\n");
+            if (result.late) {
+                sb.append("- That time has already passed: tell the student to leave now.\n");
+            }
+        }
+        if (result.startReason == ClassTrip.StartReason.CURRENT_CLASS) {
+            sb.append("- Starting point: where their ")
+              .append(result.startCourse != null ? result.startCourse + " " : "")
+              .append("class is (").append(result.fromName).append(")\n");
+        } else if (result.startReason == ClassTrip.StartReason.COLLEGE) {
+            sb.append("- Starting point: their residential college (").append(result.fromName).append(")\n");
+        }
+        return sb.length() == 0 ? null : sb.toString();
+    }
+
+    /** RouteExplainer's text, with the leave-by time first when there is a class. */
+    static String templateExplanation(AssistantResult result) {
+        String base = RouteExplainer.explain(result.route, result.weather, result.query);
+        if (result.leaveBy == null || result.classStart == null) return base;
+        String lead = result.late
+                ? "Leave now: your " + courseOf(result.nextClass) + " class starts at "
+                    + CLOCK.format(result.classStart) + ". "
+                : "Leave by " + CLOCK.format(result.leaveBy) + " for your " + courseOf(result.nextClass)
+                    + " class at " + CLOCK.format(result.classStart) + ". ";
+        return lead + base;
+    }
+
+    private static String courseOf(@Nullable TimetableSlot slot) {
+        return slot != null && slot.courseCode != null && !slot.courseCode.trim().isEmpty()
+                ? slot.courseCode.trim() : "next";
     }
 
     private void finish(AssistantResult result, long start) {
@@ -324,7 +453,7 @@ public class AssistantViewModel extends ViewModel {
         return placeId;
     }
 
-    /** The "Simulate rain" demo switch (Member 4) still works before the weather API is done. */
+    /** The "Simulate rain" demo switch (Member 4) still works if the weather call fails. */
     @Nullable
     private static Weather simulatedWeatherOrNull() {
         if (!WeatherRepository.simulateRain) return null;

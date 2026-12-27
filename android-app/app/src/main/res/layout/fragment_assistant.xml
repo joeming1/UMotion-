@@ -31,7 +31,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m"
-            android:hint="@string/assistant_hint">
+            android:hint="@string/assistant_hint"
+            app:endIconContentDescription="@string/assistant_voice"
+            app:endIconDrawable="@drawable/ic_mic"
+            app:endIconMode="custom">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_question"
@@ -109,6 +112,28 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
+                <!-- "When should I leave?": shown only for next-class questions -->
+                <LinearLayout
+                    android:id="@+id/group_leave"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_leave_by"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/tv_leave_for"
+                        style="@style/Widget.UMotion.Text.StatLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/tv_route_title"
                     style="@style/Widget.UMotion.Text.Title"
@@ -122,6 +147,15 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_xs" />
+
+                <!-- Where we assumed the student starts, when they didn't say -->
+                <TextView
+                    android:id="@+id/tv_start_note"
+                    style="@style/Widget.UMotion.Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/tv_explanation"

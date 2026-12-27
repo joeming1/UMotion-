@@ -5,6 +5,13 @@
     <!-- FR-11 rain / heat alerts (runtime permission on Android 13+, Member 4) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Voice input (Member 5): lets the app find the system speech recogniser on Android 11+. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
     <application
         android:name=".UMotionApp"
         android:allowBackup="true"

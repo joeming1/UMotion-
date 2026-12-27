@@ -34,6 +34,8 @@ public final class PlaceMatcher {
             "storm", "ribut", "flood", "banjir"));
     private static final Set<String> HEAT_WORDS = new HashSet<>(Arrays.asList(
             "hot", "heat", "panas", "sun", "sunny", "terik", "sweaty", "berpeluh"));
+    private static final Set<String> CLASS_WORDS = new HashSet<>(Arrays.asList(
+            "class", "classes", "kelas", "lecture", "kuliah", "tutorial", "tuto", "lab"));
     private static final Pattern MINUTES = Pattern.compile(
             "(\\d{1,3})\\s*(?:min|mins|minute|minutes|minit|m)\\b");
 
@@ -65,6 +67,7 @@ public final class PlaceMatcher {
         for (String token : tokens) {
             if (RAIN_WORDS.contains(token)) query.avoidRain = true;
             if (HEAT_WORDS.contains(token)) query.avoidHeat = true;
+            if (CLASS_WORDS.contains(token)) query.nextClass = true;
         }
         Matcher minutes = MINUTES.matcher(normalized);
         if (minutes.find()) {

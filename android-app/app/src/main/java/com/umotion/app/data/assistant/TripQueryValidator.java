@@ -27,7 +27,18 @@ public final class TripQueryValidator {
                                      boolean avoidRain,
                                      boolean avoidHeat,
                                      Collection<String> knownPlaceIds) {
+        return validate(fromPlaceId, toPlaceId, maxMinutes, avoidRain, avoidHeat, false, knownPlaceIds);
+    }
+
+    public static TripQuery validate(@Nullable String fromPlaceId,
+                                     @Nullable String toPlaceId,
+                                     @Nullable Number maxMinutes,
+                                     boolean avoidRain,
+                                     boolean avoidHeat,
+                                     boolean nextClass,
+                                     Collection<String> knownPlaceIds) {
         TripQuery query = new TripQuery();
+        query.nextClass = nextClass;
         query.fromPlaceId = knownOrNull(fromPlaceId, knownPlaceIds);
         query.toPlaceId = knownOrNull(toPlaceId, knownPlaceIds);
         if (query.fromPlaceId != null && query.fromPlaceId.equals(query.toPlaceId)) {
@@ -55,6 +66,7 @@ public final class TripQueryValidator {
         merged.maxMinutes = primary.maxMinutes != null ? primary.maxMinutes : fallback.maxMinutes;
         merged.avoidRain = primary.avoidRain || fallback.avoidRain;
         merged.avoidHeat = primary.avoidHeat || fallback.avoidHeat;
+        merged.nextClass = primary.nextClass || fallback.nextClass;
         return merged;
     }
 

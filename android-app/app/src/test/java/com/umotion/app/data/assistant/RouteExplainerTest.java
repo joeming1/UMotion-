@@ -97,4 +97,14 @@ public class RouteExplainerTest {
         assertTrue(prompt.contains("stay dry"));
         assertFalse(prompt.contains("avoid the heat"));
     }
+
+    @Test
+    public void explainPromptCarriesClassFactsAndLanguageRule() {
+        com.umotion.app.data.model.Route r = new com.umotion.app.data.model.Route();
+        r.minutes = 14; r.distanceKm = 1.0; r.coveredPercent = 85;
+        String p = AssistantPrompts.explain(r, null, new TripQuery(), "when to leave for class",
+                "KK12", "FSKTM", "- Leave by: 1:41 PM");
+        assertTrue(p.contains("Leave by: 1:41 PM"));
+        assertTrue(p.contains("MAIN language"));
+    }
 }

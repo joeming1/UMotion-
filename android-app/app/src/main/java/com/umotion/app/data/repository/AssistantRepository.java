@@ -127,7 +127,15 @@ public class AssistantRepository {
     public void explain(Route route, @Nullable Weather weather, TripQuery query,
                         @Nullable String question, String fromName, String toName,
                         DataCallback<String> callback) {
-        String prompt = AssistantPrompts.explain(route, weather, query, question, fromName, toName);
+        explain(route, weather, query, question, fromName, toName, null, callback);
+    }
+
+    /** Same, with extra facts for the AI (e.g. the next class and leave-by time). */
+    public void explain(Route route, @Nullable Weather weather, TripQuery query,
+                        @Nullable String question, String fromName, String toName,
+                        @Nullable String extraFacts, DataCallback<String> callback) {
+        String prompt = AssistantPrompts.explain(route, weather, query, question, fromName, toName,
+                extraFacts);
         run(explainModel(), prompt, new DataCallback<String>() {
             @Override
             public void onSuccess(String text) {
@@ -175,6 +183,7 @@ public class AssistantRepository {
         fields.put("maxMinutes", Schema.numInt("Time limit in minutes, 0 if not given"));
         fields.put("avoidRain", booleanSchema("Student wants to stay dry"));
         fields.put("avoidHeat", booleanSchema("Student wants to avoid the heat"));
+        fields.put("nextClass", booleanSchema("Student asks about their next class / when to leave for class"));
 
         GenerationConfig.Builder config = new GenerationConfig.Builder();
         config.setResponseMimeType("application/json");
@@ -248,6 +257,7 @@ public class AssistantRepository {
                 minutes,
                 obj.optBoolean("avoidRain", false),
                 obj.optBoolean("avoidHeat", false),
+                obj.optBoolean("nextClass", false),
                 knownIds);
     }
 }
