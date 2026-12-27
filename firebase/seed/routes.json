@@ -1,324 +1,2523 @@
 {
-  "_note": "UM campus walking route options (bidirectional via Route.connects). Field-verify minutes, coverage %, and steps on site.",
   "items": [
     {
-      "id": "kk8-fsktm-fastest",
-      "fromPlaceId": "kk8",
-      "toPlaceId": "fsktm",
+      "id": "way_263611204__node_10293654313__fastest",
+      "fromPlaceId": "way_263611204",
+      "toPlaceId": "node_10293654313",
       "label": "FASTEST",
-      "minutes": 7,
-      "distanceKm": 0.55,
-      "coveredPercent": 20,
-      "shadedPercent": 45,
-      "hasStairs": true,
-      "steps": [
-        "Exit KK8 via the east pedestrian gate",
-        "Take the shortcut footpath beside the parking area",
-        "Climb the stairs to FSKTM Block A ground courtyard"
-      ]
-    },
-    {
-      "id": "kk8-fsktm-covered",
-      "fromPlaceId": "kk8",
-      "toPlaceId": "fsktm",
-      "label": "MOST_COVERED",
-      "minutes": 10,
-      "distanceKm": 0.72,
-      "coveredPercent": 80,
-      "shadedPercent": 88,
+      "minutes": 3,
+      "distanceKm": 0.24,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
       "hasStairs": false,
       "steps": [
-        "Walk along the KK8 covered walkway toward Lingkaran Budi",
-        "Follow the sheltered roadside path past the bus stop",
-        "Enter FSKTM via the step-free main lobby ramp"
+        "Start at Perpustakaan Utama and head toward Faculty of Science using the most direct campus path.",
+        "Follow main pedestrian corridors to Faculty of Science (OSM straight-line ~0.19 km; verify exact turns on-site)."
       ]
     },
     {
-      "id": "kk12-fsktm-fastest",
-      "fromPlaceId": "kk12",
-      "toPlaceId": "fsktm",
-      "label": "FASTEST",
-      "minutes": 8,
-      "distanceKm": 0.62,
-      "coveredPercent": 25,
-      "shadedPercent": 50,
+      "id": "way_263611204__node_10293654313__covered",
+      "fromPlaceId": "way_263611204",
+      "toPlaceId": "node_10293654313",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.28,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
       "hasStairs": false,
       "steps": [
-        "Leave KK12 through the main guardhouse exit",
-        "Walk south along the road beside the lake",
-        "Turn left into FSKTM Block B entrance"
+        "Depart Perpustakaan Utama via sheltered walkways or building linkways where available.",
+        "Continue toward Faculty of Science prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
       ]
     },
     {
-      "id": "kk12-fsktm-covered",
-      "fromPlaceId": "kk12",
-      "toPlaceId": "fsktm",
-      "label": "MOST_COVERED",
-      "minutes": 12,
-      "distanceKm": 0.85,
-      "coveredPercent": 78,
-      "shadedPercent": 85,
-      "hasStairs": true,
-      "steps": [
-        "Take the covered linkway from KK12 Block A",
-        "Follow the sheltered pedestrian path toward the sports complex junction",
-        "Use the covered stairs into FSKTM Block A"
-      ]
-    },
-    {
-      "id": "kk7-library-fastest",
-      "fromPlaceId": "kk7",
-      "toPlaceId": "main-library",
+      "id": "way_263611204__node_10288666973__fastest",
+      "fromPlaceId": "way_263611204",
+      "toPlaceId": "node_10288666973",
       "label": "FASTEST",
-      "minutes": 6,
-      "distanceKm": 0.48,
-      "coveredPercent": 30,
-      "shadedPercent": 55,
-      "hasStairs": true,
-      "steps": [
-        "Exit KK7 toward Jalan Pantai Baru inner loop",
-        "Cross at the pedestrian crossing near the academic square",
-        "Take the outdoor steps up to Main Library plaza"
-      ]
-    },
-    {
-      "id": "kk7-library-covered",
-      "fromPlaceId": "kk7",
-      "toPlaceId": "main-library",
-      "label": "MOST_COVERED",
-      "minutes": 9,
-      "distanceKm": 0.65,
-      "coveredPercent": 85,
-      "shadedPercent": 90,
+      "minutes": 3,
+      "distanceKm": 0.24,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
       "hasStairs": false,
       "steps": [
-        "Follow the KK7 covered walkway to UM Sentral",
-        "Continue along the sheltered corridor past Za'ba Memorial Library",
-        "Enter Main Library through the ground-level automatic doors"
+        "Start at Perpustakaan Utama and head toward Perpustakaan Fakulti Pendidikan using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Fakulti Pendidikan (OSM straight-line ~0.19 km; verify exact turns on-site)."
       ]
     },
     {
-      "id": "fsktm-library-fastest",
-      "fromPlaceId": "fsktm",
-      "toPlaceId": "main-library",
-      "label": "FASTEST",
-      "minutes": 11,
-      "distanceKm": 0.90,
-      "coveredPercent": 25,
-      "shadedPercent": 50,
+      "id": "way_263611204__node_10288666973__covered",
+      "fromPlaceId": "way_263611204",
+      "toPlaceId": "node_10288666973",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.28,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
       "hasStairs": false,
       "steps": [
-        "Exit FSKTM toward Lingkaran Budi",
-        "Walk straight along the main campus road past UM Sports Centre",
-        "Continue past UM Sentral to Main Library"
+        "Depart Perpustakaan Utama via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Fakulti Pendidikan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
       ]
     },
     {
-      "id": "fsktm-library-covered",
-      "fromPlaceId": "fsktm",
-      "toPlaceId": "main-library",
-      "label": "MOST_COVERED",
-      "minutes": 15,
-      "distanceKm": 1.10,
-      "coveredPercent": 75,
-      "shadedPercent": 85,
-      "hasStairs": true,
-      "steps": [
-        "Use the covered walkway from FSKTM to UM Sentral bus hub",
-        "Cut through the sheltered academic linkway beside Faculty of Science",
-        "Take the covered steps to Main Library entrance"
-      ]
-    },
-    {
-      "id": "fsktm-engineering-fastest",
-      "fromPlaceId": "fsktm",
-      "toPlaceId": "engineering",
-      "label": "FASTEST",
-      "minutes": 14,
-      "distanceKm": 1.15,
-      "coveredPercent": 20,
-      "shadedPercent": 45,
-      "hasStairs": false,
-      "steps": [
-        "Head south from FSKTM along Lingkaran Budi",
-        "Pass UM Sentral and Main Library on your left",
-        "Continue down the hill to Faculty of Engineering main gate"
-      ]
-    },
-    {
-      "id": "fsktm-engineering-covered",
-      "fromPlaceId": "fsktm",
-      "toPlaceId": "engineering",
-      "label": "MOST_COVERED",
-      "minutes": 18,
-      "distanceKm": 1.35,
-      "coveredPercent": 72,
-      "shadedPercent": 82,
-      "hasStairs": true,
-      "steps": [
-        "Take the sheltered walkway from FSKTM to UM Sentral",
-        "Follow the covered corridor through Main Library and Faculty of Business & Economics",
-        "Descend the covered staircase into Faculty of Engineering Block D"
-      ]
-    },
-    {
-      "id": "library-dtc-fastest",
-      "fromPlaceId": "main-library",
-      "toPlaceId": "dtc",
+      "id": "way_263611204__way_995983168__fastest",
+      "fromPlaceId": "way_263611204",
+      "toPlaceId": "way_995983168",
       "label": "FASTEST",
       "minutes": 4,
-      "distanceKm": 0.32,
-      "coveredPercent": 35,
-      "shadedPercent": 50,
-      "hasStairs": true,
-      "steps": [
-        "Exit Main Library toward the central concourse",
-        "Cross the open plaza in front of Chancellery",
-        "Walk up the steps to Dewan Tunku Canselor foyer"
-      ]
-    },
-    {
-      "id": "library-dtc-covered",
-      "fromPlaceId": "main-library",
-      "toPlaceId": "dtc",
-      "label": "MOST_COVERED",
-      "minutes": 6,
-      "distanceKm": 0.44,
-      "coveredPercent": 85,
-      "shadedPercent": 90,
+      "distanceKm": 0.25,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
       "hasStairs": false,
       "steps": [
-        "Leave Main Library via the lower covered arcade",
-        "Follow the sheltered walkway beside the Chancellery building",
-        "Enter Dewan Tunku Canselor via the step-free side ramp"
+        "Start at Perpustakaan Utama and head toward Perpustakaan Peringatan Za'ba using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Peringatan Za'ba (OSM straight-line ~0.20 km; verify exact turns on-site)."
       ]
     },
     {
-      "id": "kk10-engineering-fastest",
-      "fromPlaceId": "kk10",
-      "toPlaceId": "engineering",
+      "id": "way_263611204__way_995983168__covered",
+      "fromPlaceId": "way_263611204",
+      "toPlaceId": "way_995983168",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.29,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Utama via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Peringatan Za'ba prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_995983168__way_995983171__fastest",
+      "fromPlaceId": "way_995983168",
+      "toPlaceId": "way_995983171",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.12,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Peringatan Za'ba and head toward FPE using the most direct campus path.",
+        "Follow main pedestrian corridors to FPE (OSM straight-line ~0.09 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_995983168__way_995983171__covered",
+      "fromPlaceId": "way_995983168",
+      "toPlaceId": "way_995983171",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.16,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Peringatan Za'ba via sheltered walkways or building linkways where available.",
+        "Continue toward FPE prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_995983168__way_263611204__fastest",
+      "fromPlaceId": "way_995983168",
+      "toPlaceId": "way_263611204",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Peringatan Za'ba and head toward Perpustakaan Utama using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Utama (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_995983168__way_263611204__covered",
+      "fromPlaceId": "way_995983168",
+      "toPlaceId": "way_263611204",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.29,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Peringatan Za'ba via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Utama prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_995983168__way_992791287__fastest",
+      "fromPlaceId": "way_995983168",
+      "toPlaceId": "way_992791287",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.27,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Peringatan Za'ba and head toward Fakulti Kejuruteraan using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Kejuruteraan (OSM straight-line ~0.21 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_995983168__way_992791287__covered",
+      "fromPlaceId": "way_995983168",
+      "toPlaceId": "way_992791287",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.31,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Peringatan Za'ba via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Kejuruteraan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9202935651__way_992791288__fastest",
+      "fromPlaceId": "node_9202935651",
+      "toPlaceId": "way_992791288",
+      "label": "FASTEST",
+      "minutes": 1,
+      "distanceKm": 0.05,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Alam Bina and head toward FAB using the most direct campus path.",
+        "Follow main pedestrian corridors to FAB (OSM straight-line ~0.03 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9202935651__way_992791288__covered",
+      "fromPlaceId": "node_9202935651",
+      "toPlaceId": "way_992791288",
+      "label": "MOST_COVERED",
+      "minutes": 2,
+      "distanceKm": 0.09,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Alam Bina via sheltered walkways or building linkways where available.",
+        "Continue toward FAB prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9202935651__way_992791287__fastest",
+      "fromPlaceId": "node_9202935651",
+      "toPlaceId": "way_992791287",
+      "label": "FASTEST",
+      "minutes": 3,
+      "distanceKm": 0.19,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Alam Bina and head toward Fakulti Kejuruteraan using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Kejuruteraan (OSM straight-line ~0.15 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9202935651__way_992791287__covered",
+      "fromPlaceId": "node_9202935651",
+      "toPlaceId": "way_992791287",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.23,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Alam Bina via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Kejuruteraan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9202935651__way_1007727371__fastest",
+      "fromPlaceId": "node_9202935651",
+      "toPlaceId": "way_1007727371",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.33,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Alam Bina and head toward KK2 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK2 (OSM straight-line ~0.26 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9202935651__way_1007727371__covered",
+      "fromPlaceId": "node_9202935651",
+      "toPlaceId": "way_1007727371",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.38,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Alam Bina via sheltered walkways or building linkways where available.",
+        "Continue toward KK2 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9983909728__way_996093251__fastest",
+      "fromPlaceId": "node_9983909728",
+      "toPlaceId": "way_996093251",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.09,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim and head toward FL using the most direct campus path.",
+        "Follow main pedestrian corridors to FL (OSM straight-line ~0.07 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9983909728__way_996093251__covered",
+      "fromPlaceId": "node_9983909728",
+      "toPlaceId": "way_996093251",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.13,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim via sheltered walkways or building linkways where available.",
+        "Continue toward FL prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9983909728__way_1007653223__fastest",
+      "fromPlaceId": "node_9983909728",
+      "toPlaceId": "way_1007653223",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim and head toward KK1 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK1 (OSM straight-line ~0.26 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9983909728__way_1007653223__covered",
+      "fromPlaceId": "node_9983909728",
+      "toPlaceId": "way_1007653223",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.39,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim via sheltered walkways or building linkways where available.",
+        "Continue toward KK1 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9983909728__way_1007727371__fastest",
+      "fromPlaceId": "node_9983909728",
+      "toPlaceId": "way_1007727371",
+      "label": "FASTEST",
+      "minutes": 8,
+      "distanceKm": 0.64,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": true,
+      "steps": [
+        "Start at Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim and head toward KK2 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK2 (OSM straight-line ~0.50 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9983909728__way_1007727371__covered",
+      "fromPlaceId": "node_9983909728",
+      "toPlaceId": "way_1007727371",
+      "label": "MOST_COVERED",
+      "minutes": 11,
+      "distanceKm": 0.73,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim via sheltered walkways or building linkways where available.",
+        "Continue toward KK2 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_10288666973__way_263611204__fastest",
+      "fromPlaceId": "node_10288666973",
+      "toPlaceId": "way_263611204",
+      "label": "FASTEST",
+      "minutes": 3,
+      "distanceKm": 0.24,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Fakulti Pendidikan and head toward Perpustakaan Utama using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Utama (OSM straight-line ~0.19 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_10288666973__way_263611204__covered",
+      "fromPlaceId": "node_10288666973",
+      "toPlaceId": "way_263611204",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.28,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Fakulti Pendidikan via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Utama prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_10288666973__way_995983171__fastest",
+      "fromPlaceId": "node_10288666973",
+      "toPlaceId": "way_995983171",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Fakulti Pendidikan and head toward FPE using the most direct campus path.",
+        "Follow main pedestrian corridors to FPE (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_10288666973__way_995983171__covered",
+      "fromPlaceId": "node_10288666973",
+      "toPlaceId": "way_995983171",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.29,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Fakulti Pendidikan via sheltered walkways or building linkways where available.",
+        "Continue toward FPE prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_10288666973__node_10293654313__fastest",
+      "fromPlaceId": "node_10288666973",
+      "toPlaceId": "node_10293654313",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.29,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Perpustakaan Fakulti Pendidikan and head toward Faculty of Science using the most direct campus path.",
+        "Follow main pedestrian corridors to Faculty of Science (OSM straight-line ~0.23 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_10288666973__node_10293654313__covered",
+      "fromPlaceId": "node_10288666973",
+      "toPlaceId": "node_10293654313",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.33,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Perpustakaan Fakulti Pendidikan via sheltered walkways or building linkways where available.",
+        "Continue toward Faculty of Science prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_11375642390__node_9197859038__fastest",
+      "fromPlaceId": "node_11375642390",
+      "toPlaceId": "node_9197859038",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.15,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at T.J. Danaraj Medical Library and head toward Fakulti Perubatan using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Perubatan (OSM straight-line ~0.11 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_11375642390__node_9197859038__covered",
+      "fromPlaceId": "node_11375642390",
+      "toPlaceId": "node_9197859038",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.19,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart T.J. Danaraj Medical Library via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Perubatan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_11375642390__node_9197859029__fastest",
+      "fromPlaceId": "node_11375642390",
+      "toPlaceId": "node_9197859029",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.26,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at T.J. Danaraj Medical Library and head toward Fakulti Farmasi using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Farmasi (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_11375642390__node_9197859029__covered",
+      "fromPlaceId": "node_11375642390",
+      "toPlaceId": "node_9197859029",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.3,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart T.J. Danaraj Medical Library via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Farmasi prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_11375642390__way_992791288__fastest",
+      "fromPlaceId": "node_11375642390",
+      "toPlaceId": "way_992791288",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.38,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at T.J. Danaraj Medical Library and head toward FAB using the most direct campus path.",
+        "Follow main pedestrian corridors to FAB (OSM straight-line ~0.30 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_11375642390__way_992791288__covered",
+      "fromPlaceId": "node_11375642390",
+      "toPlaceId": "way_992791288",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.44,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart T.J. Danaraj Medical Library via sheltered walkways or building linkways where available.",
+        "Continue toward FAB prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791286__way_1162441098__fastest",
+      "fromPlaceId": "way_992791286",
+      "toPlaceId": "way_1162441098",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.31,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FSKTM and head toward KK7 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK7 (OSM straight-line ~0.25 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791286__way_1162441098__covered",
+      "fromPlaceId": "way_992791286",
+      "toPlaceId": "way_1162441098",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.36,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FSKTM via sheltered walkways or building linkways where available.",
+        "Continue toward KK7 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791286__way_1031055118__fastest",
+      "fromPlaceId": "way_992791286",
+      "toPlaceId": "way_1031055118",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.38,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FSKTM and head toward KK10 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK10 (OSM straight-line ~0.30 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791286__way_1031055118__covered",
+      "fromPlaceId": "way_992791286",
+      "toPlaceId": "way_1031055118",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.44,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FSKTM via sheltered walkways or building linkways where available.",
+        "Continue toward KK10 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791286__node_9197840692__fastest",
+      "fromPlaceId": "way_992791286",
+      "toPlaceId": "node_9197840692",
+      "label": "FASTEST",
+      "minutes": 8,
+      "distanceKm": 0.59,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at FSKTM and head toward APM using the most direct campus path.",
+        "Follow main pedestrian corridors to APM (OSM straight-line ~0.46 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791286__node_9197840692__covered",
+      "fromPlaceId": "way_992791286",
+      "toPlaceId": "node_9197840692",
+      "label": "MOST_COVERED",
+      "minutes": 10,
+      "distanceKm": 0.67,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FSKTM via sheltered walkways or building linkways where available.",
+        "Continue toward APM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791287__way_992791288__fastest",
+      "fromPlaceId": "way_992791287",
+      "toPlaceId": "way_992791288",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.16,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Kejuruteraan and head toward FAB using the most direct campus path.",
+        "Follow main pedestrian corridors to FAB (OSM straight-line ~0.13 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791287__way_992791288__covered",
+      "fromPlaceId": "way_992791287",
+      "toPlaceId": "way_992791288",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.2,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Kejuruteraan via sheltered walkways or building linkways where available.",
+        "Continue toward FAB prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791287__node_9202935651__fastest",
+      "fromPlaceId": "way_992791287",
+      "toPlaceId": "node_9202935651",
+      "label": "FASTEST",
+      "minutes": 3,
+      "distanceKm": 0.19,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Kejuruteraan and head toward Perpustakaan Alam Bina using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Alam Bina (OSM straight-line ~0.15 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791287__node_9202935651__covered",
+      "fromPlaceId": "way_992791287",
+      "toPlaceId": "node_9202935651",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.23,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Kejuruteraan via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Alam Bina prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791287__way_995983168__fastest",
+      "fromPlaceId": "way_992791287",
+      "toPlaceId": "way_995983168",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.27,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Kejuruteraan and head toward Perpustakaan Peringatan Za'ba using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Peringatan Za'ba (OSM straight-line ~0.21 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791287__way_995983168__covered",
+      "fromPlaceId": "way_992791287",
+      "toPlaceId": "way_995983168",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.31,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Kejuruteraan via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Peringatan Za'ba prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791288__node_9202935651__fastest",
+      "fromPlaceId": "way_992791288",
+      "toPlaceId": "node_9202935651",
+      "label": "FASTEST",
+      "minutes": 1,
+      "distanceKm": 0.05,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FAB and head toward Perpustakaan Alam Bina using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Alam Bina (OSM straight-line ~0.03 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791288__node_9202935651__covered",
+      "fromPlaceId": "way_992791288",
+      "toPlaceId": "node_9202935651",
+      "label": "MOST_COVERED",
+      "minutes": 2,
+      "distanceKm": 0.09,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FAB via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Alam Bina prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791288__way_992791287__fastest",
+      "fromPlaceId": "way_992791288",
+      "toPlaceId": "way_992791287",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.16,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FAB and head toward Fakulti Kejuruteraan using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Kejuruteraan (OSM straight-line ~0.13 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791288__way_992791287__covered",
+      "fromPlaceId": "way_992791288",
+      "toPlaceId": "way_992791287",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.2,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FAB via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Kejuruteraan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992791288__way_1007727371__fastest",
+      "fromPlaceId": "way_992791288",
+      "toPlaceId": "way_1007727371",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FAB and head toward KK2 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK2 (OSM straight-line ~0.27 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992791288__way_1007727371__covered",
+      "fromPlaceId": "way_992791288",
+      "toPlaceId": "way_1007727371",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.39,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FAB via sheltered walkways or building linkways where available.",
+        "Continue toward KK2 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_995983171__way_995983168__fastest",
+      "fromPlaceId": "way_995983171",
+      "toPlaceId": "way_995983168",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.12,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FPE and head toward Perpustakaan Peringatan Za'ba using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Peringatan Za'ba (OSM straight-line ~0.09 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_995983171__way_995983168__covered",
+      "fromPlaceId": "way_995983171",
+      "toPlaceId": "way_995983168",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.16,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FPE via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Peringatan Za'ba prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_995983171__node_10288666973__fastest",
+      "fromPlaceId": "way_995983171",
+      "toPlaceId": "node_10288666973",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FPE and head toward Perpustakaan Fakulti Pendidikan using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Fakulti Pendidikan (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_995983171__node_10288666973__covered",
+      "fromPlaceId": "way_995983171",
+      "toPlaceId": "node_10288666973",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.29,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FPE via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Fakulti Pendidikan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_995983171__way_263611204__fastest",
+      "fromPlaceId": "way_995983171",
+      "toPlaceId": "way_263611204",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.31,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FPE and head toward Perpustakaan Utama using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Utama (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_995983171__way_263611204__covered",
+      "fromPlaceId": "way_995983171",
+      "toPlaceId": "way_263611204",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.35,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FPE via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Utama prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996053340__way_996669810__fastest",
+      "fromPlaceId": "way_996053340",
+      "toPlaceId": "way_996669810",
+      "label": "FASTEST",
+      "minutes": 9,
+      "distanceKm": 0.69,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at API and head toward KK11 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK11 (OSM straight-line ~0.54 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996053340__way_996669810__covered",
+      "fromPlaceId": "way_996053340",
+      "toPlaceId": "way_996669810",
+      "label": "MOST_COVERED",
+      "minutes": 11,
+      "distanceKm": 0.78,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart API via sheltered walkways or building linkways where available.",
+        "Continue toward KK11 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996053340__way_996047856__fastest",
+      "fromPlaceId": "way_996053340",
+      "toPlaceId": "way_996047856",
+      "label": "FASTEST",
+      "minutes": 10,
+      "distanceKm": 0.78,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at API and head toward KK5 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK5 (OSM straight-line ~0.61 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996053340__way_996047856__covered",
+      "fromPlaceId": "way_996053340",
+      "toPlaceId": "way_996047856",
+      "label": "MOST_COVERED",
+      "minutes": 13,
+      "distanceKm": 0.89,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart API via sheltered walkways or building linkways where available.",
+        "Continue toward KK5 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996053340__way_1031055118__fastest",
+      "fromPlaceId": "way_996053340",
+      "toPlaceId": "way_1031055118",
+      "label": "FASTEST",
+      "minutes": 13,
+      "distanceKm": 1.03,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at API and head toward KK10 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK10 (OSM straight-line ~0.81 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996053340__way_1031055118__covered",
+      "fromPlaceId": "way_996053340",
+      "toPlaceId": "way_1031055118",
+      "label": "MOST_COVERED",
+      "minutes": 17,
+      "distanceKm": 1.18,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart API via sheltered walkways or building linkways where available.",
+        "Continue toward KK10 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996093251__node_9983909728__fastest",
+      "fromPlaceId": "way_996093251",
+      "toPlaceId": "node_9983909728",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.09,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FL and head toward Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim (OSM straight-line ~0.07 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996093251__node_9983909728__covered",
+      "fromPlaceId": "way_996093251",
+      "toPlaceId": "node_9983909728",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.13,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FL via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996093251__way_1007653223__fastest",
+      "fromPlaceId": "way_996093251",
+      "toPlaceId": "way_1007653223",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.27,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FL and head toward KK1 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK1 (OSM straight-line ~0.21 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996093251__way_1007653223__covered",
+      "fromPlaceId": "way_996093251",
+      "toPlaceId": "way_1007653223",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.31,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FL via sheltered walkways or building linkways where available.",
+        "Continue toward KK1 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996093251__way_1007727371__fastest",
+      "fromPlaceId": "way_996093251",
+      "toPlaceId": "way_1007727371",
+      "label": "FASTEST",
+      "minutes": 8,
+      "distanceKm": 0.57,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at FL and head toward KK2 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK2 (OSM straight-line ~0.44 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996093251__way_1007727371__covered",
+      "fromPlaceId": "way_996093251",
+      "toPlaceId": "way_1007727371",
+      "label": "MOST_COVERED",
+      "minutes": 10,
+      "distanceKm": 0.65,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FL via sheltered walkways or building linkways where available.",
+        "Continue toward KK2 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031937364__way_992786250__fastest",
+      "fromPlaceId": "way_1031937364",
+      "toPlaceId": "way_992786250",
+      "label": "FASTEST",
+      "minutes": 3,
+      "distanceKm": 0.21,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at IPS and head toward KK12 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK12 (OSM straight-line ~0.16 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031937364__way_992786250__covered",
+      "fromPlaceId": "way_1031937364",
+      "toPlaceId": "way_992786250",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart IPS via sheltered walkways or building linkways where available.",
+        "Continue toward KK12 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031937364__way_1031937388__fastest",
+      "fromPlaceId": "way_1031937364",
+      "toPlaceId": "way_1031937388",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.26,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at IPS and head toward PASUM using the most direct campus path.",
+        "Follow main pedestrian corridors to PASUM (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031937364__way_1031937388__covered",
+      "fromPlaceId": "way_1031937364",
+      "toPlaceId": "way_1031937388",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.3,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart IPS via sheltered walkways or building linkways where available.",
+        "Continue toward PASUM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031937364__way_996047856__fastest",
+      "fromPlaceId": "way_1031937364",
+      "toPlaceId": "way_996047856",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.44,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at IPS and head toward KK5 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK5 (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031937364__way_996047856__covered",
+      "fromPlaceId": "way_1031937364",
+      "toPlaceId": "way_996047856",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.5,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart IPS via sheltered walkways or building linkways where available.",
+        "Continue toward KK5 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031937388__way_1031937364__fastest",
+      "fromPlaceId": "way_1031937388",
+      "toPlaceId": "way_1031937364",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.26,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at PASUM and head toward IPS using the most direct campus path.",
+        "Follow main pedestrian corridors to IPS (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031937388__way_1031937364__covered",
+      "fromPlaceId": "way_1031937388",
+      "toPlaceId": "way_1031937364",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.3,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart PASUM via sheltered walkways or building linkways where available.",
+        "Continue toward IPS prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031937388__node_9197859028__fastest",
+      "fromPlaceId": "way_1031937388",
+      "toPlaceId": "node_9197859028",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.36,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at PASUM and head toward FSK using the most direct campus path.",
+        "Follow main pedestrian corridors to FSK (OSM straight-line ~0.28 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031937388__node_9197859028__covered",
+      "fromPlaceId": "way_1031937388",
+      "toPlaceId": "node_9197859028",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.41,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart PASUM via sheltered walkways or building linkways where available.",
+        "Continue toward FSK prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031937388__way_992786250__fastest",
+      "fromPlaceId": "way_1031937388",
+      "toPlaceId": "way_992786250",
       "label": "FASTEST",
       "minutes": 6,
       "distanceKm": 0.45,
-      "coveredPercent": 25,
-      "shadedPercent": 55,
-      "hasStairs": true,
-      "steps": [
-        "Exit KK10 through the east pedestrian path",
-        "Take the hillside stairs toward the Engineering parking lot",
-        "Enter Faculty of Engineering Block K"
-      ]
-    },
-    {
-      "id": "kk10-engineering-covered",
-      "fromPlaceId": "kk10",
-      "toPlaceId": "engineering",
-      "label": "MOST_COVERED",
-      "minutes": 9,
-      "distanceKm": 0.62,
-      "coveredPercent": 78,
-      "shadedPercent": 85,
-      "hasStairs": false,
-      "steps": [
-        "Walk along the KK10 covered roadside path",
-        "Follow the sheltered pedestrian walkway around the Engineering perimeter",
-        "Enter Faculty of Engineering through the main level-access foyer"
-      ]
-    },
-    {
-      "id": "umsentral-fsktm-fastest",
-      "fromPlaceId": "um-sentral",
-      "toPlaceId": "fsktm",
-      "label": "FASTEST",
-      "minutes": 8,
-      "distanceKm": 0.68,
       "coveredPercent": 35,
-      "shadedPercent": 60,
-      "hasStairs": false,
-      "steps": [
-        "Head north from UM Sentral bus bay",
-        "Walk past UM Sports Centre along the main footpath",
-        "Enter FSKTM via the front plaza"
-      ]
-    },
-    {
-      "id": "umsentral-fsktm-covered",
-      "fromPlaceId": "um-sentral",
-      "toPlaceId": "fsktm",
-      "label": "MOST_COVERED",
-      "minutes": 11,
-      "distanceKm": 0.80,
-      "coveredPercent": 82,
-      "shadedPercent": 88,
-      "hasStairs": true,
-      "steps": [
-        "Follow the UM Sentral covered bus walkway",
-        "Continue under the sheltered linkway past KK7",
-        "Take the covered steps to FSKTM Block A"
-      ]
-    },
-    {
-      "id": "kk8-sports-fastest",
-      "fromPlaceId": "kk8",
-      "toPlaceId": "um-sports-centre",
-      "label": "FASTEST",
-      "minutes": 5,
-      "distanceKm": 0.40,
-      "coveredPercent": 15,
       "shadedPercent": 45,
       "hasStairs": false,
       "steps": [
-        "Exit KK8 main gate and turn right",
-        "Walk along the tree-lined footpath toward UM Arena",
-        "Enter UM Sports Centre main entrance"
+        "Start at PASUM and head toward KK12 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK12 (OSM straight-line ~0.35 km; verify exact turns on-site)."
       ]
     },
     {
-      "id": "kk8-sports-covered",
-      "fromPlaceId": "kk8",
-      "toPlaceId": "um-sports-centre",
+      "id": "way_1031937388__way_992786250__covered",
+      "fromPlaceId": "way_1031937388",
+      "toPlaceId": "way_992786250",
+      "label": "MOST_COVERED",
+      "minutes": 8,
+      "distanceKm": 0.51,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart PASUM via sheltered walkways or building linkways where available.",
+        "Continue toward KK12 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031983519__way_1021004515__fastest",
+      "fromPlaceId": "way_1031983519",
+      "toPlaceId": "way_1021004515",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FLL and head toward KK3 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK3 (OSM straight-line ~0.19 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031983519__way_1021004515__covered",
+      "fromPlaceId": "way_1031983519",
+      "toPlaceId": "way_1021004515",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.29,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FLL via sheltered walkways or building linkways where available.",
+        "Continue toward KK3 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031983519__node_10288666973__fastest",
+      "fromPlaceId": "way_1031983519",
+      "toPlaceId": "node_10288666973",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.36,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FLL and head toward Perpustakaan Fakulti Pendidikan using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Fakulti Pendidikan (OSM straight-line ~0.28 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031983519__node_10288666973__covered",
+      "fromPlaceId": "way_1031983519",
+      "toPlaceId": "node_10288666973",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.41,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FLL via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Fakulti Pendidikan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031983519__node_10293654313__fastest",
+      "fromPlaceId": "way_1031983519",
+      "toPlaceId": "node_10293654313",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.38,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FLL and head toward Faculty of Science using the most direct campus path.",
+        "Follow main pedestrian corridors to Faculty of Science (OSM straight-line ~0.30 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031983519__node_10293654313__covered",
+      "fromPlaceId": "way_1031983519",
+      "toPlaceId": "node_10293654313",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.44,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FLL via sheltered walkways or building linkways where available.",
+        "Continue toward Faculty of Science prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197840692__way_1021004515__fastest",
+      "fromPlaceId": "node_9197840692",
+      "toPlaceId": "way_1021004515",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.3,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at APM and head toward KK3 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK3 (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197840692__way_1021004515__covered",
+      "fromPlaceId": "node_9197840692",
+      "toPlaceId": "way_1021004515",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart APM via sheltered walkways or building linkways where available.",
+        "Continue toward KK3 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197840692__way_1162441098__fastest",
+      "fromPlaceId": "node_9197840692",
+      "toPlaceId": "way_1162441098",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at APM and head toward KK7 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK7 (OSM straight-line ~0.26 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197840692__way_1162441098__covered",
+      "fromPlaceId": "node_9197840692",
+      "toPlaceId": "way_1162441098",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.38,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart APM via sheltered walkways or building linkways where available.",
+        "Continue toward KK7 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197840692__way_1031983519__fastest",
+      "fromPlaceId": "node_9197840692",
+      "toPlaceId": "way_1031983519",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.4,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at APM and head toward FLL using the most direct campus path.",
+        "Follow main pedestrian corridors to FLL (OSM straight-line ~0.31 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197840692__way_1031983519__covered",
+      "fromPlaceId": "node_9197840692",
+      "toPlaceId": "way_1031983519",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.45,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart APM via sheltered walkways or building linkways where available.",
+        "Continue toward FLL prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859028__way_1031937388__fastest",
+      "fromPlaceId": "node_9197859028",
+      "toPlaceId": "way_1031937388",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.36,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at FSK and head toward PASUM using the most direct campus path.",
+        "Follow main pedestrian corridors to PASUM (OSM straight-line ~0.28 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859028__way_1031937388__covered",
+      "fromPlaceId": "node_9197859028",
+      "toPlaceId": "way_1031937388",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.41,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FSK via sheltered walkways or building linkways where available.",
+        "Continue toward PASUM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859028__way_263611204__fastest",
+      "fromPlaceId": "node_9197859028",
+      "toPlaceId": "way_263611204",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.43,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at FSK and head toward Perpustakaan Utama using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Utama (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859028__way_263611204__covered",
+      "fromPlaceId": "node_9197859028",
+      "toPlaceId": "way_263611204",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.49,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart FSK via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Utama prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859028__node_10293654313__fastest",
+      "fromPlaceId": "node_9197859028",
+      "toPlaceId": "node_10293654313",
+      "label": "FASTEST",
+      "minutes": 7,
+      "distanceKm": 0.5,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at FSK and head toward Faculty of Science using the most direct campus path.",
+        "Follow main pedestrian corridors to Faculty of Science (OSM straight-line ~0.39 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859028__node_10293654313__covered",
+      "fromPlaceId": "node_9197859028",
+      "toPlaceId": "node_10293654313",
+      "label": "MOST_COVERED",
+      "minutes": 8,
+      "distanceKm": 0.57,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart FSK via sheltered walkways or building linkways where available.",
+        "Continue toward Faculty of Science prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859029__node_9197859038__fastest",
+      "fromPlaceId": "node_9197859029",
+      "toPlaceId": "node_9197859038",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.14,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Farmasi and head toward Fakulti Perubatan using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Perubatan (OSM straight-line ~0.11 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859029__node_9197859038__covered",
+      "fromPlaceId": "node_9197859029",
+      "toPlaceId": "node_9197859038",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.18,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Farmasi via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Perubatan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859029__node_11375642390__fastest",
+      "fromPlaceId": "node_9197859029",
+      "toPlaceId": "node_11375642390",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.26,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Farmasi and head toward T.J. Danaraj Medical Library using the most direct campus path.",
+        "Follow main pedestrian corridors to T.J. Danaraj Medical Library (OSM straight-line ~0.20 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859029__node_11375642390__covered",
+      "fromPlaceId": "node_9197859029",
+      "toPlaceId": "node_11375642390",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.3,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Farmasi via sheltered walkways or building linkways where available.",
+        "Continue toward T.J. Danaraj Medical Library prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859029__way_995983171__fastest",
+      "fromPlaceId": "node_9197859029",
+      "toPlaceId": "way_995983171",
+      "label": "FASTEST",
+      "minutes": 7,
+      "distanceKm": 0.49,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at Fakulti Farmasi and head toward FPE using the most direct campus path.",
+        "Follow main pedestrian corridors to FPE (OSM straight-line ~0.38 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859029__way_995983171__covered",
+      "fromPlaceId": "node_9197859029",
+      "toPlaceId": "way_995983171",
       "label": "MOST_COVERED",
       "minutes": 8,
       "distanceKm": 0.56,
-      "coveredPercent": 70,
-      "shadedPercent": 82,
-      "hasStairs": true,
-      "steps": [
-        "Follow the KK8 covered perimeter walkway",
-        "Cross via the sheltered overhead linkway",
-        "Descend the covered stairs to UM Sports Centre"
-      ]
-    },
-    {
-      "id": "science-library-fastest",
-      "fromPlaceId": "science",
-      "toPlaceId": "main-library",
-      "label": "FASTEST",
-      "minutes": 4,
-      "distanceKm": 0.28,
-      "coveredPercent": 40,
+      "coveredPercent": 45,
       "shadedPercent": 60,
-      "hasStairs": true,
-      "steps": [
-        "Exit Faculty of Science main foyer",
-        "Take the central steps down toward Za'ba Memorial Library",
-        "Walk across to Main Library"
-      ]
-    },
-    {
-      "id": "science-library-covered",
-      "fromPlaceId": "science",
-      "toPlaceId": "main-library",
-      "label": "MOST_COVERED",
-      "minutes": 6,
-      "distanceKm": 0.40,
-      "coveredPercent": 88,
-      "shadedPercent": 92,
       "hasStairs": false,
       "steps": [
-        "Follow the Faculty of Science ground-floor covered corridor",
-        "Use the sheltered linkway past Za'ba Memorial Library",
-        "Enter Main Library via the step-free entrance"
+        "Depart Fakulti Farmasi via sheltered walkways or building linkways where available.",
+        "Continue toward FPE prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859038__node_9197859029__fastest",
+      "fromPlaceId": "node_9197859038",
+      "toPlaceId": "node_9197859029",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.14,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Perubatan and head toward Fakulti Farmasi using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Farmasi (OSM straight-line ~0.11 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859038__node_9197859029__covered",
+      "fromPlaceId": "node_9197859038",
+      "toPlaceId": "node_9197859029",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.18,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Perubatan via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Farmasi prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859038__node_11375642390__fastest",
+      "fromPlaceId": "node_9197859038",
+      "toPlaceId": "node_11375642390",
+      "label": "FASTEST",
+      "minutes": 2,
+      "distanceKm": 0.15,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Perubatan and head toward T.J. Danaraj Medical Library using the most direct campus path.",
+        "Follow main pedestrian corridors to T.J. Danaraj Medical Library (OSM straight-line ~0.11 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859038__node_11375642390__covered",
+      "fromPlaceId": "node_9197859038",
+      "toPlaceId": "node_11375642390",
+      "label": "MOST_COVERED",
+      "minutes": 3,
+      "distanceKm": 0.19,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Perubatan via sheltered walkways or building linkways where available.",
+        "Continue toward T.J. Danaraj Medical Library prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_9197859038__way_992791288__fastest",
+      "fromPlaceId": "node_9197859038",
+      "toPlaceId": "way_992791288",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.37,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at Fakulti Perubatan and head toward FAB using the most direct campus path.",
+        "Follow main pedestrian corridors to FAB (OSM straight-line ~0.29 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_9197859038__way_992791288__covered",
+      "fromPlaceId": "node_9197859038",
+      "toPlaceId": "way_992791288",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.42,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart Fakulti Perubatan via sheltered walkways or building linkways where available.",
+        "Continue toward FAB prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_10293654313__way_263611204__fastest",
+      "fromPlaceId": "node_10293654313",
+      "toPlaceId": "way_263611204",
+      "label": "FASTEST",
+      "minutes": 3,
+      "distanceKm": 0.24,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Faculty of Science and head toward Perpustakaan Utama using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Utama (OSM straight-line ~0.19 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_10293654313__way_263611204__covered",
+      "fromPlaceId": "node_10293654313",
+      "toPlaceId": "way_263611204",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.28,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Faculty of Science via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Utama prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_10293654313__node_10288666973__fastest",
+      "fromPlaceId": "node_10293654313",
+      "toPlaceId": "node_10288666973",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.29,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at Faculty of Science and head toward Perpustakaan Fakulti Pendidikan using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Fakulti Pendidikan (OSM straight-line ~0.23 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_10293654313__node_10288666973__covered",
+      "fromPlaceId": "node_10293654313",
+      "toPlaceId": "node_10288666973",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.33,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart Faculty of Science via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Fakulti Pendidikan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "node_10293654313__way_1031983519__fastest",
+      "fromPlaceId": "node_10293654313",
+      "toPlaceId": "way_1031983519",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.38,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at Faculty of Science and head toward FLL using the most direct campus path.",
+        "Follow main pedestrian corridors to FLL (OSM straight-line ~0.30 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "node_10293654313__way_1031983519__covered",
+      "fromPlaceId": "node_10293654313",
+      "toPlaceId": "way_1031983519",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.44,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart Faculty of Science via sheltered walkways or building linkways where available.",
+        "Continue toward FLL prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1007653223__way_996093251__fastest",
+      "fromPlaceId": "way_1007653223",
+      "toPlaceId": "way_996093251",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.27,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK1 and head toward FL using the most direct campus path.",
+        "Follow main pedestrian corridors to FL (OSM straight-line ~0.21 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1007653223__way_996093251__covered",
+      "fromPlaceId": "way_1007653223",
+      "toPlaceId": "way_996093251",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.31,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK1 via sheltered walkways or building linkways where available.",
+        "Continue toward FL prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1007653223__way_1007727371__fastest",
+      "fromPlaceId": "way_1007653223",
+      "toPlaceId": "way_1007727371",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.31,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK1 and head toward KK2 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK2 (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1007653223__way_1007727371__covered",
+      "fromPlaceId": "way_1007653223",
+      "toPlaceId": "way_1007727371",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.35,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK1 via sheltered walkways or building linkways where available.",
+        "Continue toward KK2 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1007653223__node_9983909728__fastest",
+      "fromPlaceId": "way_1007653223",
+      "toPlaceId": "node_9983909728",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK1 and head toward Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim (OSM straight-line ~0.26 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1007653223__node_9983909728__covered",
+      "fromPlaceId": "way_1007653223",
+      "toPlaceId": "node_9983909728",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.39,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK1 via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1007727371__way_992791287__fastest",
+      "fromPlaceId": "way_1007727371",
+      "toPlaceId": "way_992791287",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.3,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK2 and head toward Fakulti Kejuruteraan using the most direct campus path.",
+        "Follow main pedestrian corridors to Fakulti Kejuruteraan (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1007727371__way_992791287__covered",
+      "fromPlaceId": "way_1007727371",
+      "toPlaceId": "way_992791287",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.35,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK2 via sheltered walkways or building linkways where available.",
+        "Continue toward Fakulti Kejuruteraan prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1007727371__way_1007653223__fastest",
+      "fromPlaceId": "way_1007727371",
+      "toPlaceId": "way_1007653223",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.31,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK2 and head toward KK1 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK1 (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1007727371__way_1007653223__covered",
+      "fromPlaceId": "way_1007727371",
+      "toPlaceId": "way_1007653223",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.35,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK2 via sheltered walkways or building linkways where available.",
+        "Continue toward KK1 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1007727371__node_9202935651__fastest",
+      "fromPlaceId": "way_1007727371",
+      "toPlaceId": "node_9202935651",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.33,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK2 and head toward Perpustakaan Alam Bina using the most direct campus path.",
+        "Follow main pedestrian corridors to Perpustakaan Alam Bina (OSM straight-line ~0.26 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1007727371__node_9202935651__covered",
+      "fromPlaceId": "way_1007727371",
+      "toPlaceId": "node_9202935651",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.38,
+      "coveredPercent": 65,
+      "shadedPercent": 75,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK2 via sheltered walkways or building linkways where available.",
+        "Continue toward Perpustakaan Alam Bina prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1021004515__way_1031983519__fastest",
+      "fromPlaceId": "way_1021004515",
+      "toPlaceId": "way_1031983519",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK3 and head toward FLL using the most direct campus path.",
+        "Follow main pedestrian corridors to FLL (OSM straight-line ~0.19 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1021004515__way_1031983519__covered",
+      "fromPlaceId": "way_1021004515",
+      "toPlaceId": "way_1031983519",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.29,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK3 via sheltered walkways or building linkways where available.",
+        "Continue toward FLL prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1021004515__way_1162441098__fastest",
+      "fromPlaceId": "way_1021004515",
+      "toPlaceId": "way_1162441098",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.3,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK3 and head toward KK7 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK7 (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1021004515__way_1162441098__covered",
+      "fromPlaceId": "way_1021004515",
+      "toPlaceId": "way_1162441098",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK3 via sheltered walkways or building linkways where available.",
+        "Continue toward KK7 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1021004515__node_9197840692__fastest",
+      "fromPlaceId": "way_1021004515",
+      "toPlaceId": "node_9197840692",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.3,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK3 and head toward APM using the most direct campus path.",
+        "Follow main pedestrian corridors to APM (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1021004515__node_9197840692__covered",
+      "fromPlaceId": "way_1021004515",
+      "toPlaceId": "node_9197840692",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK3 via sheltered walkways or building linkways where available.",
+        "Continue toward APM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996047856__way_992786250__fastest",
+      "fromPlaceId": "way_996047856",
+      "toPlaceId": "way_992786250",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.43,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK5 and head toward KK12 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK12 (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996047856__way_992786250__covered",
+      "fromPlaceId": "way_996047856",
+      "toPlaceId": "way_992786250",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.49,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK5 via sheltered walkways or building linkways where available.",
+        "Continue toward KK12 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996047856__way_996669810__fastest",
+      "fromPlaceId": "way_996047856",
+      "toPlaceId": "way_996669810",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.44,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK5 and head toward KK11 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK11 (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996047856__way_996669810__covered",
+      "fromPlaceId": "way_996047856",
+      "toPlaceId": "way_996669810",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.5,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK5 via sheltered walkways or building linkways where available.",
+        "Continue toward KK11 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996047856__way_1031937364__fastest",
+      "fromPlaceId": "way_996047856",
+      "toPlaceId": "way_1031937364",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.44,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK5 and head toward IPS using the most direct campus path.",
+        "Follow main pedestrian corridors to IPS (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996047856__way_1031937364__covered",
+      "fromPlaceId": "way_996047856",
+      "toPlaceId": "way_1031937364",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.5,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK5 via sheltered walkways or building linkways where available.",
+        "Continue toward IPS prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1162441098__way_1021004515__fastest",
+      "fromPlaceId": "way_1162441098",
+      "toPlaceId": "way_1021004515",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.3,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK7 and head toward KK3 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK3 (OSM straight-line ~0.24 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1162441098__way_1021004515__covered",
+      "fromPlaceId": "way_1162441098",
+      "toPlaceId": "way_1021004515",
+      "label": "MOST_COVERED",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK7 via sheltered walkways or building linkways where available.",
+        "Continue toward KK3 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1162441098__way_992791286__fastest",
+      "fromPlaceId": "way_1162441098",
+      "toPlaceId": "way_992791286",
+      "label": "FASTEST",
+      "minutes": 4,
+      "distanceKm": 0.31,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK7 and head toward FSKTM using the most direct campus path.",
+        "Follow main pedestrian corridors to FSKTM (OSM straight-line ~0.25 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1162441098__way_992791286__covered",
+      "fromPlaceId": "way_1162441098",
+      "toPlaceId": "way_992791286",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.36,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK7 via sheltered walkways or building linkways where available.",
+        "Continue toward FSKTM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1162441098__node_9197840692__fastest",
+      "fromPlaceId": "way_1162441098",
+      "toPlaceId": "node_9197840692",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.34,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK7 and head toward APM using the most direct campus path.",
+        "Follow main pedestrian corridors to APM (OSM straight-line ~0.26 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1162441098__node_9197840692__covered",
+      "fromPlaceId": "way_1162441098",
+      "toPlaceId": "node_9197840692",
+      "label": "MOST_COVERED",
+      "minutes": 6,
+      "distanceKm": 0.38,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK7 via sheltered walkways or building linkways where available.",
+        "Continue toward APM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031055118__way_992791286__fastest",
+      "fromPlaceId": "way_1031055118",
+      "toPlaceId": "way_992791286",
+      "label": "FASTEST",
+      "minutes": 5,
+      "distanceKm": 0.38,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK10 and head toward FSKTM using the most direct campus path.",
+        "Follow main pedestrian corridors to FSKTM (OSM straight-line ~0.30 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031055118__way_992791286__covered",
+      "fromPlaceId": "way_1031055118",
+      "toPlaceId": "way_992791286",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.44,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK10 via sheltered walkways or building linkways where available.",
+        "Continue toward FSKTM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031055118__way_1162441098__fastest",
+      "fromPlaceId": "way_1031055118",
+      "toPlaceId": "way_1162441098",
+      "label": "FASTEST",
+      "minutes": 9,
+      "distanceKm": 0.7,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at KK10 and head toward KK7 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK7 (OSM straight-line ~0.55 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031055118__way_1162441098__covered",
+      "fromPlaceId": "way_1031055118",
+      "toPlaceId": "way_1162441098",
+      "label": "MOST_COVERED",
+      "minutes": 12,
+      "distanceKm": 0.8,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK10 via sheltered walkways or building linkways where available.",
+        "Continue toward KK7 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_1031055118__node_9197840692__fastest",
+      "fromPlaceId": "way_1031055118",
+      "toPlaceId": "node_9197840692",
+      "label": "FASTEST",
+      "minutes": 12,
+      "distanceKm": 0.95,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at KK10 and head toward APM using the most direct campus path.",
+        "Follow main pedestrian corridors to APM (OSM straight-line ~0.74 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_1031055118__node_9197840692__covered",
+      "fromPlaceId": "way_1031055118",
+      "toPlaceId": "node_9197840692",
+      "label": "MOST_COVERED",
+      "minutes": 16,
+      "distanceKm": 1.09,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK10 via sheltered walkways or building linkways where available.",
+        "Continue toward APM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996669810__way_996047856__fastest",
+      "fromPlaceId": "way_996669810",
+      "toPlaceId": "way_996047856",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.44,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK11 and head toward KK5 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK5 (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996669810__way_996047856__covered",
+      "fromPlaceId": "way_996669810",
+      "toPlaceId": "way_996047856",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.5,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK11 via sheltered walkways or building linkways where available.",
+        "Continue toward KK5 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996669810__way_992786250__fastest",
+      "fromPlaceId": "way_996669810",
+      "toPlaceId": "way_992786250",
+      "label": "FASTEST",
+      "minutes": 8,
+      "distanceKm": 0.59,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at KK11 and head toward KK12 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK12 (OSM straight-line ~0.46 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996669810__way_992786250__covered",
+      "fromPlaceId": "way_996669810",
+      "toPlaceId": "way_992786250",
+      "label": "MOST_COVERED",
+      "minutes": 10,
+      "distanceKm": 0.67,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK11 via sheltered walkways or building linkways where available.",
+        "Continue toward KK12 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_996669810__way_996053340__fastest",
+      "fromPlaceId": "way_996669810",
+      "toPlaceId": "way_996053340",
+      "label": "FASTEST",
+      "minutes": 9,
+      "distanceKm": 0.69,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": true,
+      "steps": [
+        "Start at KK11 and head toward API using the most direct campus path.",
+        "Follow main pedestrian corridors to API (OSM straight-line ~0.54 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_996669810__way_996053340__covered",
+      "fromPlaceId": "way_996669810",
+      "toPlaceId": "way_996053340",
+      "label": "MOST_COVERED",
+      "minutes": 11,
+      "distanceKm": 0.78,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK11 via sheltered walkways or building linkways where available.",
+        "Continue toward API prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992786250__way_1031937364__fastest",
+      "fromPlaceId": "way_992786250",
+      "toPlaceId": "way_1031937364",
+      "label": "FASTEST",
+      "minutes": 3,
+      "distanceKm": 0.21,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK12 and head toward IPS using the most direct campus path.",
+        "Follow main pedestrian corridors to IPS (OSM straight-line ~0.16 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992786250__way_1031937364__covered",
+      "fromPlaceId": "way_992786250",
+      "toPlaceId": "way_1031937364",
+      "label": "MOST_COVERED",
+      "minutes": 4,
+      "distanceKm": 0.25,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK12 via sheltered walkways or building linkways where available.",
+        "Continue toward IPS prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992786250__way_996047856__fastest",
+      "fromPlaceId": "way_992786250",
+      "toPlaceId": "way_996047856",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.43,
+      "coveredPercent": 30,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK12 and head toward KK5 using the most direct campus path.",
+        "Follow main pedestrian corridors to KK5 (OSM straight-line ~0.34 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992786250__way_996047856__covered",
+      "fromPlaceId": "way_992786250",
+      "toPlaceId": "way_996047856",
+      "label": "MOST_COVERED",
+      "minutes": 7,
+      "distanceKm": 0.49,
+      "coveredPercent": 45,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK12 via sheltered walkways or building linkways where available.",
+        "Continue toward KK5 prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
+      ]
+    },
+    {
+      "id": "way_992786250__way_1031937388__fastest",
+      "fromPlaceId": "way_992786250",
+      "toPlaceId": "way_1031937388",
+      "label": "FASTEST",
+      "minutes": 6,
+      "distanceKm": 0.45,
+      "coveredPercent": 35,
+      "shadedPercent": 45,
+      "hasStairs": false,
+      "steps": [
+        "Start at KK12 and head toward PASUM using the most direct campus path.",
+        "Follow main pedestrian corridors to PASUM (OSM straight-line ~0.35 km; verify exact turns on-site)."
+      ]
+    },
+    {
+      "id": "way_992786250__way_1031937388__covered",
+      "fromPlaceId": "way_992786250",
+      "toPlaceId": "way_1031937388",
+      "label": "MOST_COVERED",
+      "minutes": 8,
+      "distanceKm": 0.51,
+      "coveredPercent": 50,
+      "shadedPercent": 60,
+      "hasStairs": false,
+      "steps": [
+        "Depart KK12 via sheltered walkways or building linkways where available.",
+        "Continue toward PASUM prioritizing shade and cover (estimate; field-verify stairs and shelter before final sign-off)."
       ]
     }
   ]
