@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * The campus places from PlaceRepository, for the class form and the cards: a slot saves the
- * place's id, the screen shows its name. Plain Java, unit-tested. Owner: Member 2.
+ * place's id, the screen shows its name. Owner: Member 2.
  */
 final class CampusPlaces {
 
@@ -39,7 +39,7 @@ final class CampusPlaces {
         return new ArrayList<>(namesById.values()).toArray(new String[0]);
     }
 
-    /** "fsktm" -> its full name. An unknown id is returned as it is. */
+    /** An unknown id is returned as it is. */
     @Nullable
     String nameOf(@Nullable String id) {
         String name = namesById.get(id);
@@ -75,8 +75,6 @@ final class CampusPlaces {
         }
         return null;
     }
-
-    /** The catalogue writes "AND" in capitals where the place names have "&". */
     private static String simplify(String name) {
         return name.toUpperCase(Locale.ROOT).replace("&", " AND ").trim().replaceAll("\\s+", " ");
     }
