@@ -2,12 +2,11 @@ package com.umotion.app.ui.routes;
 
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -17,7 +16,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.google.android.material.textfield.TextInputLayout;
 import com.umotion.app.R;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.HazardReport;
@@ -41,6 +41,8 @@ public class RoutesFragment extends Fragment {
     private FragmentRoutesBinding binding;
     private RoutesViewModel viewModel;
     private List<Place> allPlaces = Collections.emptyList();
+    private PlaceOptionAdapter originOptions;
+    private PlaceOptionAdapter destinationOptions;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -60,24 +62,97 @@ public class RoutesFragment extends Fragment {
     }
 
     private void setupInputs() {
-        binding.etPlaceSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                updatePlacesCountText();
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) { }
+        originOptions = setupPlaceBox(binding.etOrigin, true);
+        destinationOptions = setupPlaceBox(binding.etDestination, false);
+        binding.btnSwap.setOnClickListener(v -> {
+            confirmPlace(true);
+            confirmPlace(false);
+            viewModel.swapPlaces();
         });
-
-        binding.etOrigin.setOnClickListener(v -> showPlacePicker(true));
-        binding.etDestination.setOnClickListener(v -> showPlacePicker(false));
-        binding.btnSwap.setOnClickListener(v -> viewModel.swapPlaces());
         binding.btnFindRoutes.setOnClickListener(v -> onFindRoutesClicked());
         binding.btnRetryPlaces.setOnClickListener(v -> viewModel.loadPlaces());
+    }
+
+    /** FR-07: type a name or alias to get suggestions, or tap to scroll through every place. */
+    private PlaceOptionAdapter setupPlaceBox(MaterialAutoCompleteTextView box, boolean isOrigin) {
+        PlaceOptionAdapter options = new PlaceOptionAdapter(requireContext());
+        box.setAdapter(options);
+        // Same width as the box, so long names wrap instead of running off the screen.
+        box.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft) {
+                box.setDropDownWidth(right - left);
+            }
+        });
+        box.setOnClickListener(v -> {
+            if (!box.isPopupShowing() && options.getCount() > 0) {
+                box.showDropDown();
+            }
+        });
+        box.setOnItemClickListener((parent, v, position, id) -> {
+            choosePlace(isOrigin, (Place) parent.getItemAtPosition(position));
+            hideKeyboard();
+        });
+        box.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                boxLayout(isOrigin).setErrorEnabled(false);   // also removes the space for it
+            } else if (binding != null) {
+                confirmPlace(isOrigin);
+            }
+        });
+        return options;
+    }
+
+    private void choosePlace(boolean isOrigin, @Nullable Place place) {
+        if (isOrigin) {
+            viewModel.setOrigin(place);
+        } else {
+            viewModel.setDestination(place);
+        }
+    }
+
+    /**
+     * Turns text that was typed but not picked from the list into a place, e.g. "fsktm".
+     * Returns false, and says so under the box, if it isn't clear which place is meant.
+     */
+    private boolean confirmPlace(boolean isOrigin) {
+        String typed = textOf(isOrigin ? binding.etOrigin : binding.etDestination);
+        Place chosen = (isOrigin ? viewModel.getSelectedOrigin() : viewModel.getSelectedDestination()).getValue();
+        boxLayout(isOrigin).setErrorEnabled(false);   // also removes the space for it
+        if (chosen != null && RoutesViewModel.displayName(chosen).trim().equals(typed)) {
+            return true;
+        }
+        if (typed.isEmpty()) {
+            if (chosen != null) {
+                choosePlace(isOrigin, null);
+            }
+            return true;
+        }
+        Place match = RoutesViewModel.matchPlace(allPlaces, typed);
+        if (match == null) {
+            boxLayout(isOrigin).setError(getString(R.string.routes_error_pick_place));
+            return false;
+        }
+        choosePlace(isOrigin, match);
+        return true;
+    }
+
+    private TextInputLayout boxLayout(boolean isOrigin) {
+        return isOrigin ? binding.tilOrigin : binding.tilDestination;
+    }
+
+    /** Shows the chosen place. "false" = don't treat it as typing, which would open the list. */
+    private void showPlace(boolean isOrigin, @Nullable Place place) {
+        (isOrigin ? binding.etOrigin : binding.etDestination)
+                .setText(RoutesViewModel.displayName(place), false);
+        (isOrigin ? originOptions : destinationOptions).showAll();
+        boxLayout(isOrigin).setErrorEnabled(false);   // also removes the space for it
+    }
+
+    private void hideKeyboard() {
+        InputMethodManager keyboard = requireContext().getSystemService(InputMethodManager.class);
+        if (keyboard != null) {
+            keyboard.hideSoftInputFromWindow(binding.getRoot().getWindowToken(), 0);
+        }
     }
 
     private void observeViewModel() {
@@ -103,66 +178,32 @@ public class RoutesFragment extends Fragment {
                 binding.btnRetryPlaces.setVisibility(View.VISIBLE);
             } else if (resource.status == Resource.Status.SUCCESS) {
                 allPlaces = resource.data != null ? resource.data : Collections.emptyList();
-                updatePlacesCountText();
+                showPlacesLoaded();
             }
         });
 
-        viewModel.getSelectedOrigin().observe(getViewLifecycleOwner(), place ->
-                binding.etOrigin.setText(place != null ? formatPlaceDisplay(place) : ""));
-
-        viewModel.getSelectedDestination().observe(getViewLifecycleOwner(), place ->
-                binding.etDestination.setText(place != null ? formatPlaceDisplay(place) : ""));
+        viewModel.getSelectedOrigin().observe(getViewLifecycleOwner(), place -> showPlace(true, place));
+        viewModel.getSelectedDestination().observe(getViewLifecycleOwner(), place -> showPlace(false, place));
 
         viewModel.getPlanResult().observe(getViewLifecycleOwner(), this::renderPlanResult);
     }
 
-    private void updatePlacesCountText() {
+    private void showPlacesLoaded() {
+        originOptions.setPlaces(allPlaces);
+        destinationOptions.setPlaces(allPlaces);
         binding.tvPlacesStatus.setTextColor(resolveThemeColor(com.google.android.material.R.attr.colorOnSurfaceVariant));
-        if (allPlaces.isEmpty()) {
-            binding.tvPlacesStatus.setText(R.string.routes_places_empty);
-            binding.btnRetryPlaces.setVisibility(View.VISIBLE);
-            return;
-        }
-        binding.btnRetryPlaces.setVisibility(View.GONE);
-        String query = textOf(binding.etPlaceSearch);
-        List<Place> filtered = RoutesViewModel.filterPlaces(allPlaces, query);
-        if (query.isEmpty()) {
-            binding.tvPlacesStatus.setText(getString(R.string.routes_places_count, allPlaces.size()));
-        } else {
-            binding.tvPlacesStatus.setText(getString(R.string.routes_places_filtered_count, filtered.size()));
-        }
-    }
-
-    private void showPlacePicker(boolean isOrigin) {
-        if (allPlaces.isEmpty()) {
-            showMessage(getString(R.string.routes_places_empty), false);
-            return;
-        }
-        String query = textOf(binding.etPlaceSearch);
-        List<Place> filtered = RoutesViewModel.filterPlaces(allPlaces, query);
-        if (filtered.isEmpty()) {
-            showMessage(getString(R.string.routes_no_matching_places, query), false);
-            return;
-        }
-        String[] labels = new String[filtered.size()];
-        for (int i = 0; i < filtered.size(); i++) {
-            labels[i] = formatPlaceDisplay(filtered.get(i));
-        }
-
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(isOrigin ? R.string.routes_pick_origin : R.string.routes_pick_destination)
-                .setAdapter(new PlaceOptionAdapter(requireContext(), labels), (dialog, which) -> {
-                    Place picked = filtered.get(which);
-                    if (isOrigin) {
-                        viewModel.setOrigin(picked);
-                    } else {
-                        viewModel.setDestination(picked);
-                    }
-                })
-                .show();
+        binding.tvPlacesStatus.setText(allPlaces.isEmpty() ? getString(R.string.routes_places_empty)
+                : getString(R.string.routes_places_count, allPlaces.size()));
+        binding.btnRetryPlaces.setVisibility(allPlaces.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void onFindRoutesClicked() {
+        boolean originOk = confirmPlace(true);
+        boolean destinationOk = confirmPlace(false);
+        if (!originOk || !destinationOk) {
+            return;
+        }
+        hideKeyboard();
         Place origin = viewModel.getSelectedOrigin().getValue();
         Place destination = viewModel.getSelectedDestination().getValue();
         if (origin == null || destination == null) {
@@ -356,14 +397,6 @@ public class RoutesFragment extends Fragment {
             return getString(R.string.routes_label_covered);
         }
         return label != null && !label.isEmpty() ? label : getString(R.string.nav_routes);
-    }
-
-    private String formatPlaceDisplay(Place place) {
-        String name = place.name != null ? place.name : place.id;
-        if (place.aliases != null && !place.aliases.isEmpty()) {
-            return name + " (" + TextUtils.join(", ", place.aliases) + ")";
-        }
-        return name;
     }
 
     private void showMessage(String message, boolean isError) {
