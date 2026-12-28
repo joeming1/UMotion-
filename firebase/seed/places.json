@@ -252,6 +252,87 @@
       "lng": 101.6535846
     },
     {
+      "id": "arts-social-sciences",
+      "name": "Faculty of Arts & Social Sciences",
+      "aliases": [
+        "FASS",
+        "Fakulti Seni & Sains Sosial",
+        "Arts",
+        "Social Sciences",
+        "Sastera"
+      ],
+      "type": "FACULTY",
+      "lat": 3.1210881,
+      "lng": 101.6518503
+    },
+    {
+      "id": "education",
+      "name": "Faculty of Education",
+      "aliases": [
+        "Fakulti Pendidikan",
+        "Education"
+      ],
+      "type": "FACULTY",
+      "lat": 3.1201448,
+      "lng": 101.6523877
+    },
+    {
+      "id": "dentistry",
+      "name": "Faculty of Dentistry",
+      "aliases": [
+        "Fakulti Pergigian",
+        "Dentistry"
+      ],
+      "type": "FACULTY",
+      "lat": 3.1112314,
+      "lng": 101.653193
+    },
+    {
+      "id": "sports-science",
+      "name": "Faculty of Sports & Exercise Science",
+      "aliases": [
+        "Pusat Sukan & Sains Eksesais",
+        "Sports Science"
+      ],
+      "type": "FACULTY",
+      "lat": 3.1300387,
+      "lng": 101.6596982
+    },
+    {
+      "id": "dtc",
+      "name": "Dewan Tunku Canselor",
+      "aliases": [
+        "DTC"
+      ],
+      "type": "HALL",
+      "lat": 3.1214642,
+      "lng": 101.6565565
+    },
+    {
+      "id": "um-sentral",
+      "name": "UM Sentral Bus Hub",
+      "aliases": [
+        "UM Sentral",
+        "UM Central",
+        "Bus Hub"
+      ],
+      "type": "OTHER",
+      "lat": 3.1210993,
+      "lng": 101.6535246
+    },
+    {
+      "id": "um-sports-centre",
+      "name": "UM Sports Centre",
+      "aliases": [
+        "Sports Centre",
+        "Pusat Sukan",
+        "UM Arena"
+      ],
+      "type": "OTHER",
+      "lat": 3.1301553,
+      "lng": 101.6592693
+    },
+    {
       "id": "kk1",
       "name": "Kolej Kediaman Pertama (KK1)",
       "aliases": [
@@ -288,6 +369,18 @@
       "lng": 101.6504647
     },
     {
+      "id": "kk4",
+      "name": "Kolej Kediaman Bestari (KK4)",
+      "aliases": [
+        "KK4",
+        "Bestari",
+        "Kolej 4"
+      ],
+      "type": "COLLEGE",
+      "lat": 3.125,
+      "lng": 101.6494
+    },
+    {
       "id": "kk5",
       "name": "Kolej Kediaman Dayasari (KK5)",
       "aliases": [
@@ -300,6 +393,18 @@
       "lng": 101.6585124
     },
     {
+      "id": "kk6",
+      "name": "Kolej Kediaman Ibnu Sina (KK6)",
+      "aliases": [
+        "KK6",
+        "Ibnu Sina",
+        "Kolej 6"
+      ],
+      "type": "COLLEGE",
+      "lat": 3.1150023,
+      "lng": 101.6550284
+    },
+    {
       "id": "kk7",
       "name": "Kolej Kediaman Za'ba (KK7)",
       "aliases": [
@@ -310,6 +415,30 @@
       "type": "COLLEGE",
       "lat": 3.1262029,
       "lng": 101.6506193
+    },
+    {
+      "id": "kk8",
+      "name": "Kolej Kediaman Kinabalu (KK8)",
+      "aliases": [
+        "KK8",
+        "Kinabalu",
+        "Kolej 8"
+      ],
+      "type": "COLLEGE",
+      "lat": 3.1299,
+      "lng": 101.6493
+    },
+    {
+      "id": "kk9",
+      "name": "Kolej Kediaman Tun Syed Zahiruddin (KK9)",
+      "aliases": [
+        "KK9",
+        "Tun Syed Zahiruddin",
+        "Kolej 9"
+      ],
+      "type": "COLLEGE",
+      "lat": 3.1212,
+      "lng": 101.6454
     },
     {
       "id": "kk10",
@@ -346,6 +475,17 @@
       "type": "COLLEGE",
       "lat": 3.1254031,
       "lng": 101.6606876
+    },
+    {
+      "id": "kk13",
+      "name": "Kolej Kediaman Ke-13 (KK13)",
+      "aliases": [
+        "KK13",
+        "Kolej 13"
+      ],
+      "type": "COLLEGE",
+      "lat": 3.1203465,
+      "lng": 101.6402973
     }
   ]
 }

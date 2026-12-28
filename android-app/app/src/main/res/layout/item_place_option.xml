@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One place in the From / To dialog on the Routes screen. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.UMotion.Text.Body"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_option_row"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/touch_target"
+    android:paddingHorizontal="@dimen/space_l"
+    android:paddingVertical="@dimen/space_s" />

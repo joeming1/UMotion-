@@ -151,7 +151,7 @@ public class RoutesFragment extends Fragment {
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(isOrigin ? R.string.routes_pick_origin : R.string.routes_pick_destination)
-                .setItems(labels, (dialog, which) -> {
+                .setAdapter(new PlaceOptionAdapter(requireContext(), labels), (dialog, which) -> {
                     Place picked = filtered.get(which);
                     if (isOrigin) {
                         viewModel.setOrigin(picked);
@@ -290,7 +290,7 @@ public class RoutesFragment extends Fragment {
         populateSteps(itemBinding.containerSteps, route.steps, false);
         itemBinding.containerSteps.setVisibility(View.GONE);
         itemBinding.btnToggleSteps.setText(getString(R.string.routes_steps_show, stepCount));
-        itemBinding.btnToggleSteps.setOnClickListener(v -> {
+        itemBinding.getRoot().setOnClickListener(v -> {
             boolean showing = itemBinding.containerSteps.getVisibility() == View.VISIBLE;
             if (showing) {
                 itemBinding.containerSteps.setVisibility(View.GONE);

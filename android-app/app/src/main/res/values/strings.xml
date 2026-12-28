@@ -193,6 +193,7 @@
     <string name="routes_step_line">%1$d. %2$s</string>
     <string name="routes_label_fastest">Fastest</string>
     <string name="routes_label_covered">Most covered</string>
+    <string name="routes_attribution">Estimated from map data © OpenStreetMap contributors</string>
 
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>

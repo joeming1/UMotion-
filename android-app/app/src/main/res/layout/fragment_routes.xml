@@ -224,5 +224,12 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/space_m"
             android:orientation="vertical" />
+
+        <!-- Required by the OpenStreetMap licence (ODbL) -->
+        <TextView
+            style="@style/Widget.UMotion.Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/routes_attribution" />
     </LinearLayout>
 </ScrollView>
