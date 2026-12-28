@@ -1,339 +1,351 @@
 {
+  "_note": "Universiti Malaya campus places. Coordinates from OpenStreetMap. The app, saved timetable slots and routes.json use the ids, so don't rename them. Faculty names match the course catalogue. Aliases are what students type (search and AI assistant).",
   "items": [
     {
-      "id": "way_263611204",
-      "name": "Perpustakaan Utama",
-      "fullName": "Perpustakaan Utama",
+      "id": "main-library",
+      "name": "Main Library",
+      "aliases": [
+        "Perpustakaan Utama",
+        "UM Library",
+        "Central Library",
+        "Library",
+        "Main Lib"
+      ],
+      "type": "LIBRARY",
       "lat": 3.1203572,
-      "lng": 101.6540619,
-      "category": "library",
-      "aliases": [
-        "main library",
-        "um library",
-        "central library"
-      ]
+      "lng": 101.6540619
     },
     {
-      "id": "way_995983168",
-      "name": "Perpustakaan Peringatan Za'ba",
-      "fullName": "Perpustakaan Peringatan Za'ba",
+      "id": "zaba-library",
+      "name": "Za'ba Memorial Library",
+      "aliases": [
+        "Perpustakaan Peringatan Za'ba",
+        "Zaba Library",
+        "Za'ba"
+      ],
+      "type": "LIBRARY",
       "lat": 3.1186516,
-      "lng": 101.6535688,
-      "category": "library",
-      "aliases": [
-        "zaba library",
-        "za'ba"
-      ]
+      "lng": 101.6535688
     },
     {
-      "id": "node_9202935651",
-      "name": "Perpustakaan Alam Bina",
-      "fullName": "Perpustakaan Alam Bina",
+      "id": "built-environment-library",
+      "name": "Built Environment Library",
+      "aliases": [
+        "Perpustakaan Alam Bina",
+        "FAB Library"
+      ],
+      "type": "LIBRARY",
       "lat": 3.1161656,
-      "lng": 101.6554355,
-      "category": "library",
-      "aliases": [
-        "fab library"
-      ]
+      "lng": 101.6554355
     },
     {
-      "id": "node_9983909728",
-      "name": "Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim",
-      "fullName": "Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim",
+      "id": "law-library",
+      "name": "Tan Sri Professor Ahmad Ibrahim Law Library",
+      "aliases": [
+        "Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim",
+        "Law Library"
+      ],
+      "type": "LIBRARY",
       "lat": 3.1177099,
-      "lng": 101.6617424,
-      "category": "library",
-      "aliases": [
-        "law library"
-      ]
+      "lng": 101.6617424
     },
     {
-      "id": "node_10288666973",
-      "name": "Perpustakaan Fakulti Pendidikan",
-      "fullName": "Perpustakaan Fakulti Pendidikan",
+      "id": "education-library",
+      "name": "Faculty of Education Library",
+      "aliases": [
+        "Perpustakaan Fakulti Pendidikan",
+        "Education Library"
+      ],
+      "type": "LIBRARY",
       "lat": 3.1203394,
-      "lng": 101.6523641,
-      "category": "library",
-      "aliases": [
-        "education library"
-      ]
+      "lng": 101.6523641
     },
     {
-      "id": "node_11375642390",
+      "id": "medical-library",
       "name": "T.J. Danaraj Medical Library",
-      "fullName": "T.J. Danaraj Medical Library",
+      "aliases": [
+        "Medical Library"
+      ],
+      "type": "LIBRARY",
       "lat": 3.1143267,
-      "lng": 101.6534067,
-      "category": "library",
-      "aliases": [
-        "medical library"
-      ]
+      "lng": 101.6534067
     },
     {
-      "id": "way_992791286",
-      "name": "FSKTM",
-      "fullName": "Fakulti Sains Komputer & Teknologi Maklumat",
+      "id": "fsktm",
+      "name": "Faculty of Computer Science & Information Technology",
+      "aliases": [
+        "FSKTM",
+        "Fakulti Sains Komputer & Teknologi Maklumat",
+        "Computer Science",
+        "FSKTM UM",
+        "FCSIT"
+      ],
+      "type": "FACULTY",
       "lat": 3.1284075,
-      "lng": 101.6504943,
-      "category": "faculty",
-      "aliases": [
-        "fsktm",
-        "computer science",
-        "fsktm um"
-      ]
+      "lng": 101.6504943
     },
     {
-      "id": "way_992791287",
-      "name": "Fakulti Kejuruteraan",
-      "fullName": "Fakulti Kejuruteraan",
+      "id": "engineering",
+      "name": "Faculty of Engineering",
+      "aliases": [
+        "Fakulti Kejuruteraan",
+        "Engineering",
+        "FK",
+        "UM Engineering"
+      ],
+      "type": "FACULTY",
       "lat": 3.1174744,
-      "lng": 101.6551023,
-      "category": "faculty",
-      "aliases": [
-        "engineering",
-        "fk",
-        "um engineering"
-      ]
+      "lng": 101.6551023
     },
     {
-      "id": "way_992791288",
-      "name": "FAB",
-      "fullName": "Fakulti Alam Bina",
+      "id": "built-environment",
+      "name": "Faculty of Built Environment",
+      "aliases": [
+        "FAB",
+        "Fakulti Alam Bina",
+        "Built Environment",
+        "FAB UM"
+      ],
+      "type": "FACULTY",
       "lat": 3.1163264,
-      "lng": 101.6552015,
-      "category": "faculty",
-      "aliases": [
-        "built environment",
-        "fab um"
-      ]
+      "lng": 101.6552015
     },
     {
-      "id": "way_995983171",
-      "name": "FPE",
-      "fullName": "Fakulti Perniagaan & Ekonomi",
+      "id": "fbe",
+      "name": "Faculty of Business & Economics",
+      "aliases": [
+        "FPE",
+        "Fakulti Perniagaan & Ekonomi",
+        "Business",
+        "Economics",
+        "FPE UM",
+        "FBE",
+        "FEP",
+        "FEA"
+      ],
+      "type": "FACULTY",
       "lat": 3.1186028,
-      "lng": 101.652755,
-      "category": "faculty",
-      "aliases": [
-        "business",
-        "economics",
-        "fpe um"
-      ]
+      "lng": 101.652755
     },
     {
-      "id": "way_996053340",
-      "name": "API",
-      "fullName": "Akademi Pengajian Islam",
+      "id": "islamic-studies",
+      "name": "Academy of Islamic Studies",
+      "aliases": [
+        "API",
+        "Akademi Pengajian Islam",
+        "Islamic Studies",
+        "API UM"
+      ],
+      "type": "FACULTY",
       "lat": 3.1328865,
-      "lng": 101.6574125,
-      "category": "faculty",
-      "aliases": [
-        "islamic studies",
-        "api um"
-      ]
+      "lng": 101.6574125
     },
     {
-      "id": "way_996093251",
-      "name": "FL",
-      "fullName": "Fakulti Undang-Undang",
+      "id": "law",
+      "name": "Faculty of Law",
+      "aliases": [
+        "FL",
+        "Fakulti Undang-Undang",
+        "Law"
+      ],
+      "type": "FACULTY",
       "lat": 3.1179905,
-      "lng": 101.6612188,
-      "category": "faculty",
-      "aliases": [
-        "law",
-        "faculty of law"
-      ]
+      "lng": 101.6612188
     },
     {
-      "id": "way_1031937364",
-      "name": "IPS",
-      "fullName": "Institut Pengajian Termaju",
+      "id": "advanced-studies",
+      "name": "Institute for Advanced Studies",
+      "aliases": [
+        "IPS",
+        "Institut Pengajian Termaju",
+        "IAS",
+        "Advanced Studies"
+      ],
+      "type": "FACULTY",
       "lat": 3.1245726,
-      "lng": 101.6594666,
-      "category": "faculty",
-      "aliases": [
-        "ias",
-        "advanced studies"
-      ]
+      "lng": 101.6594666
     },
     {
-      "id": "way_1031937388",
-      "name": "PASUM",
-      "fullName": "Pusat Asasi Sains Universiti Malaya",
+      "id": "pasum",
+      "name": "Centre for Foundation Studies in Science",
+      "aliases": [
+        "PASUM",
+        "Pusat Asasi Sains Universiti Malaya",
+        "Foundation",
+        "Asasi"
+      ],
+      "type": "FACULTY",
       "lat": 3.1228393,
-      "lng": 101.6588737,
-      "category": "faculty",
-      "aliases": [
-        "foundation",
-        "asasi"
-      ]
+      "lng": 101.6588737
     },
     {
-      "id": "way_1031983519",
-      "name": "FLL",
-      "fullName": "Fakulti Bahasa & Linguistik",
+      "id": "languages",
+      "name": "Faculty of Languages & Linguistics",
+      "aliases": [
+        "FLL",
+        "Fakulti Bahasa & Linguistik",
+        "Languages",
+        "Linguistics"
+      ],
+      "type": "FACULTY",
       "lat": 3.1224291,
-      "lng": 101.6509195,
-      "category": "faculty",
-      "aliases": [
-        "languages",
-        "linguistics"
-      ]
+      "lng": 101.6509195
     },
     {
-      "id": "node_9197840692",
-      "name": "APM",
-      "fullName": "Akademi Pengajian Melayu",
+      "id": "malay-studies",
+      "name": "Academy of Malay Studies",
+      "aliases": [
+        "APM",
+        "Akademi Pengajian Melayu",
+        "Malay Studies"
+      ],
+      "type": "FACULTY",
       "lat": 3.1247553,
-      "lng": 101.6524817,
-      "category": "faculty",
-      "aliases": [
-        "malay studies"
-      ]
+      "lng": 101.6524817
     },
     {
-      "id": "node_9197859028",
-      "name": "FSK",
-      "fullName": "Fakulti Seni Kreatif",
+      "id": "creative-arts",
+      "name": "Faculty of Creative Arts",
+      "aliases": [
+        "FSK",
+        "Fakulti Seni Kreatif",
+        "Creative Arts",
+        "FOCA"
+      ],
+      "type": "FACULTY",
       "lat": 3.1211432,
-      "lng": 101.6570026,
-      "category": "faculty",
-      "aliases": [
-        "creative arts",
-        "foca"
-      ]
+      "lng": 101.6570026
     },
     {
-      "id": "node_9197859029",
-      "name": "Fakulti Farmasi",
-      "fullName": "Fakulti Farmasi",
+      "id": "pharmacy",
+      "name": "Faculty of Pharmacy",
+      "aliases": [
+        "Fakulti Farmasi",
+        "Pharmacy"
+      ],
+      "type": "FACULTY",
       "lat": 3.1152892,
-      "lng": 101.6518722,
-      "category": "faculty",
-      "aliases": [
-        "pharmacy"
-      ]
+      "lng": 101.6518722
     },
     {
-      "id": "node_9197859038",
-      "name": "Fakulti Perubatan",
-      "fullName": "Fakulti Perubatan",
+      "id": "medicine",
+      "name": "Faculty of Medicine",
+      "aliases": [
+        "Fakulti Perubatan",
+        "Medicine",
+        "FOM"
+      ],
+      "type": "FACULTY",
       "lat": 3.1151913,
-      "lng": 101.6528649,
-      "category": "faculty",
-      "aliases": [
-        "medicine",
-        "fom"
-      ]
+      "lng": 101.6528649
     },
     {
-      "id": "node_10293654313",
+      "id": "science",
       "name": "Faculty of Science",
-      "fullName": "Faculty of Science",
+      "aliases": [
+        "Science",
+        "Fakulti Sains",
+        "FS"
+      ],
+      "type": "FACULTY",
       "lat": 3.1219596,
-      "lng": 101.6535846,
-      "category": "faculty",
-      "aliases": [
-        "science",
-        "fakulti sains"
-      ]
+      "lng": 101.6535846
     },
     {
-      "id": "way_1007653223",
-      "name": "KK1",
-      "fullName": "Kolej Kediaman Pertama (KK1)",
+      "id": "kk1",
+      "name": "Kolej Kediaman Pertama (KK1)",
+      "aliases": [
+        "KK1",
+        "Kolej Kediaman Pertama",
+        "Kolej 1"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1174119,
-      "lng": 101.6593829,
-      "category": "residential_college",
-      "aliases": [
-        "kk1",
-        "kolej kediaman pertama"
-      ]
+      "lng": 101.6593829
     },
     {
-      "id": "way_1007727371",
-      "name": "KK2",
-      "fullName": "Kolej Kediaman Tuanku Bahiyah (KK2)",
+      "id": "kk2",
+      "name": "Kolej Kediaman Tuanku Bahiyah (KK2)",
+      "aliases": [
+        "KK2",
+        "Tuanku Bahiyah",
+        "Kolej 2"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1176356,
-      "lng": 101.6572283,
-      "category": "residential_college",
-      "aliases": [
-        "kk2",
-        "tuanku bahiyah"
-      ]
+      "lng": 101.6572283
     },
     {
-      "id": "way_1021004515",
-      "name": "KK3",
-      "fullName": "Kolej Kediaman Tuanku Kurshiah (KK3)",
+      "id": "kk3",
+      "name": "Kolej Kediaman Tuanku Kurshiah (KK3)",
+      "aliases": [
+        "KK3",
+        "Tuanku Kurshiah",
+        "Kolej 3"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1240943,
-      "lng": 101.6504647,
-      "category": "residential_college",
-      "aliases": [
-        "kk3",
-        "tuanku kurshiah"
-      ]
+      "lng": 101.6504647
     },
     {
-      "id": "way_996047856",
-      "name": "KK5",
-      "fullName": "Kolej Kediaman Dayasari (KK5)",
+      "id": "kk5",
+      "name": "Kolej Kediaman Dayasari (KK5)",
+      "aliases": [
+        "KK5",
+        "Dayasari",
+        "Kolej 5"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1275159,
-      "lng": 101.6585124,
-      "category": "residential_college",
-      "aliases": [
-        "kk5",
-        "dayasari"
-      ]
+      "lng": 101.6585124
     },
     {
-      "id": "way_1162441098",
-      "name": "KK7",
-      "fullName": "Kolej Kediaman Za'ba (KK7)",
+      "id": "kk7",
+      "name": "Kolej Kediaman Za'ba (KK7)",
+      "aliases": [
+        "KK7",
+        "Za'ba College",
+        "Kolej 7"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1262029,
-      "lng": 101.6506193,
-      "category": "residential_college",
-      "aliases": [
-        "kk7",
-        "zaba",
-        "za'ba"
-      ]
+      "lng": 101.6506193
     },
     {
-      "id": "way_1031055118",
-      "name": "KK10",
-      "fullName": "Kolej Kediaman Tun Ahmad Zaidi (KK10)",
+      "id": "kk10",
+      "name": "Kolej Kediaman Tun Ahmad Zaidi (KK10)",
+      "aliases": [
+        "KK10",
+        "Tun Ahmad Zaidi",
+        "Kolej 10"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1311017,
-      "lng": 101.6503828,
-      "category": "residential_college",
-      "aliases": [
-        "kk10",
-        "tun ahmad zaidi"
-      ]
+      "lng": 101.6503828
     },
     {
-      "id": "way_996669810",
-      "name": "KK11",
-      "fullName": "Kolej Kediaman Raja Ungku Aziz (KK11)",
+      "id": "kk11",
+      "name": "Kolej Kediaman Raja Ungku Aziz (KK11)",
+      "aliases": [
+        "KK11",
+        "Ungku Aziz",
+        "Kolej 11"
+      ],
+      "type": "COLLEGE",
       "lat": 3.1295165,
-      "lng": 101.6608715,
-      "category": "residential_college",
-      "aliases": [
-        "kk11",
-        "ungku aziz"
-      ]
+      "lng": 101.6608715
     },
     {
-      "id": "way_992786250",
-      "name": "KK12",
-      "fullName": "Kolej Kediaman Raja Dr. Nazrin Shah (KK12)",
-      "lat": 3.1254031,
-      "lng": 101.6606876,
-      "category": "residential_college",
+      "id": "kk12",
+      "name": "Kolej Kediaman Raja Dr. Nazrin Shah (KK12)",
       "aliases": [
-        "kk12",
-        "nazrin shah"
-      ]
+        "KK12",
+        "Nazrin Shah",
+        "Kolej 12"
+      ],
+      "type": "COLLEGE",
+      "lat": 3.1254031,
+      "lng": 101.6606876
     }
   ]
 }
