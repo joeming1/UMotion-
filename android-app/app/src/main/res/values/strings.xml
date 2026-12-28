@@ -158,7 +158,6 @@
 
     <!-- Routes (FR-07 to FR-09) -->
     <string name="routes_title">Plan a campus walk</string>
-    <string name="routes_search_hint">Filter places by name or alias (e.g. FSKTM, Library)</string>
     <string name="routes_origin_hint">From</string>
     <string name="routes_destination_hint">To</string>
     <string name="routes_max_minutes_hint">Max walk time in min (optional)</string>
@@ -168,11 +167,8 @@
     <string name="routes_loading_places">Loading campus places…</string>
     <string name="routes_places_empty">No campus places found yet. Seed places or tap Retry.</string>
     <string name="routes_loading_routes">Finding the best routes…</string>
-    <string name="routes_places_count">%1$d places available</string>
-    <string name="routes_places_filtered_count">%1$d matching places</string>
-    <string name="routes_pick_origin">Select starting place</string>
-    <string name="routes_pick_destination">Select destination</string>
-    <string name="routes_no_matching_places">No places match "%1$s". Clear the filter to see all places.</string>
+    <string name="routes_places_count">%1$d places. Type a name or short form (e.g. FSKTM), or scroll the list.</string>
+    <string name="routes_error_pick_place">Pick a place from the list.</string>
     <string name="routes_error_select_both">Please select both a starting place and a destination.</string>
     <string name="routes_error_same_place">Starting place and destination must be different.</string>
     <string name="routes_error_invalid_minutes">Enter a valid number of minutes (1 or more).</string>
@@ -193,6 +189,7 @@
     <string name="routes_step_line">%1$d. %2$s</string>
     <string name="routes_label_fastest">Fastest</string>
     <string name="routes_label_covered">Most covered</string>
+    <string name="routes_attribution">Estimated from map data © OpenStreetMap contributors</string>
 
     <!-- Placeholders (replace when the module is built) -->
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>

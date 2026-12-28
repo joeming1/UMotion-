@@ -1,5 +1,6 @@
 package com.umotion.app.data.repository;
 
+import com.google.firebase.firestore.Filter;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.umotion.app.data.DataCallback;
 import com.umotion.app.data.FirestorePaths;
@@ -7,7 +8,9 @@ import com.umotion.app.data.model.Route;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Owner: Member 3. Public methods are the module's data contract: other modules call them.
@@ -17,7 +20,8 @@ public class RouteRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private final AuthRepository auth = new AuthRepository();
-    private List<Route> cachedRoutes;
+    /** Routes already read, by pair of place ids. */
+    private final Map<String, List<Route>> cachedRoutes = new HashMap<>();
 
     /** FR-08: all routes between two places, in either direction. Used by Members 2, 4 and 5. */
     public void getRoutesBetween(String placeIdA, String placeIdB, DataCallback<List<Route>> callback) {
@@ -40,28 +44,30 @@ public class RouteRepository {
             return;
         }
 
-        if (cachedRoutes != null) {
-            callback.onSuccess(filterAndSortRoutes(cachedRoutes, idA, idB));
+        String pair = idA.compareTo(idB) < 0 ? idA + "|" + idB : idB + "|" + idA;
+        List<Route> cached = cachedRoutes.get(pair);
+        if (cached != null) {
+            callback.onSuccess(sortRoutes(cached, idA));
             return;
         }
 
+        // Only this pair: there are over 1,000 routes, and Firestore counts every document read.
         db.collection(FirestorePaths.ROUTES)
+                .where(Filter.or(
+                        Filter.and(Filter.equalTo("fromPlaceId", idA), Filter.equalTo("toPlaceId", idB)),
+                        Filter.and(Filter.equalTo("fromPlaceId", idB), Filter.equalTo("toPlaceId", idA))))
                 .get()
                 .addOnSuccessListener(snapshot -> {
-                    List<Route> allRoutes = new ArrayList<>();
+                    List<Route> routes = new ArrayList<>();
                     for (Route route : snapshot.toObjects(Route.class)) {
-                        if (route == null) {
-                            continue;
+                        if (route != null) {
+                            routes.add(withSteps(route));
                         }
-                        if (route.steps == null) {
-                            route.steps = new ArrayList<>();
-                        }
-                        allRoutes.add(route);
                     }
-                    if (!allRoutes.isEmpty()) {
-                        cachedRoutes = new ArrayList<>(allRoutes);
+                    if (!routes.isEmpty()) {
+                        cachedRoutes.put(pair, routes);
                     }
-                    callback.onSuccess(filterAndSortRoutes(allRoutes, idA, idB));
+                    callback.onSuccess(sortRoutes(routes, idA));
                 })
                 .addOnFailureListener(callback::onError);
     }
@@ -81,8 +87,8 @@ public class RouteRepository {
         }
         String normalizedId = routeId.trim();
 
-        if (cachedRoutes != null) {
-            for (Route route : cachedRoutes) {
+        for (List<Route> routes : cachedRoutes.values()) {
+            for (Route route : routes) {
                 if (normalizedId.equals(route.id)) {
                     callback.onSuccess(route);
                     return;
@@ -99,23 +105,29 @@ public class RouteRepository {
                         callback.onError(new IllegalArgumentException("Route not found: " + normalizedId));
                         return;
                     }
-                    if (route.steps == null) {
-                        route.steps = new ArrayList<>();
-                    }
-                    callback.onSuccess(route);
+                    callback.onSuccess(withSteps(route));
                 })
                 .addOnFailureListener(callback::onError);
     }
 
-    private static List<Route> filterAndSortRoutes(List<Route> routes, String idA, String idB) {
-        List<Route> matching = new ArrayList<>();
+    /** Quickest first, with the steps in the direction the user walks. */
+    private static List<Route> sortRoutes(List<Route> routes, String startPlaceId) {
+        List<Route> sorted = new ArrayList<>();
         for (Route route : routes) {
-            if (route.connects(idA, idB)) {
-                matching.add(route);
-            }
+            sorted.add(route.startingFrom(startPlaceId));
         }
-        matching.sort(Comparator.comparingLong((Route r) -> r.minutes)
+        sorted.sort(Comparator.comparingLong((Route r) -> r.minutes)
                 .thenComparing(r -> r.id == null ? "" : r.id));
-        return matching;
+        return sorted;
+    }
+
+    private static Route withSteps(Route route) {
+        if (route.steps == null) {
+            route.steps = new ArrayList<>();
+        }
+        if (route.stepsBack == null) {
+            route.stepsBack = new ArrayList<>();
+        }
+        return route;
     }
 }

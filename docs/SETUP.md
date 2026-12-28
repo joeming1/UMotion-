@@ -15,7 +15,8 @@
    firebase login
    cd firebase && firebase deploy --only firestore --project <project-id>
    ```
-6. Seed the campus places and routes (Member 3, after checking every place and measuring every route in `firebase/seed/places.json` and `firebase/seed/routes.json`):
+6. Seed the campus places and routes (Member 3):
+   - Places are in `firebase/seed/places.json`. After changing them, run `npm run routes` in `firebase/seed`. It works out the routes between every pair from OpenStreetMap and rewrites `routes.json`, so don't edit that file by hand.
    - Download a service-account key: Project settings → Service accounts → Generate new private key.
    - Save the key **outside the repo**. Never commit it.
    - Then run:
@@ -23,6 +24,7 @@
    cd firebase/seed && npm install
    GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json npm run seed -- <project-id>
    ```
+   - If the script says there are old documents, run it again with `--prune` at the end to delete them.
 
 ## 2. Every member
 1. Install the latest **Android Studio**.

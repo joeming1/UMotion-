@@ -20,6 +20,7 @@ import com.umotion.app.data.repository.UserRepository;
 import com.umotion.app.data.repository.WeatherRepository;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -147,34 +148,85 @@ public class RoutesViewModel extends ViewModel {
         selectedDestination.setValue(origin);
     }
 
-    /** FR-07: case-insensitive filter matching place name or any alias. */
+    /**
+     * FR-07: places whose name or an alias contains {@code query}, ignoring case. Best match first:
+     * the same text, then names that start with it, then the rest ("kk1" gives KK1 before KK10).
+     */
     public static List<Place> filterPlaces(@Nullable List<Place> allPlaces, @Nullable String query) {
         if (allPlaces == null || allPlaces.isEmpty()) {
             return Collections.emptyList();
         }
-        String normalized = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        String normalized = normalize(query);
         if (normalized.isEmpty()) {
             return new ArrayList<>(allPlaces);
         }
-        List<Place> matches = new ArrayList<>();
+        List<List<Place>> byRank = Arrays.asList(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         for (Place place : allPlaces) {
-            if (place == null) {
-                continue;
-            }
-            if (place.name != null && place.name.toLowerCase(Locale.ROOT).contains(normalized)) {
-                matches.add(place);
-                continue;
-            }
-            if (place.aliases != null) {
-                for (String alias : place.aliases) {
-                    if (alias != null && alias.toLowerCase(Locale.ROOT).contains(normalized)) {
-                        matches.add(place);
-                        break;
-                    }
-                }
+            int rank = place == null ? NO_MATCH : rank(place, normalized);
+            if (rank != NO_MATCH) {
+                byRank.get(rank).add(place);
             }
         }
+        List<Place> matches = new ArrayList<>();
+        for (List<Place> places : byRank) {
+            matches.addAll(places);
+        }
         return matches;
+    }
+
+    /**
+     * The place meant by typed text, without picking it from the list: the one with exactly this
+     * name or alias, or the only one that contains it. Null if there is none, or more than one.
+     */
+    @Nullable
+    public static Place matchPlace(@Nullable List<Place> allPlaces, @Nullable String typed) {
+        String normalized = normalize(typed);
+        if (normalized.isEmpty()) {
+            return null;
+        }
+        List<Place> matches = filterPlaces(allPlaces, typed);
+        if (matches.size() == 1) {
+            return matches.get(0);
+        }
+        boolean oneExact = matches.size() > 1 && rank(matches.get(0), normalized) == 0
+                && rank(matches.get(1), normalized) != 0;
+        return oneExact ? matches.get(0) : null;
+    }
+
+    /** What the From and To boxes show for a place. */
+    static String displayName(@Nullable Place place) {
+        if (place == null) {
+            return "";
+        }
+        return place.name != null ? place.name : place.id != null ? place.id : "";
+    }
+
+    private static final int NO_MATCH = 3;
+
+    /** 0 = same text, 1 = starts with it, 2 = contains it, {@link #NO_MATCH}. */
+    private static int rank(Place place, String normalizedQuery) {
+        int best = rank(place.name, normalizedQuery);
+        if (place.aliases != null) {
+            for (String alias : place.aliases) {
+                best = Math.min(best, rank(alias, normalizedQuery));
+            }
+        }
+        return best;
+    }
+
+    private static int rank(@Nullable String text, String normalizedQuery) {
+        String normalized = normalize(text);
+        if (normalized.equals(normalizedQuery)) {
+            return 0;
+        }
+        if (normalized.startsWith(normalizedQuery)) {
+            return 1;
+        }
+        return normalized.contains(normalizedQuery) ? 2 : NO_MATCH;
+    }
+
+    private static String normalize(@Nullable String text) {
+        return text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
     }
 
     /** FR-08 & FR-09: loads routes between origin and destination and picks the recommended route. */

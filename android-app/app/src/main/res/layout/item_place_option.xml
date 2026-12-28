@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One place in the From / To list on the Routes screen: its name, with its aliases below. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/touch_target"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/space_m"
+    android:paddingVertical="@dimen/space_s">
+
+    <TextView
+        android:id="@+id/tv_place_name"
+        style="@style/Widget.UMotion.Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tv_place_aliases"
+        style="@style/Widget.UMotion.Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="2" />
+</LinearLayout>
