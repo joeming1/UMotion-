@@ -79,5 +79,14 @@
             android:layout_marginTop="@dimen/space_s"
             android:minHeight="@dimen/touch_target"
             android:text="@string/routes_walked" />
+
+        <!-- FR-16: opens the report form with this route filled in -->
+        <Button
+            android:id="@+id/btn_report"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/routes_report" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

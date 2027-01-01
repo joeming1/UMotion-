@@ -204,6 +204,7 @@
     <string name="routes_mode_car">Car</string>
     <string name="routes_mode_bus">Bus</string>
     <string name="routes_mode_walk">I\'d have walked anyway</string>
+    <string name="routes_report">Report a problem</string>
     <string name="impact_empty">No walks yet. Find a route in Routes, then tap “I walked this route”.</string>
     <string name="routes_attribution">Estimated from map data © OpenStreetMap contributors</string>
 
@@ -246,4 +247,37 @@
     <string name="assistant_start_class">Starting from your %1$s class (%2$s). Not there? Say \"from …\".</string>
     <string name="assistant_start_college">Starting from your college (%1$s). Not there? Say \"from …\".</string>
     <string name="assistant_no_class">No more classes today 🎉 Where do you want to go?</string>
+
+    <!-- Route problem reports (FR-16, FR-17) -->
+    <string name="report_title">Report a route problem</string>
+    <string name="report_choose_places">Choose where the route starts and ends.</string>
+    <string name="report_loading_routes">Loading routes…</string>
+    <string name="report_error_places">Couldn\'t load campus places.</string>
+    <string name="report_error_routes">Couldn\'t load routes.</string>
+    <string name="report_which_route">Which route has the problem?</string>
+    <string name="report_route_option">%1$s · %2$d min · %3$.2f km</string>
+    <string name="report_error_route">Choose which route has the problem.</string>
+    <string name="report_type_hint">Problem</string>
+    <string name="report_error_type">Choose the problem.</string>
+    <string name="report_type_flood">Flood</string>
+    <string name="report_type_fallen_tree">Fallen tree</string>
+    <string name="report_type_blocked">Path blocked</string>
+    <string name="report_type_slippery">Slippery path</string>
+    <string name="report_type_other">Problem</string>
+    <string name="report_note_hint">Note (optional)</string>
+    <string name="report_submit">Submit report</string>
+    <string name="report_submitting">Submitting…</string>
+    <string name="report_submitted">Report submitted ✓</string>
+    <string name="report_submit_error">Couldn\'t submit your report. Please try again.</string>
+    <string name="report_active_title">Active reports</string>
+    <string name="report_refresh">Refresh</string>
+    <string name="report_active_empty">No active reports right now.</string>
+    <string name="report_active_error">Couldn\'t load reports.</string>
+    <string name="report_active_route">%1$s: %2$s ↔ %3$s</string>
+    <string name="report_active_route_unknown">Unknown route</string>
+    <string name="report_expires">Expires at %1$s</string>
+    <string name="report_still_there">Still there</string>
+    <string name="report_cleared">Cleared</string>
+    <string name="report_confirmed">Thanks, your answer is saved.</string>
+    <string name="report_confirm_error">Couldn\'t save your answer. Please try again.</string>
 </resources>

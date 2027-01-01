@@ -73,6 +73,8 @@ public class RoutesViewModel extends ViewModel {
     @Nullable private String tripFromId;
     @Nullable private String tripToId;
     private boolean tripStarted;
+    /** Time limit of the routes on screen. */
+    @Nullable private Integer plannedMaxMinutes;
 
     public LiveData<Resource<List<Place>>> getPlaces() {
         return places;
@@ -223,7 +225,7 @@ public class RoutesViewModel extends ViewModel {
 
     /** Null if there is no id, or no place with it. */
     @Nullable
-    static Place placeWithId(@Nullable List<Place> places, @Nullable String id) {
+    public static Place placeWithId(@Nullable List<Place> places, @Nullable String id) {
         if (places != null && id != null) {
             for (Place place : places) {
                 if (place != null && id.equals(place.id)) {
@@ -295,7 +297,7 @@ public class RoutesViewModel extends ViewModel {
     }
 
     /** What the From and To boxes show for a place. */
-    static String displayName(@Nullable Place place) {
+    public static String displayName(@Nullable Place place) {
         if (place == null) {
             return "";
         }
@@ -330,6 +332,32 @@ public class RoutesViewModel extends ViewModel {
         return text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
     }
 
+    /** FR-17: checks the routes on screen against the latest reports. Does nothing if there are none. */
+    public void refreshReports() {
+        Resource<RoutePlanResult> shown = planResult.getValue();
+        if (shown == null || shown.data == null) {
+            return;
+        }
+        RoutePlanResult old = shown.data;
+        reportRepository.getActiveReports(new DataCallback<List<HazardReport>>() {
+            @Override
+            public void onSuccess(List<HazardReport> reports) {
+                if (planResult.getValue() != shown || reports == null) {
+                    return;   // searched again since
+                }
+                Route recommended = routePlanner.choose(
+                        old.routes, old.weather, reports, old.preferences, plannedMaxMinutes);
+                planResult.setValue(Resource.success(new RoutePlanResult(
+                        old.routes, recommended, old.weather, reports, old.preferences)));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                // Keep showing the reports we had.
+            }
+        });
+    }
+
     /** FR-08 & FR-09: loads routes between origin and destination and picks the recommended route. */
     public void planRoutes(@Nullable Integer maxMinutes) {
         Place origin = selectedOrigin.getValue();
@@ -343,6 +371,7 @@ public class RoutesViewModel extends ViewModel {
             return;
         }
 
+        plannedMaxMinutes = maxMinutes;
         walkSave.setValue(null);   // new routes: a walk can be saved again
         isLoading.setValue(true);
         planResult.setValue(Resource.loading());
