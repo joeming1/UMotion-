@@ -1,16 +1,20 @@
 package com.umotion.app.data.repository;
 
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QuerySnapshot;
 import com.umotion.app.data.DataCallback;
 import com.umotion.app.data.FirestorePaths;
 import com.umotion.app.data.model.HazardReport;
 import com.umotion.app.data.model.ReportConfirmation;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
@@ -63,18 +67,68 @@ public class ReportRepository {
                 .addOnFailureListener(callback::onError);
     }
 
-    /** FR-17: reports that have not expired. Used by RoutePlanner (Member 3) to avoid routes. */
+    /**
+     * FR-17: reports that have not expired or been cleared. Used by RoutePlanner (Member 3) to
+     * avoid routes.
+     */
     public void getActiveReports(DataCallback<List<HazardReport>> callback) {
+        getReports(new DataCallback<List<HazardReport>>() {
+            @Override
+            public void onSuccess(List<HazardReport> reports) {
+                callback.onSuccess(withoutCleared(reports));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                callback.onError(e);
+            }
+        });
+    }
+
+    /** FR-17: reports that have not expired, with the newest answer to each, cleared ones too. */
+    public void getReports(DataCallback<List<HazardReport>> callback) {
         Timestamp now = Timestamp.now();
         db.collection(FirestorePaths.REPORTS)
                 .whereGreaterThan("expiresAt", now)
                 .orderBy("expiresAt", Query.Direction.ASCENDING)
                 .get()
-                .addOnSuccessListener(snapshot -> {
-                    List<HazardReport> list = snapshot.toObjects(HazardReport.class);
-                    callback.onSuccess(list);
-                })
+                .addOnSuccessListener(snapshot ->
+                        addLatestConfirmations(snapshot.toObjects(HazardReport.class), callback))
                 .addOnFailureListener(callback::onError);
+    }
+
+    /** If an answer can't be read, its report still counts: better to avoid a route than walk into a flood. */
+    private void addLatestConfirmations(List<HazardReport> reports,
+                                        DataCallback<List<HazardReport>> callback) {
+        List<Task<QuerySnapshot>> reads = new ArrayList<>();
+        for (HazardReport report : reports) {
+            reads.add(db.collection(FirestorePaths.REPORTS)
+                    .document(report.id)
+                    .collection(FirestorePaths.CONFIRMATIONS)
+                    .orderBy("updatedAt", Query.Direction.DESCENDING)
+                    .limit(1)
+                    .get());
+        }
+        Tasks.whenAllComplete(reads).addOnSuccessListener(done -> {
+            for (int i = 0; i < reports.size(); i++) {
+                Task<QuerySnapshot> read = reads.get(i);
+                if (read.isSuccessful() && !read.getResult().isEmpty()) {
+                    reports.get(i).latestConfirmation = read.getResult().getDocuments().get(0)
+                            .toObject(ReportConfirmation.class);
+                }
+            }
+            callback.onSuccess(reports);
+        });
+    }
+
+    static List<HazardReport> withoutCleared(List<HazardReport> reports) {
+        List<HazardReport> active = new ArrayList<>();
+        for (HazardReport report : reports) {
+            if (!HazardReport.isCleared(report)) {
+                active.add(report);
+            }
+        }
+        return active;
     }
 
     /** FR-17: status = STILL_THERE / CLEARED (one confirmation per user). */

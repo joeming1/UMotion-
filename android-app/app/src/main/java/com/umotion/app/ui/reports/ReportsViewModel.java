@@ -193,10 +193,10 @@ public class ReportsViewModel extends ViewModel {
         return routes.size() == 1 ? routes.get(0) : null;
     }
 
-    /** FR-17: fetch all non-expired reports. */
+    /** FR-17: fetch all non-expired reports, including cleared ones so a wrong answer can be undone. */
     public void loadActiveReports() {
         activeReports.setValue(Resource.loading());
-        repository.getActiveReports(new DataCallback<List<HazardReport>>() {
+        repository.getReports(new DataCallback<List<HazardReport>>() {
             @Override
             public void onSuccess(List<HazardReport> data) {
                 activeReports.setValue(Resource.success(data));

@@ -20,6 +20,7 @@ import com.umotion.app.R;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.HazardReport;
 import com.umotion.app.data.model.Place;
+import com.umotion.app.data.model.ReportConfirmation;
 import com.umotion.app.data.model.Route;
 import com.umotion.app.databinding.FragmentReportsBinding;
 import com.umotion.app.databinding.ItemReportBinding;
@@ -283,9 +284,28 @@ public class ReportsFragment extends Fragment {
                 item.tvReportExpiry.setText(getString(R.string.report_expires,
                         timeFormat.format(report.expiresAt.toDate())));
             }
+            showConfirmation(item, report);
             item.btnStillThere.setOnClickListener(v -> viewModel.confirmReport(report.id, "STILL_THERE"));
             item.btnCleared.setOnClickListener(v -> viewModel.confirmReport(report.id, "CLEARED"));
             binding.containerReports.addView(item.getRoot());
+        }
+    }
+
+    /** FR-17: the newest answer. A cleared report stays here, greyed, so "Still there" can undo it. */
+    private void showConfirmation(ItemReportBinding item, HazardReport report) {
+        ReportConfirmation latest = report.latestConfirmation;
+        boolean cleared = HazardReport.isCleared(report);
+        boolean show = latest != null && latest.updatedAt != null;
+        item.tvReportStatus.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (show) {
+            item.tvReportStatus.setText(getString(
+                    cleared ? R.string.report_status_cleared : R.string.report_status_still_there,
+                    timeFormat.format(latest.updatedAt.toDate())));
+        }
+        item.btnCleared.setEnabled(!cleared);
+        if (cleared) {
+            item.tvReportType.setTextColor(MaterialColors.getColor(item.tvReportType,
+                    com.google.android.material.R.attr.colorOnSurfaceVariant));
         }
     }
 
