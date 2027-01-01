@@ -4,4 +4,6 @@
     <dimen name="space_m">16dp</dimen>
     <dimen name="space_l">24dp</dimen>
     <dimen name="touch_target">48dp</dimen>
+    <!-- Space under a list so a floating button doesn't cover the last item -->
+    <dimen name="fab_clearance">88dp</dimen>
 </resources>

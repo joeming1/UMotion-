@@ -65,6 +65,7 @@ public class WeatherAlertWorker extends Worker {
 
     private static final String PREFS = "umotion_alerts";
     private static final String KEY_LAST_ALERT = "last_alert";
+    private static final String KEY_ASKED_PERMISSION = "asked_permission";
 
     public WeatherAlertWorker(@NonNull Context context, @NonNull WorkerParameters params) {
         super(context, params);
@@ -79,6 +80,26 @@ public class WeatherAlertWorker extends Worker {
                 .build();
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 PERIODIC_WORK, ExistingPeriodicWorkPolicy.KEEP, request);
+    }
+
+    /** Android 13+ needs the user's permission to post alerts; older versions don't. */
+    public static boolean canNotify(Context context) {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /**
+     * True the first time it is called on a phone where alerts still need permission: Home then asks
+     * for it, as alerts are on by default. Only once; Alert settings can ask again.
+     */
+    public static boolean shouldAskOnHome(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (canNotify(context) || prefs.getBoolean(KEY_ASKED_PERMISSION, false)) {
+            return false;
+        }
+        prefs.edit().putBoolean(KEY_ASKED_PERMISSION, true).apply();
+        return true;
     }
 
     /** Runs the check once now (for "Check now" on the Alert settings screen). */
@@ -124,7 +145,8 @@ public class WeatherAlertWorker extends Worker {
     /** True if alerts are on, it is not quiet hours and {@code next} starts within the window. */
     static boolean isClassSoon(@Nullable UserProfile.AlertSettings settings,
                                @Nullable TimetableSlot next, LocalDateTime now) {
-        if (settings == null || !settings.enabled || next == null) {
+        if (settings == null || !settings.enabled || next == null
+                || TimetableSlot.isOnline(next)) {   // online: no walk to warn about
             return false;
         }
         if (AlertRepository.isQuietTime(settings, now.toLocalTime())) {
@@ -165,9 +187,7 @@ public class WeatherAlertWorker extends Worker {
 
     private boolean postNotification(TimetableSlot next, Weather weather) {
         Context context = getApplicationContext();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
+        if (!canNotify(context)) {
             return false;
         }
         createChannel(context);

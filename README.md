@@ -19,7 +19,7 @@ UM's campus is large and hilly, and heavy afternoon storms, flash floods and hea
 - **Rain and heat alerts:** a reminder before your next class if rain or heat is coming, with the best leave time and route.
 - **AI trip assistant:** ask in plain language, e.g. *"15 min from my college to FSKTM, don't want to get wet"*, and get a route with a short explanation.
 - **Route problem reports:** report flooded paths, fallen trees or blocked walkways. Routes avoid them automatically, and reports expire after a few hours.
-- **My impact:** walking trips, km walked, and trips kept dry in the rain.
+- **My impact:** walking trips, km walked, trips kept dry in the rain, and estimated CO₂ saved.
 
 **UM-specific:** the team measures real UM routes between faculties, libraries and residential colleges, including how much of each one is covered or shaded.
 
@@ -63,18 +63,18 @@ Android app (Java / XML / MVVM)
 | **Campus Places & Route Planner** | FR-07 Browse and search campus places · FR-08 View route options between two places (time, % covered, stairs) · FR-09 Get a recommended route based on weather, reports and preferences, with step-by-step directions |
 | **Weather Alerts & Home** | FR-10 Home shows the weather now and the next trip · FR-11 Alert before the next class when rain or heat is expected, with leave time and route · FR-12 Configure alerts (on/off, minutes before class, quiet hours) |
 | **AI Trip Assistant** | FR-13 Ask a trip question in plain language (English, BM or Manglish) · FR-14 Get the recommended route with a short AI explanation · FR-15 Fall back to a manual place picker if the AI can't help; AI answers are labelled |
-| **Route Reports & My Impact** | FR-16 Report a problem on a route (flood, fallen tree, blocked, slippery) · FR-17 See active reports on routes, confirm or clear them; reports expire after 3 hours · FR-18 View my impact: walking trips, km walked, trips kept dry |
+| **Route Reports & My Impact** | FR-16 Report a problem on a route (flood, fallen tree, blocked, slippery) · FR-17 See active reports on routes, confirm or clear them; reports expire after 3 hours · FR-18 View my impact: walking trips, km walked, trips kept dry, estimated CO₂ saved |
 
 ## Non-Functional Requirements
 
 - **NFR-01 Performance:** with 50 concurrent users, main screens load within 3 seconds and AI answers within 8 seconds.
-- **NFR-02 Security & privacy:** users can only access their own data, enforced by Firestore Security Rules. Reports can't be edited by others. No API keys are stored in the app, and no personal data is sent to the AI.
+- **NFR-02 Security & privacy:** users can only access their own data, enforced by Firestore Security Rules. Reports can't be edited by others. No Gemini API key is stored in the app. The app doesn't add names or emails to AI requests; it sends the student's question and, when needed for the answer, the route, the weather, their next class and its time, and their starting point (such as their residential college).
 
 ## Data Model (Firestore)
 
 ```text
 users/{uid}                      profile, walking preferences, alert settings
-  ├─ timetable/{slotId}          weekly lecture slots (linked to a place)
+  ├─ timetable/{slotId}          weekly lecture slots (linked to a place, or "online")
   ├─ trips/{tripId}              completed walks
   └─ assistantHistory/{id}       AI questions and answers
 places/{placeId}                 campus places + aliases (read-only)
@@ -96,6 +96,14 @@ UMotion/
 ## Getting Started
 
 See **[docs/SETUP.md](docs/SETUP.md)** for Firebase setup and how to run the app.
+
+## Sources
+
+**CO₂ saved (My impact):** estimated as km walked × **0.236 kg CO₂ per km**, for walks that replaced a Grab or car trip. Bus trips are left out, because the bus runs either way. The factor is the 236.02 ± 14.98 g/km measured for petrol cars in Kuala Lumpur traffic:
+
+> Md Sofwan, N., & Latif, M. T. (2021). Characteristics of the real-driving emissions from gasoline passenger vehicles in the Kuala Lumpur urban environment. *Atmospheric Pollution Research*, 12(1), 306–315. https://doi.org/10.1016/j.apr.2020.09.004
+
+It is only an estimate: the study tested 11 cars, and we assume the car would have driven the same distance as the walk.
 
 ## Git Workflow
 

@@ -36,6 +36,9 @@ public class TripImpactTest {
         Trip t3 = makeTrip(2.0, "CLEAR", "BUS");
         Trip t4 = makeTrip(0.5, "HOT", "WALK_ANYWAY");
         Trip t5 = makeTrip(1.0, "CLEAR", null);
+        t1.coveredPercent = 90;
+        t2.coveredPercent = 50;
+        t3.coveredPercent = 100;   // covered, but it wasn't raining
 
         ImpactSummary summary = TripRepository.calculateSummary(
                 Arrays.asList(t1, t2, t3, t4, t5)
@@ -45,11 +48,22 @@ public class TripImpactTest {
         assertEquals(5.5, summary.kmWalked, EPS);
         assertEquals(2, summary.dryTripsInRain);
         assertEquals(3, summary.motorisedTripsReplaced);
+        assertEquals(0.472, summary.estimatedCo2Kg, EPS);   // 2.0 km by Grab and car; not the bus
+    }
+
+    @Test
+    public void replacedBusTrip_savesNoCo2() {
+        ImpactSummary summary = TripRepository.calculateSummary(
+                Collections.singletonList(makeTrip(2.0, "CLEAR", "BUS")));
+
+        assertEquals(1, summary.motorisedTripsReplaced);
+        assertEquals(0.0, summary.estimatedCo2Kg, EPS);
     }
 
     @Test
     public void negativeDistance_isClampedToZero() {
         Trip bad = makeTrip(-3.5, "RAIN", "GRAB");
+        bad.coveredPercent = 80;
 
         ImpactSummary summary = TripRepository.calculateSummary(
                 Collections.singletonList(bad)
@@ -59,6 +73,18 @@ public class TripImpactTest {
         assertEquals(0.0, summary.kmWalked, EPS);
         assertEquals(1, summary.dryTripsInRain);
         assertEquals(1, summary.motorisedTripsReplaced);
+    }
+
+    @Test
+    public void rainOnAMostlyUncoveredRoute_isNotKeptDry() {
+        Trip open = makeTrip(1.0, "RAIN", "GRAB");
+        open.coveredPercent = 49;
+        Trip unknown = makeTrip(1.0, "RAIN", "GRAB");
+
+        ImpactSummary summary = TripRepository.calculateSummary(Arrays.asList(open, unknown));
+
+        assertEquals(2, summary.walkingTrips);
+        assertEquals(0, summary.dryTripsInRain);
     }
 
     private Trip makeTrip(double distanceKm, String weather, String replacedMode) {

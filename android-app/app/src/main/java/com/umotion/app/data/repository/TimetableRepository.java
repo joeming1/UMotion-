@@ -257,6 +257,37 @@ public class TimetableRepository {
         return null;
     }
 
+    /**
+     * The first class that overlaps {@code slot} on the same day, or null if there is none.
+     * Back-to-back classes (one ends at 11:00, the next starts at 11:00) don't overlap, and a slot
+     * never clashes with its own saved copy. Slots with a bad time are skipped.
+     */
+    @Nullable
+    public static TimetableSlot findClash(@Nullable List<TimetableSlot> slots,
+                                          @Nullable TimetableSlot slot) {
+        if (slots == null || slot == null) {
+            return null;
+        }
+        LocalTime start = parseTime(slot.startTime);
+        LocalTime end = parseTime(slot.endTime);
+        if (start == null || end == null) {
+            return null;
+        }
+        for (TimetableSlot other : slots) {
+            if (other == null || other.dayOfWeek != slot.dayOfWeek
+                    || (slot.id != null && slot.id.equals(other.id))) {
+                continue;
+            }
+            LocalTime otherStart = parseTime(other.startTime);
+            LocalTime otherEnd = parseTime(other.endTime);
+            if (otherStart != null && otherEnd != null
+                    && start.isBefore(otherEnd) && otherStart.isBefore(end)) {
+                return other;
+            }
+        }
+        return null;
+    }
+
     /** "9:00" -> "09:00". Returns null if the time is missing or invalid. */
     @Nullable
     public static String normalizeTime(@Nullable String text) {

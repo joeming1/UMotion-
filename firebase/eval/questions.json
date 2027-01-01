@@ -1,0 +1,243 @@
+{
+  "_note": "AI evaluation (Member 5). Ask each question in the Ask screen exactly as written. expectedFrom '@profile' = the student's college from their profile (set it to KK12 before testing). null/null = the app should show the place picker (NEED_PLACES). Then run: cd firebase/seed && node evaluate.js <project-id> <your-login-email>",
+  "items": [
+    {
+      "no": 1,
+      "type": "en",
+      "question": "How do I walk from KK12 to FSKTM?",
+      "expectedFrom": "kk12",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 2,
+      "type": "en",
+      "question": "Library to FSKTM, don't want to get wet",
+      "expectedFrom": "main-library",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 3,
+      "type": "en",
+      "question": "Fastest way from FSKTM to DTC",
+      "expectedFrom": "fsktm",
+      "expectedTo": "dtc"
+    },
+    {
+      "no": 4,
+      "type": "en",
+      "question": "Walk from Engineering to the Main Library, it's so hot",
+      "expectedFrom": "engineering",
+      "expectedTo": "main-library"
+    },
+    {
+      "no": 5,
+      "type": "en",
+      "question": "KK7 to FSKTM in 15 minutes",
+      "expectedFrom": "kk7",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 6,
+      "type": "en",
+      "question": "I'm at UM Sentral, how do I get to FSKTM?",
+      "expectedFrom": "um-sentral",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 7,
+      "type": "en",
+      "question": "From PASUM to the library, it's raining",
+      "expectedFrom": "pasum",
+      "expectedTo": "main-library"
+    },
+    {
+      "no": 8,
+      "type": "en",
+      "question": "Going to the Faculty of Business & Economics from KK1",
+      "expectedFrom": "kk1",
+      "expectedTo": "fbe"
+    },
+    {
+      "no": 9,
+      "type": "bm",
+      "question": "Nak pergi DTC dari FSKTM dalam 10 minit",
+      "expectedFrom": "fsktm",
+      "expectedTo": "dtc"
+    },
+    {
+      "no": 10,
+      "type": "bm",
+      "question": "Macam mana nak jalan dari KK8 ke UM Sentral?",
+      "expectedFrom": "kk8",
+      "expectedTo": "um-sentral"
+    },
+    {
+      "no": 11,
+      "type": "bm",
+      "question": "Dari Fakulti Kejuruteraan ke Perpustakaan Utama, hujan lebat",
+      "expectedFrom": "engineering",
+      "expectedTo": "main-library"
+    },
+    {
+      "no": 12,
+      "type": "bm",
+      "question": "KK10 ke Engineering, panas sangat",
+      "expectedFrom": "kk10",
+      "expectedTo": "engineering"
+    },
+    {
+      "no": 13,
+      "type": "bm",
+      "question": "Saya nak ke Fakulti Perubatan dari KK3",
+      "expectedFrom": "kk3",
+      "expectedTo": "medicine"
+    },
+    {
+      "no": 14,
+      "type": "bm",
+      "question": "Jalan dari Fakulti Sains ke PASUM",
+      "expectedFrom": "science",
+      "expectedTo": "pasum"
+    },
+    {
+      "no": 15,
+      "type": "manglish",
+      "question": "Bro from KK5 to FASS lah, hujan",
+      "expectedFrom": "kk5",
+      "expectedTo": "arts-social-sciences"
+    },
+    {
+      "no": 16,
+      "type": "manglish",
+      "question": "Nak pi FSKTM from KK12, panas gila",
+      "expectedFrom": "kk12",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 17,
+      "type": "manglish",
+      "question": "DTC to Sports Centre can ah?",
+      "expectedFrom": "dtc",
+      "expectedTo": "um-sports-centre"
+    },
+    {
+      "no": 18,
+      "type": "manglish",
+      "question": "Law faculty to library need how long ah",
+      "expectedFrom": "law",
+      "expectedTo": "main-library"
+    },
+    {
+      "no": 19,
+      "type": "manglish",
+      "question": "FBE go Za'ba Library, don't want sweat",
+      "expectedFrom": "fbe",
+      "expectedTo": "zaba-library"
+    },
+    {
+      "no": 20,
+      "type": "manglish",
+      "question": "Lepak at KK7 now, nak pergi DTC, 20 min only",
+      "expectedFrom": "kk7",
+      "expectedTo": "dtc"
+    },
+    {
+      "no": 21,
+      "type": "no-start",
+      "question": "to FSKTM, hujan",
+      "expectedFrom": "@profile",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 22,
+      "type": "no-start",
+      "question": "Nak pergi Main Library",
+      "expectedFrom": "@profile",
+      "expectedTo": "main-library"
+    },
+    {
+      "no": 23,
+      "type": "unclear",
+      "question": "Where should I go for lunch?",
+      "expectedFrom": null,
+      "expectedTo": null
+    },
+    {
+      "no": 24,
+      "type": "unclear",
+      "question": "Bring me somewhere cooler",
+      "expectedFrom": null,
+      "expectedTo": null
+    },
+    {
+      "no": 25,
+      "type": "hard",
+      "question": "Computer science faculty, coming from college 12",
+      "expectedFrom": "kk12",
+      "expectedTo": "fsktm"
+    },
+    {
+      "no": 26,
+      "type": "hard",
+      "question": "I'm in the main lib now, need to reach the engineering faculty",
+      "expectedFrom": "main-library",
+      "expectedTo": "engineering"
+    },
+    {
+      "no": 27,
+      "type": "hard",
+      "question": "FSKMT to DTC",
+      "expectedFrom": "fsktm",
+      "expectedTo": "dtc"
+    },
+    {
+      "no": 28,
+      "type": "hard",
+      "question": "Perpustakaan Za'ba dari kolej Za'ba",
+      "expectedFrom": "kk7",
+      "expectedTo": "zaba-library"
+    },
+    {
+      "no": 29,
+      "type": "hard",
+      "question": "Heading back to Kolej 12 after my class at FSKTM",
+      "expectedFrom": "fsktm",
+      "expectedTo": "kk12"
+    },
+    {
+      "no": 30,
+      "type": "hard",
+      "question": "Nazrin Shah college to the medical faculty",
+      "expectedFrom": "kk12",
+      "expectedTo": "medicine"
+    },
+    {
+      "no": 31,
+      "type": "hard",
+      "question": "fsktm -> um sentral pls",
+      "expectedFrom": "fsktm",
+      "expectedTo": "um-sentral"
+    },
+    {
+      "no": 32,
+      "type": "hard",
+      "question": "Going from the business faculty to the bus hub",
+      "expectedFrom": "fbe",
+      "expectedTo": "um-sentral"
+    },
+    {
+      "no": 33,
+      "type": "hard",
+      "question": "After lecture in Law I need to rush to the Science faculty",
+      "expectedFrom": "law",
+      "expectedTo": "science"
+    },
+    {
+      "no": 34,
+      "type": "hard",
+      "question": "DTC la then Main Library, brolly tak bawa",
+      "expectedFrom": "dtc",
+      "expectedTo": "main-library"
+    }
+  ]
+}

@@ -10,16 +10,19 @@ import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.HazardReport;
 import com.umotion.app.data.model.Place;
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.Trip;
 import com.umotion.app.data.model.UserProfile;
 import com.umotion.app.data.model.Weather;
 import com.umotion.app.data.repository.PlaceRepository;
 import com.umotion.app.data.repository.ReportRepository;
 import com.umotion.app.data.repository.RoutePlanner;
 import com.umotion.app.data.repository.RouteRepository;
+import com.umotion.app.data.repository.TripRepository;
 import com.umotion.app.data.repository.UserRepository;
 import com.umotion.app.data.repository.WeatherRepository;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
@@ -56,13 +59,22 @@ public class RoutesViewModel extends ViewModel {
     private final WeatherRepository weatherRepository = new WeatherRepository();
     private final ReportRepository reportRepository = new ReportRepository();
     private final UserRepository userRepository = new UserRepository();
+    private final TripRepository tripRepository = new TripRepository();
     private final RoutePlanner routePlanner = new RoutePlanner();
 
     private final MutableLiveData<Resource<List<Place>>> places = new MutableLiveData<>();
     private final MutableLiveData<Resource<RoutePlanResult>> planResult = new MutableLiveData<>();
+    private final MutableLiveData<Resource<Void>> walkSave = new MutableLiveData<>();
     private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
     private final MutableLiveData<Place> selectedOrigin = new MutableLiveData<>();
     private final MutableLiveData<Place> selectedDestination = new MutableLiveData<>();
+
+    /** Places from "Plan trip", until the campus places are loaded and they can be filled in. */
+    @Nullable private String tripFromId;
+    @Nullable private String tripToId;
+    private boolean tripStarted;
+    /** Time limit of the routes on screen. */
+    @Nullable private Integer plannedMaxMinutes;
 
     public LiveData<Resource<List<Place>>> getPlaces() {
         return places;
@@ -70,6 +82,58 @@ public class RoutesViewModel extends ViewModel {
 
     public LiveData<Resource<RoutePlanResult>> getPlanResult() {
         return planResult;
+    }
+
+    /** FR-18: saving "I walked this route". Null = not saved yet for the routes on screen. */
+    public LiveData<Resource<Void>> getWalkSave() {
+        return walkSave;
+    }
+
+    /** FR-18: saves a walk for My impact. At most one for each search, so a double tap counts once. */
+    public void saveWalk(Route route, String replacedMode) {
+        Resource<Void> current = walkSave.getValue();
+        Resource<RoutePlanResult> shown = planResult.getValue();
+        if (current != null || shown == null || shown.data == null) {
+            return;
+        }
+        Resource<Void> saving = Resource.loading();
+        walkSave.setValue(saving);
+        tripRepository.logTrip(walkOf(route, shown.data.weather, replacedMode), new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                finish(Resource.success(null));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                finish(Resource.error(e == null ? null : e.getMessage()));
+            }
+
+            /** Ignored if the user has searched again since: the new routes have not been walked. */
+            private void finish(Resource<Void> result) {
+                if (walkSave.getValue() == saving) {
+                    walkSave.setValue(result);
+                }
+            }
+        });
+    }
+
+    /** Call after showing that a walk couldn't be saved, so the user can try again. */
+    public void walkErrorShown() {
+        walkSave.setValue(null);
+    }
+
+    /** The trip to save. {@code replacedMode}: GRAB / CAR / BUS / WALK_ANYWAY. */
+    static Trip walkOf(Route route, Weather weather, String replacedMode) {
+        Trip trip = new Trip();
+        trip.routeId = route.id;
+        trip.fromPlaceId = route.fromPlaceId;
+        trip.toPlaceId = route.toPlaceId;
+        trip.distanceKm = route.distanceKm;
+        trip.coveredPercent = route.coveredPercent;
+        trip.weather = weather.now.name();
+        trip.replacedMode = replacedMode;
+        return trip;
     }
 
     public LiveData<Boolean> getIsLoading() {
@@ -121,6 +185,7 @@ public class RoutesViewModel extends ViewModel {
                 placesLoadState.onSuccess(data);
                 isLoading.setValue(placesLoadState.isLoading);
                 places.setValue(placesLoadState.resource);
+                fillInTrip(placesLoadState.resource.data);
             }
 
             @Override
@@ -130,6 +195,45 @@ public class RoutesViewModel extends ViewModel {
                 places.setValue(placesLoadState.resource);
             }
         });
+    }
+
+    /**
+     * FR-06: fills in From and To once the places are loaded. Either id can be null: that box is
+     * left for the user. Only the first call counts, so a rotation keeps what the user changed.
+     */
+    public void startTrip(@Nullable String fromPlaceId, @Nullable String toPlaceId) {
+        if (tripStarted) {
+            return;
+        }
+        tripStarted = true;
+        tripFromId = fromPlaceId;
+        tripToId = toPlaceId;
+    }
+
+    private void fillInTrip(List<Place> loaded) {
+        Place from = placeWithId(loaded, tripFromId);
+        Place to = placeWithId(loaded, tripToId);
+        if (from != null) {
+            tripFromId = null;
+            selectedOrigin.setValue(from);
+        }
+        if (to != null) {
+            tripToId = null;
+            selectedDestination.setValue(to);
+        }
+    }
+
+    /** Null if there is no id, or no place with it. */
+    @Nullable
+    public static Place placeWithId(@Nullable List<Place> places, @Nullable String id) {
+        if (places != null && id != null) {
+            for (Place place : places) {
+                if (place != null && id.equals(place.id)) {
+                    return place;
+                }
+            }
+        }
+        return null;
     }
 
     public void setOrigin(@Nullable Place place) {
@@ -147,34 +251,111 @@ public class RoutesViewModel extends ViewModel {
         selectedDestination.setValue(origin);
     }
 
-    /** FR-07: case-insensitive filter matching place name or any alias. */
+    /**
+     * FR-07: places whose name or an alias contains {@code query}, ignoring case. Best match first:
+     * the same text, then names that start with it, then the rest ("kk1" gives KK1 before KK10).
+     */
     public static List<Place> filterPlaces(@Nullable List<Place> allPlaces, @Nullable String query) {
         if (allPlaces == null || allPlaces.isEmpty()) {
             return Collections.emptyList();
         }
-        String normalized = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        String normalized = normalize(query);
         if (normalized.isEmpty()) {
             return new ArrayList<>(allPlaces);
         }
-        List<Place> matches = new ArrayList<>();
+        List<List<Place>> byRank = Arrays.asList(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
         for (Place place : allPlaces) {
-            if (place == null) {
-                continue;
-            }
-            if (place.name != null && place.name.toLowerCase(Locale.ROOT).contains(normalized)) {
-                matches.add(place);
-                continue;
-            }
-            if (place.aliases != null) {
-                for (String alias : place.aliases) {
-                    if (alias != null && alias.toLowerCase(Locale.ROOT).contains(normalized)) {
-                        matches.add(place);
-                        break;
-                    }
-                }
+            int rank = place == null ? NO_MATCH : rank(place, normalized);
+            if (rank != NO_MATCH) {
+                byRank.get(rank).add(place);
             }
         }
+        List<Place> matches = new ArrayList<>();
+        for (List<Place> places : byRank) {
+            matches.addAll(places);
+        }
         return matches;
+    }
+
+    /**
+     * The place meant by typed text, without picking it from the list: the one with exactly this
+     * name or alias, or the only one that contains it. Null if there is none, or more than one.
+     */
+    @Nullable
+    public static Place matchPlace(@Nullable List<Place> allPlaces, @Nullable String typed) {
+        String normalized = normalize(typed);
+        if (normalized.isEmpty()) {
+            return null;
+        }
+        List<Place> matches = filterPlaces(allPlaces, typed);
+        if (matches.size() == 1) {
+            return matches.get(0);
+        }
+        boolean oneExact = matches.size() > 1 && rank(matches.get(0), normalized) == 0
+                && rank(matches.get(1), normalized) != 0;
+        return oneExact ? matches.get(0) : null;
+    }
+
+    /** What the From and To boxes show for a place. */
+    public static String displayName(@Nullable Place place) {
+        if (place == null) {
+            return "";
+        }
+        return place.name != null ? place.name : place.id != null ? place.id : "";
+    }
+
+    private static final int NO_MATCH = 3;
+
+    /** 0 = same text, 1 = starts with it, 2 = contains it, {@link #NO_MATCH}. */
+    private static int rank(Place place, String normalizedQuery) {
+        int best = rank(place.name, normalizedQuery);
+        if (place.aliases != null) {
+            for (String alias : place.aliases) {
+                best = Math.min(best, rank(alias, normalizedQuery));
+            }
+        }
+        return best;
+    }
+
+    private static int rank(@Nullable String text, String normalizedQuery) {
+        String normalized = normalize(text);
+        if (normalized.equals(normalizedQuery)) {
+            return 0;
+        }
+        if (normalized.startsWith(normalizedQuery)) {
+            return 1;
+        }
+        return normalized.contains(normalizedQuery) ? 2 : NO_MATCH;
+    }
+
+    private static String normalize(@Nullable String text) {
+        return text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
+    }
+
+    /** FR-17: checks the routes on screen against the latest reports. Does nothing if there are none. */
+    public void refreshReports() {
+        Resource<RoutePlanResult> shown = planResult.getValue();
+        if (shown == null || shown.data == null) {
+            return;
+        }
+        RoutePlanResult old = shown.data;
+        reportRepository.getActiveReports(new DataCallback<List<HazardReport>>() {
+            @Override
+            public void onSuccess(List<HazardReport> reports) {
+                if (planResult.getValue() != shown || reports == null) {
+                    return;   // searched again since
+                }
+                Route recommended = routePlanner.choose(
+                        old.routes, old.weather, reports, old.preferences, plannedMaxMinutes);
+                planResult.setValue(Resource.success(new RoutePlanResult(
+                        old.routes, recommended, old.weather, reports, old.preferences)));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                // Keep showing the reports we had.
+            }
+        });
     }
 
     /** FR-08 & FR-09: loads routes between origin and destination and picks the recommended route. */
@@ -190,6 +371,8 @@ public class RoutesViewModel extends ViewModel {
             return;
         }
 
+        plannedMaxMinutes = maxMinutes;
+        walkSave.setValue(null);   // new routes: a walk can be saved again
         isLoading.setValue(true);
         planResult.setValue(Resource.loading());
 

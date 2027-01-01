@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dropdown row that wraps long text onto more lines (WrappingTextView) instead of cutting it.
+    Same look as Material's own row (m3_auto_complete_simple_item). Owner: Member 2.
+-->
+<com.umotion.app.ui.timetable.WrappingTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/touch_target"
+    android:gravity="center_vertical"
+    android:maxLines="4"
+    android:ellipsize="end"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp"
+    android:textAppearance="?attr/textAppearanceBodyLarge" />

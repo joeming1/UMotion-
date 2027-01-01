@@ -1,4 +1,4 @@
-fir# UMotion: Developer Setup
+# UMotion: Developer Setup
 
 ## 1. One-time setup (Member 1)
 1. Go to https://console.firebase.google.com and create the project **UMotion**.
@@ -15,7 +15,8 @@ fir# UMotion: Developer Setup
    firebase login
    cd firebase && firebase deploy --only firestore --project <project-id>
    ```
-6. Seed the campus places and routes (Member 3, after checking every place and measuring every route in `firebase/seed/places.json` and `firebase/seed/routes.json`):
+6. Seed the campus places and routes (Member 3):
+   - Places are in `firebase/seed/places.json`. After changing them, run `npm run routes` in `firebase/seed`. It works out the routes between every pair from OpenStreetMap and rewrites `routes.json`, so don't edit that file by hand.
    - Download a service-account key: Project settings → Service accounts → Generate new private key.
    - Save the key **outside the repo**. Never commit it.
    - Then run:
@@ -23,6 +24,7 @@ fir# UMotion: Developer Setup
    cd firebase/seed && npm install
    GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json npm run seed -- <project-id>
    ```
+   - If the script says there are old documents, run it again with `--prune` at the end to delete them.
 
 ## 2. Every member
 1. Install the latest **Android Studio**.
@@ -83,7 +85,7 @@ The theme is set once in `AndroidManifest.xml`, so every screen gets the colours
    **Text fields:** use `TextInputLayout` + `TextInputEditText` (as in `fragment_login.xml`), not a bare `EditText`. The theme styles them automatically.
 5. **Cards.** Use `com.google.android.material.card.MaterialCardView`, not a `LinearLayout` with a background colour. A plain card already has the Nature look: thin border, soft shadow, rounded corners and padding. Use `style="@style/Widget.UMotion.Card.Highlight"` (light green) for the one card that should stand out, e.g. the next class.
 6. **All text in `strings.xml`**, not typed in the layout, so it can be translated (BM) later.
-7. **Check dark mode** before you open a PR: on the emulator, Settings → Display → Dark theme.
+7. **Check dark mode** before you open a PR: in the app, Profile → Appearance → Dark.
 
 Example, a stat card:
 ```xml

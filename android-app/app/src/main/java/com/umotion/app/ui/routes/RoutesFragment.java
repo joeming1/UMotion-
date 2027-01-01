@@ -2,12 +2,11 @@ package com.umotion.app.ui.routes;
 
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -16,8 +15,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.umotion.app.R;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.HazardReport;
@@ -28,6 +30,7 @@ import com.umotion.app.data.model.Weather;
 import com.umotion.app.databinding.FragmentRoutesBinding;
 import com.umotion.app.databinding.ItemRouteOptionBinding;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -38,9 +41,16 @@ import java.util.Map;
  */
 public class RoutesFragment extends Fragment {
 
+    /** Same order as the choices in {@link #askHowElse}. */
+    private static final String[] REPLACED_MODES = {"GRAB", "CAR", "BUS", "WALK_ANYWAY"};
+
     private FragmentRoutesBinding binding;
+    /** "I walked this route" on every card shown now. */
+    private final List<Button> walkButtons = new ArrayList<>();
     private RoutesViewModel viewModel;
     private List<Place> allPlaces = Collections.emptyList();
+    private PlaceBox originBox;
+    private PlaceBox destinationBox;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -56,26 +66,25 @@ public class RoutesFragment extends Fragment {
 
         setupInputs();
         observeViewModel();
+        // FR-06: set when opened with "Plan trip" on the timetable (see nav_graph.xml).
+        Bundle args = getArguments();
+        if (args != null) {
+            viewModel.startTrip(args.getString("fromPlaceId"), args.getString("toPlaceId"));
+        }
         viewModel.loadPlaces();
+        viewModel.refreshReports();   // back from "Report a problem": that route may be unusable now
     }
 
     private void setupInputs() {
-        binding.etPlaceSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                updatePlacesCountText();
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) { }
+        originBox = new PlaceBox(binding.tilOrigin, getViewLifecycleOwner(),
+                viewModel.getSelectedOrigin(), viewModel::setOrigin);
+        destinationBox = new PlaceBox(binding.tilDestination, getViewLifecycleOwner(),
+                viewModel.getSelectedDestination(), viewModel::setDestination);
+        binding.btnSwap.setOnClickListener(v -> {
+            originBox.confirm();
+            destinationBox.confirm();
+            viewModel.swapPlaces();
         });
-
-        binding.etOrigin.setOnClickListener(v -> showPlacePicker(true));
-        binding.etDestination.setOnClickListener(v -> showPlacePicker(false));
-        binding.btnSwap.setOnClickListener(v -> viewModel.swapPlaces());
         binding.btnFindRoutes.setOnClickListener(v -> onFindRoutesClicked());
         binding.btnRetryPlaces.setOnClickListener(v -> viewModel.loadPlaces());
     }
@@ -103,66 +112,30 @@ public class RoutesFragment extends Fragment {
                 binding.btnRetryPlaces.setVisibility(View.VISIBLE);
             } else if (resource.status == Resource.Status.SUCCESS) {
                 allPlaces = resource.data != null ? resource.data : Collections.emptyList();
-                updatePlacesCountText();
+                showPlacesLoaded();
             }
         });
 
-        viewModel.getSelectedOrigin().observe(getViewLifecycleOwner(), place ->
-                binding.etOrigin.setText(place != null ? formatPlaceDisplay(place) : ""));
-
-        viewModel.getSelectedDestination().observe(getViewLifecycleOwner(), place ->
-                binding.etDestination.setText(place != null ? formatPlaceDisplay(place) : ""));
-
         viewModel.getPlanResult().observe(getViewLifecycleOwner(), this::renderPlanResult);
+        viewModel.getWalkSave().observe(getViewLifecycleOwner(), this::showWalkSave);
     }
 
-    private void updatePlacesCountText() {
+    private void showPlacesLoaded() {
+        originBox.setPlaces(allPlaces);
+        destinationBox.setPlaces(allPlaces);
         binding.tvPlacesStatus.setTextColor(resolveThemeColor(com.google.android.material.R.attr.colorOnSurfaceVariant));
-        if (allPlaces.isEmpty()) {
-            binding.tvPlacesStatus.setText(R.string.routes_places_empty);
-            binding.btnRetryPlaces.setVisibility(View.VISIBLE);
-            return;
-        }
-        binding.btnRetryPlaces.setVisibility(View.GONE);
-        String query = textOf(binding.etPlaceSearch);
-        List<Place> filtered = RoutesViewModel.filterPlaces(allPlaces, query);
-        if (query.isEmpty()) {
-            binding.tvPlacesStatus.setText(getString(R.string.routes_places_count, allPlaces.size()));
-        } else {
-            binding.tvPlacesStatus.setText(getString(R.string.routes_places_filtered_count, filtered.size()));
-        }
-    }
-
-    private void showPlacePicker(boolean isOrigin) {
-        if (allPlaces.isEmpty()) {
-            showMessage(getString(R.string.routes_places_empty), false);
-            return;
-        }
-        String query = textOf(binding.etPlaceSearch);
-        List<Place> filtered = RoutesViewModel.filterPlaces(allPlaces, query);
-        if (filtered.isEmpty()) {
-            showMessage(getString(R.string.routes_no_matching_places, query), false);
-            return;
-        }
-        String[] labels = new String[filtered.size()];
-        for (int i = 0; i < filtered.size(); i++) {
-            labels[i] = formatPlaceDisplay(filtered.get(i));
-        }
-
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(isOrigin ? R.string.routes_pick_origin : R.string.routes_pick_destination)
-                .setItems(labels, (dialog, which) -> {
-                    Place picked = filtered.get(which);
-                    if (isOrigin) {
-                        viewModel.setOrigin(picked);
-                    } else {
-                        viewModel.setDestination(picked);
-                    }
-                })
-                .show();
+        binding.tvPlacesStatus.setText(allPlaces.isEmpty() ? getString(R.string.routes_places_empty)
+                : getString(R.string.routes_places_count, allPlaces.size()));
+        binding.btnRetryPlaces.setVisibility(allPlaces.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void onFindRoutesClicked() {
+        boolean originOk = originBox.confirm();
+        boolean destinationOk = destinationBox.confirm();
+        if (!originOk || !destinationOk) {
+            return;
+        }
+        originBox.hideKeyboard();
         Place origin = viewModel.getSelectedOrigin().getValue();
         Place destination = viewModel.getSelectedDestination().getValue();
         if (origin == null || destination == null) {
@@ -241,6 +214,11 @@ public class RoutesFragment extends Fragment {
             }
         }
 
+        walkButtons.clear();
+        if (data.recommended != null) {
+            setupWalkButton(binding.btnRecommendedWalked, data.recommended);
+            binding.btnRecommendedReport.setOnClickListener(v -> reportProblem(data.recommended));
+        }
         binding.tvAllRoutesHeader.setVisibility(View.VISIBLE);
         binding.containerRouteOptions.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(requireContext());
@@ -248,13 +226,64 @@ public class RoutesFragment extends Fragment {
             ItemRouteOptionBinding itemBinding = ItemRouteOptionBinding.inflate(
                     inflater, binding.containerRouteOptions, false);
             bindRouteOption(itemBinding, route, hazardByRouteId.get(route.id));
+            setupWalkButton(itemBinding.btnWalked, route);
+            itemBinding.btnReport.setOnClickListener(v -> reportProblem(route));
             binding.containerRouteOptions.addView(itemBinding.getRoot());
+        }
+        showWalkSave(viewModel.getWalkSave().getValue());
+    }
+
+    /** FR-16: opens the report form with this route filled in. */
+    private void reportProblem(Route route) {
+        NavController navController = NavHostFragment.findNavController(this);
+        if (navController.getCurrentDestination() == null
+                || navController.getCurrentDestination().getId() != R.id.routesFragment) {
+            return;   // already leaving this screen (double tap)
+        }
+        Bundle args = new Bundle();
+        args.putString("fromPlaceId", route.fromPlaceId);
+        args.putString("toPlaceId", route.toPlaceId);
+        args.putString("routeId", route.id);
+        navController.navigate(R.id.action_routes_to_reports, args);
+    }
+
+    private void setupWalkButton(Button button, Route route) {
+        walkButtons.add(button);
+        button.setOnClickListener(v -> askHowElse(route));
+    }
+
+    /** FR-18: asks what the walk replaced, then saves it for My impact. */
+    private void askHowElse(Route route) {
+        String[] choices = {getString(R.string.routes_mode_grab), getString(R.string.routes_mode_car),
+                getString(R.string.routes_mode_bus), getString(R.string.routes_mode_walk)};
+        int[] picked = {choices.length - 1};   // don't claim a saved car trip unless the user says so
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.routes_walked_question)
+                .setSingleChoiceItems(choices, picked[0], (dialog, which) -> picked[0] = which)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_save,
+                        (dialog, which) -> viewModel.saveWalk(route, REPLACED_MODES[picked[0]]))
+                .show();
+    }
+
+    private void showWalkSave(@Nullable Resource<Void> state) {
+        if (state != null && state.status == Resource.Status.ERROR) {
+            Snackbar.make(binding.getRoot(), R.string.routes_walked_error, Snackbar.LENGTH_LONG).show();
+            viewModel.walkErrorShown();   // comes back here with null, which turns the buttons on
+            return;
+        }
+        int text = state == null ? R.string.routes_walked
+                : state.status == Resource.Status.LOADING ? R.string.routes_walked_saving
+                : R.string.routes_walked_saved;
+        for (Button button : walkButtons) {
+            button.setEnabled(state == null);
+            button.setText(text);
         }
     }
 
     private void renderRecommendedCard(Route route, Weather weather, UserProfile.Preferences prefs) {
         binding.cardRecommended.setVisibility(View.VISIBLE);
-        binding.tvRecommendedTitle.setText(formatRouteLabel(route.label));
+        binding.tvRecommendedTitle.setText(RouteText.label(requireContext(), route.label));
         binding.tvRecommendedReason.setText(getRecommendationReason(weather, prefs));
         binding.tvRecommendedStats.setText(getString(
                 R.string.routes_stats,
@@ -269,7 +298,7 @@ public class RoutesFragment extends Fragment {
     private void bindRouteOption(ItemRouteOptionBinding itemBinding,
                                  Route route,
                                  @Nullable String hazardType) {
-        itemBinding.tvRouteLabel.setText(formatRouteLabel(route.label));
+        itemBinding.tvRouteLabel.setText(RouteText.label(requireContext(), route.label));
         itemBinding.tvRouteStairs.setText(route.hasStairs
                 ? R.string.routes_stairs_yes : R.string.routes_stairs_no);
         itemBinding.tvRouteStats.setText(getString(
@@ -281,7 +310,8 @@ public class RoutesFragment extends Fragment {
 
         if (hazardType != null) {
             itemBinding.tvRouteHazard.setVisibility(View.VISIBLE);
-            itemBinding.tvRouteHazard.setText(getString(R.string.routes_hazard_warning, hazardType));
+            itemBinding.tvRouteHazard.setText(getString(
+                    R.string.routes_hazard_warning, RouteText.hazard(requireContext(), hazardType)));
         } else {
             itemBinding.tvRouteHazard.setVisibility(View.GONE);
         }
@@ -290,7 +320,7 @@ public class RoutesFragment extends Fragment {
         populateSteps(itemBinding.containerSteps, route.steps, false);
         itemBinding.containerSteps.setVisibility(View.GONE);
         itemBinding.btnToggleSteps.setText(getString(R.string.routes_steps_show, stepCount));
-        itemBinding.btnToggleSteps.setOnClickListener(v -> {
+        itemBinding.getRoot().setOnClickListener(v -> {
             boolean showing = itemBinding.containerSteps.getVisibility() == View.VISIBLE;
             if (showing) {
                 itemBinding.containerSteps.setVisibility(View.GONE);
@@ -346,24 +376,6 @@ public class RoutesFragment extends Fragment {
             return getString(R.string.routes_reason_heat);
         }
         return getString(R.string.routes_reason_clear);
-    }
-
-    private String formatRouteLabel(@Nullable String label) {
-        if ("FASTEST".equals(label)) {
-            return getString(R.string.routes_label_fastest);
-        }
-        if ("MOST_COVERED".equals(label)) {
-            return getString(R.string.routes_label_covered);
-        }
-        return label != null && !label.isEmpty() ? label : getString(R.string.nav_routes);
-    }
-
-    private String formatPlaceDisplay(Place place) {
-        String name = place.name != null ? place.name : place.id;
-        if (place.aliases != null && !place.aliases.isEmpty()) {
-            return name + " (" + TextUtils.join(", ", place.aliases) + ")";
-        }
-        return name;
     }
 
     private void showMessage(String message, boolean isError) {

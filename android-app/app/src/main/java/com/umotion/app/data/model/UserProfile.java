@@ -8,15 +8,21 @@ public class UserProfile {
 
     @DocumentId public String uid;
     public String email;
+    public String firstName;
+    public String lastName;
     public String displayName;
     public String faculty;
     public String residentialCollege;
-    public String homePlaceId;          // e.g. the user's residential college
     public Preferences preferences = new Preferences();
     public AlertSettings alertSettings = new AlertSettings();
     public Timestamp createdAt;
 
     public UserProfile() { } // required by Firestore
+
+    public boolean isProfileComplete() {
+        return firstName != null && !firstName.trim().isEmpty()
+                && lastName != null && !lastName.trim().isEmpty();
+    }
 
     public static class Preferences {
         public boolean avoidRain = true;

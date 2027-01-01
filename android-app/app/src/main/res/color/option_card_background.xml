@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card the user can pick: highlighted under a mouse pointer, when pressed, or with the keyboard. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/colorSecondaryContainer" android:state_hovered="true" />
+    <item android:color="?attr/colorSecondaryContainer" android:state_pressed="true" />
+    <item android:color="?attr/colorSecondaryContainer" android:state_focused="true" />
+    <item android:color="?attr/colorSurfaceContainerLow" />
+</selector>

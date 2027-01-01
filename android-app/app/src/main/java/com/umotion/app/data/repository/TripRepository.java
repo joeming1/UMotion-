@@ -16,10 +16,13 @@ public class TripRepository {
     private final AuthRepository auth = new AuthRepository();
 
     /**
-     * Emission factor placeholder (kg CO2 per km) for replaced motorised trips.
-     * Replace with your team's cited source before final submission.
+     * kg of CO2 per km for petrol cars in Kuala Lumpur traffic (236.02 g/km): Md Sofwan & Latif,
+     * DOI 10.1016/j.apr.2020.09.004. Full reference in README.md, "Sources".
      */
-    private static final double DEFAULT_CO2_KG_PER_KM = 0.0;
+    static final double CAR_CO2_KG_PER_KM = 0.236;
+
+    /** A walk in the rain counts as "kept dry" if at least this much of the route is covered. */
+    static final int DRY_COVERED_PERCENT = 50;
 
     /** FR-18: called when the user taps "I walked this route" (route screen, Member 3). */
     public void logTrip(Trip trip, DataCallback<Void> callback) {
@@ -80,22 +83,28 @@ public class TripRepository {
             double dist = Math.max(0.0, trip.distanceKm);
             summary.kmWalked += dist;
 
-            if ("RAIN".equalsIgnoreCase(trip.weather)) {
+            if ("RAIN".equalsIgnoreCase(trip.weather)
+                    && trip.coveredPercent != null && trip.coveredPercent >= DRY_COVERED_PERCENT) {
                 summary.dryTripsInRain++;
             }
 
             if (isMotorisedMode(trip.replacedMode)) {
                 summary.motorisedTripsReplaced++;
-                summary.estimatedCo2Kg += dist * DEFAULT_CO2_KG_PER_KM;
+            }
+            if (isCarMode(trip.replacedMode)) {
+                summary.estimatedCo2Kg += dist * CAR_CO2_KG_PER_KM;
             }
         }
         return summary;
     }
 
     private static boolean isMotorisedMode(String mode) {
-        if (mode == null) return false;
-        String m = mode.toUpperCase();
-        return m.equals("GRAB") || m.equals("CAR") || m.equals("BUS");
+        return isCarMode(mode) || "BUS".equalsIgnoreCase(mode);
+    }
+
+    /** Only these save CO2: a campus bus runs whether or not the student is on it. */
+    private static boolean isCarMode(String mode) {
+        return "GRAB".equalsIgnoreCase(mode) || "CAR".equalsIgnoreCase(mode);
     }
 
     private String getCurrentUid() {
@@ -108,6 +117,6 @@ public class TripRepository {
         public double kmWalked;
         public int dryTripsInRain;          // trips taken on covered routes while raining
         public int motorisedTripsReplaced;  // self-reported
-        public double estimatedCo2Kg;       // distance x emission factor (cited source)
+        public double estimatedCo2Kg;       // Grab and car trips: distance x CAR_CO2_KG_PER_KM
     }
 }

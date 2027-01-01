@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One lecture slot in the weekly timetable. Owner: Member 2. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.UMotion.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_s"
+    android:minHeight="@dimen/touch_target">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_time"
+            style="@style/Widget.UMotion.Text.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/text_course"
+            android:textStyle="bold"
+            style="@style/Widget.UMotion.Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs" />
+
+        <!-- Course name from the UM catalogue, e.g. "Introduction to Data Science". Hidden if unknown. -->
+        <TextView
+            android:id="@+id/text_course_name"
+            android:textStyle="bold"
+            style="@style/Widget.UMotion.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/text_place"
+            style="@style/Widget.UMotion.Text.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

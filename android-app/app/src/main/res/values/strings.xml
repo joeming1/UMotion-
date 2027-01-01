@@ -19,11 +19,16 @@
     <!-- Auth -->
     <string name="hint_um_email">UM email</string>
     <string name="hint_password">Password</string>
+    <string name="hint_first_name">First name</string>
+    <string name="hint_last_name">Last name</string>
     <string name="hint_display_name">Full name</string>
     <string name="hint_faculty">Faculty</string>
-    <string name="hint_residential_college">Residential college</string>
-    <string name="hint_home_place_id">Home place ID (optional)</string>
+    <string name="hint_residential_college">Residential college (optional)</string>
+    <string name="hint_current_password">Current password</string>
+    <string name="hint_new_password">New password (min 8 chars)</string>
     <string name="action_login">Log in</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="msg_reset_email_sent">Password reset email sent. Check your inbox.</string>
     <string name="action_google_login">Continue with Google</string>
     <string name="action_register">Create account</string>
     <string name="action_go_register">No account? Register</string>
@@ -36,14 +41,36 @@
     <string name="error_password_length">Password must be at least 8 characters.</string>
     <string name="error_empty_credentials">Please enter both email and password.</string>
     <string name="error_display_name_required">Please enter your full name.</string>
+    <string name="error_first_last_name_required">Please enter both your first name and last name.</string>
 
     <!-- Profile -->
+    <string name="msg_complete_profile_first">Please complete your profile (first name and last name) before continuing.</string>
     <string name="section_walking_preferences">Walking preferences</string>
     <string name="pref_avoid_rain">Avoid rain (prefer covered walkways)</string>
     <string name="pref_avoid_heat">Avoid heat (prefer shaded routes)</string>
     <string name="pref_avoid_stairs">Avoid stairs</string>
     <string name="action_save_profile">Save profile</string>
     <string name="msg_profile_saved">Profile saved.</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="section_security">Password &amp; security</string>
+    <string name="action_change_password">Change password</string>
+    <string name="action_send_reset_email">Send password reset email</string>
+    <string name="msg_password_changed">Password updated.</string>
+    <string name="error_change_password_fields">Enter your current password and a new password (at least 8 characters).</string>
+
+    <!-- My impact (FR-18) -->
+    <string name="impact_title">My impact</string>
+    <string name="impact_refresh">Refresh</string>
+    <string name="impact_walking_trips">Walking trips</string>
+    <string name="impact_km_walked">Distance walked</string>
+    <string name="impact_dry_trips">Trips kept dry in rain</string>
+    <string name="impact_motorised_replaced">Motorised trips replaced</string>
+    <string name="impact_co2_saved">Estimated CO₂ saved</string>
+    <string name="impact_co2_note">From walks that replaced a Grab or car trip</string>
+    <string name="impact_no_value">–</string>
 
     <!-- Home -->
     <string name="action_profile">Profile</string>
@@ -71,6 +98,7 @@
     <string name="home_next_class_loading">Loading your timetable…</string>
     <string name="home_tip_rain">☂️ Rain expected: take a covered route.</string>
     <string name="home_tip_hot">🥤 It\'s hot: take a shaded route and bring water.</string>
+    <string name="home_tip_online">💻 Online class: no walk needed.</string>
     <string name="home_tip_clear">🚶 Good time to walk.</string>
 
     <!-- Alert settings (FR-12) -->
@@ -101,9 +129,56 @@
     <string name="alert_notification_tip_hot">Take a shaded route and bring water.</string>
     <string name="alerts_notifications_denied">Notifications are off. Turn them on in phone Settings to get alerts.</string>
 
+    <!-- Timetable (Member 2) -->
+    <string name="timetable_empty">No classes yet. Tap + to add your first one.</string>
+    <string name="timetable_next_class">Next class</string>
+    <string name="timetable_next_class_soon">Next class · %1$s</string>
+    <string name="action_plan_trip">Plan trip</string>
+    <string name="timetable_today">Today · %1$s</string>
+    <string name="timetable_today_none">No classes today.</string>
+    <string name="timetable_every_week">Every week</string>
+    <string name="timetable_walk_minutes">%1$d min walk to the next class</string>
+    <string name="timetable_walk_same_place">Next class is in the same place</string>
+    <string name="timetable_time_range">%1$s – %2$s</string>
+    <string name="action_retry">Retry</string>
+    <string name="timetable_add">Add class</string>
+    <string name="timetable_edit">Edit class</string>
+    <string name="hint_course_code">Course code</string>
+    <string name="hint_day">Day</string>
+    <string name="hint_start_time">Start time</string>
+    <string name="hint_end_time">End time</string>
+    <string name="hint_place">Place</string>
+    <string name="timetable_places_loading">Loading campus places…</string>
+    <string name="timetable_places_error">Couldn\'t load the campus places. Check your internet connection, then tap Retry.</string>
+    <string name="timetable_place_not_loaded">The campus places aren\'t loaded yet, so this class can\'t be saved.</string>
+    <string name="timetable_place_online">Online</string>
+    <string name="timetable_place_unknown">Pick a place from the list.</string>
+    <string name="hint_course_code_catalogue">Course code or name</string>
+    <string name="hint_catalogue_class">Class (UM timetable)</string>
+    <!-- One class of a course in the picker, e.g. "Tutorial · group 2 · Monday 08:00 – 09:00 · MM3" -->
+    <string name="catalogue_session">%1$s · %2$s %3$s – %4$s · %5$s</string>
+    <string name="catalogue_session_group">%1$s · group %2$s</string>
+    <string name="catalogue_session_groups">%1$s · groups %2$s</string>
+    <string name="catalogue_room">Room %1$s</string>
+    <string name="catalogue_room_pick_place">Room %1$s · pick its place below</string>
+    <string name="catalogue_online">Online class · no walk needed</string>
+    <string name="catalogue_type_lec">Lecture</string>
+    <string name="catalogue_type_tut">Tutorial</string>
+    <string name="catalogue_type_lab">Lab</string>
+    <string name="catalogue_type_pra">Practical</string>
+    <string name="catalogue_type_sem">Seminar</string>
+    <string name="catalogue_type_onl">Online</string>
+    <string name="catalogue_type_project">Project</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="timetable_clash_title">Classes overlap</string>
+    <string name="timetable_clash_message">This overlaps with %1$s (%2$s – %3$s) on the same day.</string>
+    <string name="action_save_anyway">Save anyway</string>
+    <string name="timetable_delete_title">Delete this class?</string>
+    <string name="timetable_delete_message">It will be removed from every week.</string>
+
     <!-- Routes (FR-07 to FR-09) -->
     <string name="routes_title">Plan a campus walk</string>
-    <string name="routes_search_hint">Filter places by name or alias (e.g. FSKTM, Library)</string>
     <string name="routes_origin_hint">From</string>
     <string name="routes_destination_hint">To</string>
     <string name="routes_max_minutes_hint">Max walk time in min (optional)</string>
@@ -113,11 +188,8 @@
     <string name="routes_loading_places">Loading campus places…</string>
     <string name="routes_places_empty">No campus places found yet. Seed places or tap Retry.</string>
     <string name="routes_loading_routes">Finding the best routes…</string>
-    <string name="routes_places_count">%1$d places available</string>
-    <string name="routes_places_filtered_count">%1$d matching places</string>
-    <string name="routes_pick_origin">Select starting place</string>
-    <string name="routes_pick_destination">Select destination</string>
-    <string name="routes_no_matching_places">No places match "%1$s". Clear the filter to see all places.</string>
+    <string name="routes_places_count">%1$d places. Type a name or short form (e.g. FSKTM), or scroll the list.</string>
+    <string name="routes_error_pick_place">Pick a place from the list.</string>
     <string name="routes_error_select_both">Please select both a starting place and a destination.</string>
     <string name="routes_error_same_place">Starting place and destination must be different.</string>
     <string name="routes_error_invalid_minutes">Enter a valid number of minutes (1 or more).</string>
@@ -138,12 +210,94 @@
     <string name="routes_step_line">%1$d. %2$s</string>
     <string name="routes_label_fastest">Fastest</string>
     <string name="routes_label_covered">Most covered</string>
+    <string name="routes_walked">I walked this route</string>
+    <string name="routes_walked_saving">Saving…</string>
+    <string name="routes_walked_saved">Walk saved ✓</string>
+    <string name="routes_walked_error">Couldn\'t save your walk. Please try again.</string>
+    <string name="routes_walked_question">How would you have gone otherwise?</string>
+    <string name="routes_mode_grab">Grab</string>
+    <string name="routes_mode_car">Car</string>
+    <string name="routes_mode_bus">Bus</string>
+    <string name="routes_mode_walk">I\'d have walked anyway</string>
+    <string name="routes_report">Report a problem</string>
+    <string name="impact_empty">No walks yet. Find a route in Routes, then tap “I walked this route”.</string>
+    <string name="routes_attribution">Estimated from map data © OpenStreetMap contributors</string>
 
     <!-- Placeholders (replace when the module is built) -->
-    <string name="placeholder_timetable">Weekly timetable and today\'s schedule (Member 2)</string>
     <string name="placeholder_routes">Campus places, route options and directions (Member 3)</string>
-    <string name="placeholder_assistant">Ask the AI trip assistant (Member 5)</string>
     <string name="placeholder_reports">Report flooded or blocked routes (Member 6)</string>
     <string name="placeholder_impact">Walking trips, km walked, trips kept dry (Member 6)</string>
     <string name="placeholder_profile">Profile, walking preferences and home place (Member 1)</string>
+    <!-- AI trip assistant (FR-13 to FR-15). Owner: Member 5 -->
+    <string name="assistant_title">Where do you want to walk?</string>
+    <string name="assistant_subtitle">Ask in English, BM or Manglish. The route comes from the routes our team measured; the AI only reads your question and explains the choice.</string>
+    <string name="assistant_hint">e.g. KK12 to FSKTM, hujan, 10 min</string>
+    <string name="assistant_example_1">Library to FSKTM, don\'t want to get wet</string>
+    <string name="assistant_example_2">Nak pergi DTC dari FSKTM dalam 10 min</string>
+    <string name="assistant_example_3">Bila nak gerak for my next class?</string>
+    <string name="assistant_ask">Ask</string>
+    <string name="assistant_steps">Directions</string>
+    <string name="assistant_no_steps">No step-by-step directions for this route yet.</string>
+    <string name="assistant_route_title">%1$s → %2$s</string>
+    <string name="assistant_route_stats">%1$s · %2$d min · %3$.1f km · %4$d%% covered · %5$s</string>
+    <string name="assistant_stairs">has stairs</string>
+    <string name="assistant_no_stairs">no stairs</string>
+    <string name="assistant_label_ai">✦ AI answer: please check before you go</string>
+    <string name="assistant_label_ai_template">✦ AI understood your question · standard explanation</string>
+    <string name="assistant_label_fallback">Matched without AI (AI not available)</string>
+    <string name="assistant_label_manual">Places you picked</string>
+    <string name="assistant_response_time">Answered in %1$.1f s</string>
+    <string name="assistant_need_places">I\'m not sure which places you mean. Pick them below:</string>
+    <string name="assistant_no_route">We don\'t have a measured route between %1$s and %2$s yet. Try other places.</string>
+    <string name="assistant_from">From</string>
+    <string name="assistant_to">To</string>
+    <string name="assistant_all_reported">Every route between %1$s and %2$s has a reported problem right now. See Reports for details, or try other places.</string>
+    <string name="assistant_too_long">No usable route between %1$s and %2$s takes %3$d min or less. Try again with more time, or other places.</string>
+    <string name="assistant_find_route">Find route</string>
+    <string name="assistant_pick_both">Choose both places first.</string>
+    <string name="assistant_voice">Ask by voice</string>
+    <string name="assistant_voice_prompt">Where do you want to walk?</string>
+    <string name="assistant_voice_unavailable">Voice input isn\'t available on this device.</string>
+    <string name="assistant_leave_by">Leave by %1$s</string>
+    <string name="assistant_leave_now">Leave now!</string>
+    <string name="assistant_leave_for">for %1$s at %2$s</string>
+    <string name="assistant_start_class">Starting from your %1$s class (%2$s). Not there? Say \"from …\".</string>
+    <string name="assistant_start_college">Starting from your college (%1$s). Not there? Say \"from …\".</string>
+    <string name="assistant_online_class">Your %1$s class at %2$s is online, so you don\'t need to walk there. Going somewhere else?</string>
+    <string name="assistant_no_class">No more classes today 🎉 Where do you want to go?</string>
+
+    <!-- Route problem reports (FR-16, FR-17) -->
+    <string name="report_title">Report a route problem</string>
+    <string name="report_choose_places">Choose where the route starts and ends.</string>
+    <string name="report_loading_routes">Loading routes…</string>
+    <string name="report_error_places">Couldn\'t load campus places.</string>
+    <string name="report_error_routes">Couldn\'t load routes.</string>
+    <string name="report_which_route">Which route has the problem?</string>
+    <string name="report_route_option">%1$s · %2$d min · %3$.2f km</string>
+    <string name="report_error_route">Choose which route has the problem.</string>
+    <string name="report_type_hint">Problem</string>
+    <string name="report_error_type">Choose the problem.</string>
+    <string name="report_type_flood">Flood</string>
+    <string name="report_type_fallen_tree">Fallen tree</string>
+    <string name="report_type_blocked">Path blocked</string>
+    <string name="report_type_slippery">Slippery path</string>
+    <string name="report_type_other">Problem</string>
+    <string name="report_note_hint">Note (optional)</string>
+    <string name="report_submit">Submit report</string>
+    <string name="report_submitting">Submitting…</string>
+    <string name="report_submitted">Report submitted ✓</string>
+    <string name="report_submit_error">Couldn\'t submit your report. Please try again.</string>
+    <string name="report_active_title">Active reports</string>
+    <string name="report_refresh">Refresh</string>
+    <string name="report_active_empty">No active reports right now.</string>
+    <string name="report_active_error">Couldn\'t load reports.</string>
+    <string name="report_active_route">%1$s: %2$s ↔ %3$s</string>
+    <string name="report_active_route_unknown">Unknown route</string>
+    <string name="report_expires">Expires at %1$s</string>
+    <string name="report_still_there">Still there</string>
+    <string name="report_cleared">Cleared</string>
+    <string name="report_status_cleared">✓ Cleared at %1$s. This route can be recommended again.</string>
+    <string name="report_status_still_there">Still there at %1$s</string>
+    <string name="report_confirmed">Thanks, your answer is saved.</string>
+    <string name="report_confirm_error">Couldn\'t save your answer. Please try again.</string>
 </resources>

@@ -8,6 +8,7 @@ import com.google.firebase.appcheck.AppCheckProviderFactory;
 import com.google.firebase.appcheck.FirebaseAppCheck;
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory;
 import com.umotion.app.data.repository.WeatherRepository;
+import com.umotion.app.ui.ThemeSetting;
 import com.umotion.app.ui.alerts.WeatherAlertWorker;
 
 /**
@@ -21,6 +22,7 @@ public class UMotionApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        ThemeSetting.applySaved(this);
         FirebaseApp.initializeApp(this);
         WeatherRepository.loadSimulateRain(this);
         WeatherAlertWorker.schedule(this); // FR-11 background check (Member 4)
