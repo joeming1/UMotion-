@@ -124,7 +124,8 @@ public class WeatherAlertWorker extends Worker {
     /** True if alerts are on, it is not quiet hours and {@code next} starts within the window. */
     static boolean isClassSoon(@Nullable UserProfile.AlertSettings settings,
                                @Nullable TimetableSlot next, LocalDateTime now) {
-        if (settings == null || !settings.enabled || next == null) {
+        if (settings == null || !settings.enabled || next == null
+                || TimetableSlot.isOnline(next)) {   // online: no walk to warn about
             return false;
         }
         if (AlertRepository.isQuietTime(settings, now.toLocalTime())) {

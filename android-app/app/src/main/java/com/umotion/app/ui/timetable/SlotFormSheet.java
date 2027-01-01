@@ -25,6 +25,7 @@ import com.umotion.app.data.model.TimetableSlot;
 import com.umotion.app.data.repository.TimetableRepository;
 import com.umotion.app.databinding.SheetSlotFormBinding;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -112,6 +113,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         super.onViewStateRestored(savedInstanceState);
         // Set here, not in onViewCreated: restoring the text after a rotation would filter the lists.
         binding.dropdownDay.setSimpleItems(dayNames());
+        showPlaceList();   // "Online" can be picked even if the places can't be loaded
     }
 
     /** Fills the place list, and shows the chosen place's name instead of its id. */
@@ -127,9 +129,32 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         }
         binding.textError.setVisibility(View.GONE);   // it may say that the places aren't loaded
         places = result.data;
-        binding.dropdownPlace.setAdapter(new WrapListAdapter(requireContext(), places.names()));
-        String placeId = places.idOf(textOf(binding.dropdownPlace));
-        binding.dropdownPlace.setText(places.nameOf(placeId), false);
+        showPlaceList();
+        binding.dropdownPlace.setText(placeText(pickedPlaceId()), false);
+    }
+
+    /** "Online" first, then the campus places. */
+    private void showPlaceList() {
+        List<String> names = new ArrayList<>();
+        names.add(getString(R.string.timetable_place_online));
+        names.addAll(Arrays.asList(places.names()));
+        binding.dropdownPlace.setAdapter(
+                new WrapListAdapter(requireContext(), names.toArray(new String[0])));
+    }
+
+    /** What the place box shows for a saved place id. */
+    @Nullable
+    private String placeText(@Nullable String placeId) {
+        return TimetableSlot.ONLINE_PLACE_ID.equals(placeId)
+                ? getString(R.string.timetable_place_online) : places.nameOf(placeId);
+    }
+
+    /** The reverse of {@link #placeText}, for what the place box shows now. */
+    @Nullable
+    private String pickedPlaceId() {
+        String text = textOf(binding.dropdownPlace);
+        return getString(R.string.timetable_place_online).equals(text)
+                ? TimetableSlot.ONLINE_PLACE_ID : places.idOf(text);
     }
 
     private void fillIn(Bundle args) {
@@ -137,7 +162,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         binding.dropdownDay.setText(TimetableAdapter.dayName(args.getInt(ARG_DAY)), false);
         binding.etStart.setText(args.getString(ARG_START));
         binding.etEnd.setText(args.getString(ARG_END));
-        binding.dropdownPlace.setText(places.nameOf(args.getString(ARG_PLACE)), false);
+        binding.dropdownPlace.setText(placeText(args.getString(ARG_PLACE)), false);
     }
 
     /** What the user entered. The repository checks it (validateSlot) before saving. */
@@ -149,7 +174,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         slot.dayOfWeek = Arrays.asList(dayNames()).indexOf(textOf(binding.dropdownDay)) + 1; // 0 = none
         slot.startTime = textOf(binding.etStart);
         slot.endTime = textOf(binding.etEnd);
-        slot.placeId = places.idOf(textOf(binding.dropdownPlace));
+        slot.placeId = pickedPlaceId();
         return slot;
     }
 
@@ -159,7 +184,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         boolean valid = TimetableRepository.validateSlot(slot) == null;
         // Without a known id (e.g. the places aren't loaded yet) the box's text would be saved as
         // the place id, and walking times and Plan trip would not work for this class.
-        if (valid && !places.hasId(slot.placeId)) {
+        if (valid && !TimetableSlot.isOnline(slot) && !places.hasId(slot.placeId)) {
             showUnknownPlace();
             return;
         }
@@ -312,8 +337,12 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
             binding.dropdownPlace.setText(places.nameOf(placeId), false);
             binding.layoutSession.setHelperText(getString(R.string.catalogue_room, session.room));
         } else if (session.isOnline()) {
+            binding.dropdownPlace.setText(placeText(TimetableSlot.ONLINE_PLACE_ID), false);
             binding.layoutSession.setHelperText(getString(R.string.catalogue_online));
         } else {
+            if (TimetableSlot.ONLINE_PLACE_ID.equals(pickedPlaceId())) {
+                binding.dropdownPlace.setText(null, false);   // left from an online class picked before
+            }
             binding.layoutSession.setHelperText(getString(R.string.catalogue_room_pick_place, session.room));
         }
         binding.textError.setVisibility(View.GONE);

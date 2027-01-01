@@ -184,6 +184,12 @@ public class TimetableRepositoryTest {
     }
 
     @Test
+    public void onlineSlot_passes() {
+        assertNull(TimetableRepository.validateSlot(
+                fullSlot("GIG1003", 1, "17:00", "19:00", TimetableSlot.ONLINE_PLACE_ID)));
+    }
+
+    @Test
     public void nullSlot_fails() {
         assertNotNull(TimetableRepository.validateSlot(null));
     }

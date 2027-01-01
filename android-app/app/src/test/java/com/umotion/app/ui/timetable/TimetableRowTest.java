@@ -77,6 +77,18 @@ public class TimetableRowTest {
     }
 
     @Test
+    public void screen_hasNoWalkToOrFromAnOnlineClass() {
+        List<TimetableSlot> today = Arrays.asList(slot(1, "09:00", "fsktm"),
+                slot(1, "11:00", TimetableSlot.ONLINE_PLACE_ID),
+                slot(1, "14:00", TimetableSlot.ONLINE_PLACE_ID),   // not "in the same place"
+                slot(1, "16:00", "dtc"));
+
+        assertTypes(TimetableRow.buildScreen(null, 1, today, null, Collections.emptyMap()),
+                TimetableRow.TYPE_TODAY, TimetableRow.TYPE_SLOT, TimetableRow.TYPE_SLOT,
+                TimetableRow.TYPE_SLOT, TimetableRow.TYPE_SLOT, TimetableRow.TYPE_WEEK);
+    }
+
+    @Test
     public void screen_saysWhenThereAreNoClassesToday() {
         List<TimetableRow> rows = TimetableRow.buildScreen(null, 2, Collections.emptyList(),
                 Arrays.asList(slot(1, "09:00")), Collections.emptyMap());

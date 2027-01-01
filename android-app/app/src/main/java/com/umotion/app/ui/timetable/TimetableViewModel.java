@@ -170,6 +170,7 @@ public class TimetableViewModel extends ViewModel {
             String from = today.get(i - 1).placeId;
             String to = today.get(i).placeId;
             if (from == null || to == null || from.equals(to)
+                    || TimetableSlot.isOnline(today.get(i - 1)) || TimetableSlot.isOnline(today.get(i))
                     || !requestedWalks.add(WalkTimes.key(from, to))) {
                 continue;
             }

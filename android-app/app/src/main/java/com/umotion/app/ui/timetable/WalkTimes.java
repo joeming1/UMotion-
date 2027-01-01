@@ -34,7 +34,7 @@ final class WalkTimes {
 
     /**
      * FR-06: where the trip to {@code next} starts: the place of the class before it today.
-     * Null if it is the first class, or if the class before is in the same place.
+     * Null if it is the first class, or if the class before is online or in the same place.
      */
     @Nullable
     static String startPlace(@Nullable List<TimetableSlot> today, TimetableSlot next) {
@@ -45,7 +45,7 @@ final class WalkTimes {
                     return previousPlace == null || previousPlace.equals(next.placeId)
                             ? null : previousPlace;
                 }
-                previousPlace = slot.placeId;
+                previousPlace = TimetableSlot.isOnline(slot) ? null : slot.placeId;
             }
         }
         return null;

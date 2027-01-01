@@ -42,6 +42,14 @@ public class WalkTimesTest {
         assertNull(WalkTimes.startPlace(null, first));
     }
 
+    @Test
+    public void startPlace_isUnknownAfterAnOnlineClass() {
+        TimetableSlot online = slotAt(TimetableSlot.ONLINE_PLACE_ID);
+        TimetableSlot next = slotAt("dtc");
+
+        assertNull(WalkTimes.startPlace(Arrays.asList(slotAt("fsktm"), online, next), next));
+    }
+
     private static TimetableSlot slotAt(String placeId) {
         TimetableSlot slot = new TimetableSlot();
         slot.placeId = placeId;
