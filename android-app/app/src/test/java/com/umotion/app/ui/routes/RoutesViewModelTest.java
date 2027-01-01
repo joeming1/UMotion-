@@ -3,6 +3,7 @@ package com.umotion.app.ui.routes;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.umotion.app.data.Resource;
@@ -61,6 +62,35 @@ public class RoutesViewModelTest {
 
         assertTrue(RoutesViewModel.filterPlaces(all, "stadium").isEmpty());
         assertTrue(RoutesViewModel.filterPlaces(null, "dtc").isEmpty());
+    }
+
+    private static final List<Place> COLLEGES = Arrays.asList(
+            place("science", "Faculty of Science", Collections.singletonList("Science")),
+            place("sports-science", "Faculty of Sports & Exercise Science", Collections.singletonList("Sports Science")),
+            place("kk10", "Kolej Kediaman Tun Ahmad Zaidi (KK10)", Collections.singletonList("KK10")),
+            place("kk1", "Kolej Kediaman Pertama (KK1)", Collections.singletonList("KK1")));
+
+    @Test
+    public void filterPlaces_putsTheBestMatchFirst() {
+        List<Place> result = RoutesViewModel.filterPlaces(COLLEGES, "kk1");
+        assertEquals(2, result.size());
+        assertEquals("kk1", result.get(0).id);
+        assertEquals("kk10", result.get(1).id);
+    }
+
+    @Test
+    public void matchPlace_acceptsAnExactAliasOrAnOnlyMatch() {
+        assertEquals("kk1", RoutesViewModel.matchPlace(COLLEGES, " KK1 ").id);
+        assertEquals("science", RoutesViewModel.matchPlace(COLLEGES, "science").id);
+        assertEquals("kk10", RoutesViewModel.matchPlace(COLLEGES, "zaidi").id);
+    }
+
+    @Test
+    public void matchPlace_unclearOrUnknownText_isNull() {
+        assertNull(RoutesViewModel.matchPlace(COLLEGES, "kolej"));
+        assertNull(RoutesViewModel.matchPlace(COLLEGES, "stadium"));
+        assertNull(RoutesViewModel.matchPlace(COLLEGES, "  "));
+        assertNull(RoutesViewModel.matchPlace(null, "kk1"));
     }
 
     @Test

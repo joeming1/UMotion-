@@ -22,7 +22,32 @@ public class Route {
     public boolean hasStairs;
     public List<String> steps = new ArrayList<>();   // step-by-step directions
 
+    public List<String> stepsBack = new ArrayList<>();   // the same walk from toPlaceId to fromPlaceId
+
     public Route() { }
+
+    /**
+     * This route as walked from {@code startPlaceId}. Each pair of places is stored once, so for the
+     * way back the two places and the two lists of steps are swapped. The id stays the same.
+     */
+    public Route startingFrom(String startPlaceId) {
+        if (startPlaceId == null || startPlaceId.equals(fromPlaceId) || !startPlaceId.equals(toPlaceId)) {
+            return this;
+        }
+        Route back = new Route();
+        back.id = id;
+        back.fromPlaceId = toPlaceId;
+        back.toPlaceId = fromPlaceId;
+        back.label = label;
+        back.minutes = minutes;
+        back.distanceKm = distanceKm;
+        back.coveredPercent = coveredPercent;
+        back.shadedPercent = shadedPercent;
+        back.hasStairs = hasStairs;
+        back.steps = stepsBack;
+        back.stepsBack = steps;
+        return back;
+    }
 
     /** True if this route connects the two places, in either direction. */
     public boolean connects(String a, String b) {

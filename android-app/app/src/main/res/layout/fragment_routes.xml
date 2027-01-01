@@ -10,7 +10,7 @@
         android:orientation="vertical"
         android:padding="@dimen/space_m">
 
-        <!-- FR-07: Place search & route query card -->
+        <!-- FR-07: place search and trip -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -26,22 +26,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/routes_title" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/til_place_search"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_m"
-                    android:hint="@string/routes_search_hint">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/et_place_search"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:imeOptions="actionDone"
-                        android:inputType="text"
-                        android:minHeight="@dimen/touch_target" />
-                </com.google.android.material.textfield.TextInputLayout>
-
                 <TextView
                     android:id="@+id/tv_places_status"
                     style="@style/Widget.UMotion.Text.Caption"
@@ -50,40 +34,45 @@
                     android:layout_marginTop="@dimen/space_xs"
                     android:text="@string/routes_loading_places" />
 
+                <!-- Type a name or alias, or open the list with the arrow. The ViewModel keeps the choice. -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/til_origin"
+                    style="?attr/textInputOutlinedExposedDropdownMenuStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
                     android:hint="@string/routes_origin_hint">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/et_origin"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:clickable="true"
-                        android:cursorVisible="false"
-                        android:focusable="false"
-                        android:inputType="none"
-                        android:minHeight="@dimen/touch_target" />
+                        android:completionThreshold="1"
+                        android:imeOptions="actionNext"
+                        android:inputType="textNoSuggestions"
+                        android:minHeight="@dimen/touch_target"
+                        android:saveEnabled="false"
+                        android:selectAllOnFocus="true" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/til_destination"
+                    style="?attr/textInputOutlinedExposedDropdownMenuStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
                     android:hint="@string/routes_destination_hint">
 
-                    <com.google.android.material.textfield.TextInputEditText
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/et_destination"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:clickable="true"
-                        android:cursorVisible="false"
-                        android:focusable="false"
-                        android:inputType="none"
-                        android:minHeight="@dimen/touch_target" />
+                        android:completionThreshold="1"
+                        android:imeOptions="actionDone"
+                        android:inputType="textNoSuggestions"
+                        android:minHeight="@dimen/touch_target"
+                        android:saveEnabled="false"
+                        android:selectAllOnFocus="true" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -224,5 +213,12 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/space_m"
             android:orientation="vertical" />
+
+        <!-- Required by the OpenStreetMap licence (ODbL) -->
+        <TextView
+            style="@style/Widget.UMotion.Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/routes_attribution" />
     </LinearLayout>
 </ScrollView>
