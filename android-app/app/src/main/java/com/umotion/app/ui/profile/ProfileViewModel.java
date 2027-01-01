@@ -21,6 +21,7 @@ public class ProfileViewModel extends ViewModel {
     private final MutableLiveData<Resource<Void>> changePasswordState = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> resetPasswordState = new MutableLiveData<>();
     private UserProfile currentProfile;
+    private boolean formFilled;
 
     public LiveData<Resource<UserProfile>> getProfileState() {
         return profileState;
@@ -36,6 +37,28 @@ public class ProfileViewModel extends ViewModel {
 
     public LiveData<Resource<Void>> getResetPasswordState() {
         return resetPasswordState;
+    }
+
+    /** True once the profile has been put in the form, so what the user typed since can be kept. */
+    public boolean isFormFilled() {
+        return formFilled;
+    }
+
+    public void setFormFilled() {
+        formFilled = true;
+    }
+
+    /** Forgets results already shown, so redrawing the screen doesn't show their messages again. */
+    public void clearShownResults() {
+        clearIfDone(saveState);
+        clearIfDone(changePasswordState);
+        clearIfDone(resetPasswordState);
+    }
+
+    private static void clearIfDone(MutableLiveData<Resource<Void>> state) {
+        if (state.getValue() != null && state.getValue().status != Resource.Status.LOADING) {
+            state.setValue(null);
+        }
     }
 
     public void loadProfile() {

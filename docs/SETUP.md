@@ -85,7 +85,7 @@ The theme is set once in `AndroidManifest.xml`, so every screen gets the colours
    **Text fields:** use `TextInputLayout` + `TextInputEditText` (as in `fragment_login.xml`), not a bare `EditText`. The theme styles them automatically.
 5. **Cards.** Use `com.google.android.material.card.MaterialCardView`, not a `LinearLayout` with a background colour. A plain card already has the Nature look: thin border, soft shadow, rounded corners and padding. Use `style="@style/Widget.UMotion.Card.Highlight"` (light green) for the one card that should stand out, e.g. the next class.
 6. **All text in `strings.xml`**, not typed in the layout, so it can be translated (BM) later.
-7. **Check dark mode** before you open a PR: on the emulator, Settings → Display → Dark theme.
+7. **Check dark mode** before you open a PR: in the app, Profile → Appearance → Dark.
 
 Example, a stat card:
 ```xml
