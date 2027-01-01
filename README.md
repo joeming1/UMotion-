@@ -68,7 +68,7 @@ Android app (Java / XML / MVVM)
 ## Non-Functional Requirements
 
 - **NFR-01 Performance:** with 50 concurrent users, main screens load within 3 seconds and AI answers within 8 seconds.
-- **NFR-02 Security & privacy:** users can only access their own data, enforced by Firestore Security Rules. Reports can't be edited by others. No API keys are stored in the app, and no personal data is sent to the AI.
+- **NFR-02 Security & privacy:** users can only access their own data, enforced by Firestore Security Rules. Reports can't be edited by others. No Gemini API key is stored in the app. The app doesn't add names or emails to AI requests; it sends the student's question and, when needed for the answer, the route, the weather, their next class and its time, and their starting point (such as their residential college).
 
 ## Data Model (Firestore)
 
