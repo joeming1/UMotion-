@@ -125,6 +125,17 @@
                 android:inputType="none" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Shown only if the campus places couldn't be loaded -->
+        <Button
+            android:id="@+id/button_retry_places"
+            style="@style/Widget.UMotion.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/action_retry"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/text_error"
             style="@style/Widget.UMotion.Text.Caption"

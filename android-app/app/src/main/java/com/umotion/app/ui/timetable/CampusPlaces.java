@@ -35,6 +35,11 @@ final class CampusPlaces {
         return namesById.isEmpty();
     }
 
+    /** True if {@code id} is the id of a campus place. A place's name is not an id. */
+    boolean hasId(@Nullable String id) {
+        return namesById.containsKey(id);
+    }
+
     String[] names() {
         return new ArrayList<>(namesById.values()).toArray(new String[0]);
     }

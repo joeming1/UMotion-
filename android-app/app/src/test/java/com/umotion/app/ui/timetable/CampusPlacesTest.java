@@ -2,6 +2,7 @@ package com.umotion.app.ui.timetable;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -36,6 +37,15 @@ public class CampusPlacesTest {
         assertEquals("old-place", places.idOf("old-place"));
         assertNull(places.nameOf(null));
         assertNull(places.idOf(null));
+    }
+
+    @Test
+    public void hasId_acceptsOnlyKnownIds() {
+        assertTrue(places.hasId("engineering"));
+        assertFalse(places.hasId("Faculty of Engineering"));
+        assertFalse(places.hasId("old-place"));
+        assertFalse(places.hasId(null));
+        assertFalse(CampusPlaces.EMPTY.hasId("engineering"));   // places not loaded yet
     }
 
     @Test

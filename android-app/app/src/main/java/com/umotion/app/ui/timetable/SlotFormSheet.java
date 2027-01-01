@@ -101,6 +101,7 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
         // Delivered after a rotation has restored the fields, so restoring doesn't filter the list.
         viewModel.getPlaces().observe(getViewLifecycleOwner(), this::showPlaces);
         viewModel.loadPlaces();   // tries again if they couldn't be loaded before
+        binding.buttonRetryPlaces.setOnClickListener(v -> viewModel.loadPlaces());
         binding.buttonSave.setOnClickListener(v -> save(readForm(slotId)));
         binding.buttonDelete.setOnClickListener(v -> confirmDelete(slotId));
         viewModel.getSaveResult().observe(getViewLifecycleOwner(), this::showSaveResult);
@@ -119,9 +120,12 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
                 ? getString(R.string.timetable_places_loading) : null);
         binding.layoutPlace.setError(result.status == Resource.Status.ERROR
                 ? getString(R.string.timetable_places_error) : null);
+        binding.buttonRetryPlaces.setVisibility(result.status == Resource.Status.ERROR
+                ? View.VISIBLE : View.GONE);
         if (result.data == null) {
             return;
         }
+        binding.textError.setVisibility(View.GONE);   // it may say that the places aren't loaded
         places = result.data;
         binding.dropdownPlace.setAdapter(new WrapListAdapter(requireContext(), places.names()));
         String placeId = places.idOf(textOf(binding.dropdownPlace));
@@ -151,10 +155,17 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
 
     /** Saves the class, but asks first if it overlaps another one. */
     private void save(TimetableSlot slot) {
+        // Form mistakes come first: saveSlot() reports those.
+        boolean valid = TimetableRepository.validateSlot(slot) == null;
+        // Without a known id (e.g. the places aren't loaded yet) the box's text would be saved as
+        // the place id, and walking times and Plan trip would not work for this class.
+        if (valid && !places.hasId(slot.placeId)) {
+            showUnknownPlace();
+            return;
+        }
         Resource<List<TimetableSlot>> loaded = viewModel.getSlots().getValue();
         TimetableSlot clash = null;
-        // Form mistakes come first: saveSlot() reports those.
-        if (loaded != null && TimetableRepository.validateSlot(slot) == null) {
+        if (loaded != null && valid) {
             clash = TimetableRepository.findClash(loaded.data, slot);
         }
         if (clash == null) {
@@ -168,6 +179,13 @@ public class SlotFormSheet extends BottomSheetDialogFragment {
                 .setNegativeButton(R.string.action_cancel, null)
                 .setPositiveButton(R.string.action_save_anyway, (dialog, which) -> viewModel.saveSlot(slot))
                 .show();
+    }
+
+    /** Says why the class can't be saved: the places aren't loaded, or this isn't one of them. */
+    private void showUnknownPlace() {
+        binding.textError.setText(places.isEmpty()
+                ? R.string.timetable_place_not_loaded : R.string.timetable_place_unknown);
+        binding.textError.setVisibility(View.VISIBLE);
     }
 
     private void confirmDelete(String slotId) {
