@@ -1,8 +1,6 @@
 package com.umotion.app.ui.alerts;
 
 import android.Manifest;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,7 +10,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -36,14 +33,21 @@ public class AlertSettingsFragment extends Fragment {
 
     /** Choices for "remind me N minutes before class". */
     private static final List<Integer> MINUTE_OPTIONS = Arrays.asList(10, 15, 20, 30, 45, 60);
+    private static final String KEY_CHECK_AFTER_PERMISSION = "checkAfterPermission";
 
     private FragmentAlertSettingsBinding binding;
     private AlertSettingsViewModel viewModel;
+    /** "Check now" was tapped, and is waiting for the answer about notifications. */
+    private boolean checkAfterPermission;
 
     /** Android 13+: alerts need the notification permission. */
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (!granted && binding != null) {
+                boolean check = checkAfterPermission;
+                checkAfterPermission = false;
+                if (granted && check) {
+                    checkNow();
+                } else if (!granted && binding != null) {
                     Snackbar.make(binding.getRoot(), R.string.alerts_notifications_denied,
                             Snackbar.LENGTH_LONG).show();
                 }
@@ -60,6 +64,9 @@ public class AlertSettingsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(AlertSettingsViewModel.class);
+        if (savedInstanceState != null) {
+            checkAfterPermission |= savedInstanceState.getBoolean(KEY_CHECK_AFTER_PERMISSION);
+        }
 
         binding.switchEnabled.setOnCheckedChangeListener((button, checked) -> {
             if (!button.isPressed()) {
@@ -86,9 +93,12 @@ public class AlertSettingsFragment extends Fragment {
 
         binding.btnSave.setOnClickListener(v -> viewModel.save());
         binding.btnCheckNow.setOnClickListener(v -> {
-            askForNotificationPermission();
-            WeatherAlertWorker.checkNow(requireContext());
-            Snackbar.make(view, R.string.alerts_check_now_started, Snackbar.LENGTH_LONG).show();
+            if (WeatherAlertWorker.canNotify(requireContext())) {
+                checkNow();
+            } else {
+                checkAfterPermission = true;   // checking before the answer would show nothing
+                askForNotificationPermission();
+            }
         });
 
         viewModel.getSettings().observe(getViewLifecycleOwner(), this::showSettings);
@@ -205,10 +215,22 @@ public class AlertSettingsFragment extends Fragment {
         binding.tvStatus.setText(message);
     }
 
+    private void checkNow() {
+        WeatherAlertWorker.checkNow(requireContext());
+        if (binding != null) {
+            Snackbar.make(binding.getRoot(), R.string.alerts_check_now_started, Snackbar.LENGTH_LONG).show();
+        }
+    }
+
+    /** Rotating the phone while Android asks must not lose the check. */
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(KEY_CHECK_AFTER_PERMISSION, checkAfterPermission);
+    }
+
     private void askForNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && ContextCompat.checkSelfPermission(requireContext(),
-                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+        if (!WeatherAlertWorker.canNotify(requireContext())) {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
     }

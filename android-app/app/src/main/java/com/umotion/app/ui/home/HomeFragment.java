@@ -1,10 +1,13 @@
 package com.umotion.app.ui.home;
 
+import android.Manifest;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -18,6 +21,7 @@ import com.umotion.app.data.model.TimetableSlot;
 import com.umotion.app.data.model.Weather;
 import com.umotion.app.data.repository.TimetableRepository;
 import com.umotion.app.databinding.FragmentHomeBinding;
+import com.umotion.app.ui.alerts.WeatherAlertWorker;
 
 import java.time.Duration;
 import java.time.LocalTime;
@@ -29,6 +33,10 @@ import java.time.format.DateTimeParseException;
  *  Member 3's RouteRepository / RoutePlanner and PlaceRepository are implemented.
  */
 public class HomeFragment extends Fragment {
+
+    /** If the user says no, nothing more is shown here: Alert settings can ask again. */
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
     private FragmentHomeBinding binding;
     private HomeViewModel viewModel;
@@ -64,6 +72,11 @@ public class HomeFragment extends Fragment {
 
         // Reload every time the screen is shown, e.g. after "Simulate rain" was changed.
         viewModel.refresh();
+
+        // FR-11: alerts are on by default, but Android 13+ blocks them until the user agrees.
+        if (WeatherAlertWorker.shouldAskOnHome(requireContext())) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     private void showWeather(Resource<Weather> state) {
