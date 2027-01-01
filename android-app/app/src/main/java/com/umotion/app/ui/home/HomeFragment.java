@@ -153,6 +153,11 @@ public class HomeFragment extends Fragment {
     private void showTip() {
         Resource<Weather> weather = viewModel.getWeather().getValue();
         Resource<TimetableSlot> next = viewModel.getNextClass().getValue();
+        if (next != null && next.status == Resource.Status.SUCCESS && TimetableSlot.isOnline(next.data)) {
+            binding.tvTripTip.setVisibility(View.VISIBLE);
+            binding.tvTripTip.setText(R.string.home_tip_online);
+            return;
+        }
         boolean show = weather != null && weather.status == Resource.Status.SUCCESS
                 && weather.data != null
                 && next != null && next.status == Resource.Status.SUCCESS && next.data != null;

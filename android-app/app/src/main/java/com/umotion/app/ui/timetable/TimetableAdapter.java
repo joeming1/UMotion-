@@ -67,7 +67,10 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     }
 
     @Nullable
-    private String placeName(TimetableSlot slot) {
+    private String placeName(Context context, TimetableSlot slot) {
+        if (TimetableSlot.isOnline(slot)) {
+            return context.getString(R.string.timetable_place_online);
+        }
         return places == null ? null : places.nameOf(slot.placeId);
     }
 
@@ -195,7 +198,8 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             showCourseName(binding.textNextCourseName, slot.courseCode);
             binding.textNextTime.setText(context.getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
-            binding.textNextPlace.setText(placeName(slot));
+            binding.textNextPlace.setText(placeName(context, slot));
+            binding.buttonPlanTrip.setVisibility(TimetableSlot.isOnline(slot) ? View.GONE : View.VISIBLE);
             binding.buttonPlanTrip.setOnClickListener(v -> planTripListener.onSlotClick(slot));
         }
     }
@@ -229,7 +233,7 @@ public class TimetableAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             showCourseName(binding.textCourseName, slot.courseCode);
             binding.textTime.setText(binding.getRoot().getContext().getString(
                     R.string.timetable_time_range, slot.startTime, slot.endTime));
-            binding.textPlace.setText(placeName(slot));
+            binding.textPlace.setText(placeName(binding.getRoot().getContext(), slot));
 
             binding.getRoot().setOnClickListener(listener == null ? null
                     : v -> listener.onSlotClick(slot));

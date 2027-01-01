@@ -74,7 +74,7 @@ Android app (Java / XML / MVVM)
 
 ```text
 users/{uid}                      profile, walking preferences, alert settings
-  ├─ timetable/{slotId}          weekly lecture slots (linked to a place)
+  ├─ timetable/{slotId}          weekly lecture slots (linked to a place, or "online")
   ├─ trips/{tripId}              completed walks
   └─ assistantHistory/{id}       AI questions and answers
 places/{placeId}                 campus places + aliases (read-only)

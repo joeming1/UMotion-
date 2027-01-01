@@ -85,10 +85,11 @@ public final class TimetableRow {
         return rows;
     }
 
-    /** 0 = same place, null = not known. */
+    /** 0 = same place, null = not known, or no walk because a class is online. */
     @Nullable
     private static Long walkBetween(TimetableSlot from, TimetableSlot to, Map<String, Long> walks) {
-        if (from.placeId == null || to.placeId == null) {
+        if (from.placeId == null || to.placeId == null
+                || TimetableSlot.isOnline(from) || TimetableSlot.isOnline(to)) {
             return null;
         }
         return from.placeId.equals(to.placeId) ? Long.valueOf(0)

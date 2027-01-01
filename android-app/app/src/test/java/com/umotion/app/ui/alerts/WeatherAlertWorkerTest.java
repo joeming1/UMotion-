@@ -83,6 +83,13 @@ public class WeatherAlertWorkerTest {
     }
 
     @Test
+    public void onlineClass_noAlert() {
+        TimetableSlot online = classAt("10:00");
+        online.placeId = TimetableSlot.ONLINE_PLACE_ID;
+        assertFalse(WeatherAlertWorker.shouldAlert(settings(30), online, rain(), MON_09_40));
+    }
+
+    @Test
     public void minutesUntil() {
         assertEquals(Long.valueOf(20), WeatherAlertWorker.minutesUntil("10:00", LocalTime.of(9, 40, 30)));
         assertEquals(Long.valueOf(20), WeatherAlertWorker.minutesUntil("10:00", LocalTime.of(9, 40)));

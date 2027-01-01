@@ -65,6 +65,11 @@ public class RoutesViewModel extends ViewModel {
     private final MutableLiveData<Place> selectedOrigin = new MutableLiveData<>();
     private final MutableLiveData<Place> selectedDestination = new MutableLiveData<>();
 
+    /** Places from "Plan trip", until the campus places are loaded and they can be filled in. */
+    @Nullable private String tripFromId;
+    @Nullable private String tripToId;
+    private boolean tripStarted;
+
     public LiveData<Resource<List<Place>>> getPlaces() {
         return places;
     }
@@ -122,6 +127,7 @@ public class RoutesViewModel extends ViewModel {
                 placesLoadState.onSuccess(data);
                 isLoading.setValue(placesLoadState.isLoading);
                 places.setValue(placesLoadState.resource);
+                fillInTrip(placesLoadState.resource.data);
             }
 
             @Override
@@ -131,6 +137,45 @@ public class RoutesViewModel extends ViewModel {
                 places.setValue(placesLoadState.resource);
             }
         });
+    }
+
+    /**
+     * FR-06: fills in From and To once the places are loaded. Either id can be null: that box is
+     * left for the user. Only the first call counts, so a rotation keeps what the user changed.
+     */
+    public void startTrip(@Nullable String fromPlaceId, @Nullable String toPlaceId) {
+        if (tripStarted) {
+            return;
+        }
+        tripStarted = true;
+        tripFromId = fromPlaceId;
+        tripToId = toPlaceId;
+    }
+
+    private void fillInTrip(List<Place> loaded) {
+        Place from = placeWithId(loaded, tripFromId);
+        Place to = placeWithId(loaded, tripToId);
+        if (from != null) {
+            tripFromId = null;
+            selectedOrigin.setValue(from);
+        }
+        if (to != null) {
+            tripToId = null;
+            selectedDestination.setValue(to);
+        }
+    }
+
+    /** Null if there is no id, or no place with it. */
+    @Nullable
+    static Place placeWithId(@Nullable List<Place> places, @Nullable String id) {
+        if (places != null && id != null) {
+            for (Place place : places) {
+                if (place != null && id.equals(place.id)) {
+                    return place;
+                }
+            }
+        }
+        return null;
     }
 
     public void setOrigin(@Nullable Place place) {
