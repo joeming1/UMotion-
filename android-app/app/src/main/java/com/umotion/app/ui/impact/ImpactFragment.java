@@ -10,7 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.umotion.app.R;
 import com.umotion.app.data.Resource;
+import com.umotion.app.data.repository.TripRepository;
 import com.umotion.app.data.repository.TripRepository.ImpactSummary;
 import com.umotion.app.databinding.FragmentImpactBinding;
 
@@ -60,7 +62,9 @@ public class ImpactFragment extends Fragment {
             }
 
             ImpactSummary summary = resource.data != null ? resource.data : new ImpactSummary();
-            binding.tvImpactMessage.setVisibility(View.GONE);
+            binding.tvImpactMessage.setVisibility(summary.walkingTrips == 0 ? View.VISIBLE : View.GONE);
+            binding.tvImpactMessage.setText(R.string.impact_empty);
+            binding.cardCo2.setVisibility(TripRepository.HAS_CO2_FACTOR ? View.VISIBLE : View.GONE);
             binding.tvWalkingTrips.setText(String.valueOf(summary.walkingTrips));
             binding.tvKmWalked.setText(String.format(Locale.getDefault(), "%.2f km", summary.kmWalked));
             binding.tvDryTrips.setText(String.valueOf(summary.dryTripsInRain));

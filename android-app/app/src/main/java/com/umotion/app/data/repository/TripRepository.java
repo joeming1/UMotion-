@@ -21,6 +21,12 @@ public class TripRepository {
      */
     private static final double DEFAULT_CO2_KG_PER_KM = 0.0;
 
+    /** False while the factor above is a placeholder: My impact then hides the CO2 card. */
+    public static final boolean HAS_CO2_FACTOR = DEFAULT_CO2_KG_PER_KM > 0;
+
+    /** A walk in the rain counts as "kept dry" if at least this much of the route is covered. */
+    static final int DRY_COVERED_PERCENT = 50;
+
     /** FR-18: called when the user taps "I walked this route" (route screen, Member 3). */
     public void logTrip(Trip trip, DataCallback<Void> callback) {
         String uid = getCurrentUid();
@@ -80,7 +86,8 @@ public class TripRepository {
             double dist = Math.max(0.0, trip.distanceKm);
             summary.kmWalked += dist;
 
-            if ("RAIN".equalsIgnoreCase(trip.weather)) {
+            if ("RAIN".equalsIgnoreCase(trip.weather)
+                    && trip.coveredPercent != null && trip.coveredPercent >= DRY_COVERED_PERCENT) {
                 summary.dryTripsInRain++;
             }
 

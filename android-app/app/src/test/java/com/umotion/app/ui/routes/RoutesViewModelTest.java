@@ -8,6 +8,9 @@ import static org.junit.Assert.assertTrue;
 
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.Place;
+import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.Trip;
+import com.umotion.app.data.model.Weather;
 
 import org.junit.Test;
 
@@ -17,6 +20,28 @@ import java.util.List;
 
 /** Unit tests for RoutesViewModel pure helpers (FR-07 place search/aliases). */
 public class RoutesViewModelTest {
+
+    @Test
+    public void walkOf_copiesTheRouteAndTheWeatherNow() {
+        Route route = new Route();
+        route.id = "a-b-covered";
+        route.fromPlaceId = "a";
+        route.toPlaceId = "b";
+        route.distanceKm = 1.65;
+        route.coveredPercent = 47;
+        Weather weather = new Weather();
+        weather.now = Weather.Condition.RAIN;
+
+        Trip back = RoutesViewModel.walkOf(route.startingFrom("b"), weather, "GRAB");
+
+        assertEquals("a-b-covered", back.routeId);
+        assertEquals("b", back.fromPlaceId);
+        assertEquals("a", back.toPlaceId);
+        assertEquals(1.65, back.distanceKm, 1e-9);
+        assertEquals(Integer.valueOf(47), back.coveredPercent);
+        assertEquals("RAIN", back.weather);
+        assertEquals("GRAB", back.replacedMode);
+    }
 
     @Test
     public void filterPlaces_emptyQuery_returnsAllPlaces() {

@@ -10,12 +10,14 @@ import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.HazardReport;
 import com.umotion.app.data.model.Place;
 import com.umotion.app.data.model.Route;
+import com.umotion.app.data.model.Trip;
 import com.umotion.app.data.model.UserProfile;
 import com.umotion.app.data.model.Weather;
 import com.umotion.app.data.repository.PlaceRepository;
 import com.umotion.app.data.repository.ReportRepository;
 import com.umotion.app.data.repository.RoutePlanner;
 import com.umotion.app.data.repository.RouteRepository;
+import com.umotion.app.data.repository.TripRepository;
 import com.umotion.app.data.repository.UserRepository;
 import com.umotion.app.data.repository.WeatherRepository;
 
@@ -57,10 +59,12 @@ public class RoutesViewModel extends ViewModel {
     private final WeatherRepository weatherRepository = new WeatherRepository();
     private final ReportRepository reportRepository = new ReportRepository();
     private final UserRepository userRepository = new UserRepository();
+    private final TripRepository tripRepository = new TripRepository();
     private final RoutePlanner routePlanner = new RoutePlanner();
 
     private final MutableLiveData<Resource<List<Place>>> places = new MutableLiveData<>();
     private final MutableLiveData<Resource<RoutePlanResult>> planResult = new MutableLiveData<>();
+    private final MutableLiveData<Resource<Void>> walkSave = new MutableLiveData<>();
     private final MutableLiveData<Boolean> isLoading = new MutableLiveData<>(false);
     private final MutableLiveData<Place> selectedOrigin = new MutableLiveData<>();
     private final MutableLiveData<Place> selectedDestination = new MutableLiveData<>();
@@ -71,6 +75,58 @@ public class RoutesViewModel extends ViewModel {
 
     public LiveData<Resource<RoutePlanResult>> getPlanResult() {
         return planResult;
+    }
+
+    /** FR-18: saving "I walked this route". Null = not saved yet for the routes on screen. */
+    public LiveData<Resource<Void>> getWalkSave() {
+        return walkSave;
+    }
+
+    /** FR-18: saves a walk for My impact. At most one for each search, so a double tap counts once. */
+    public void saveWalk(Route route, String replacedMode) {
+        Resource<Void> current = walkSave.getValue();
+        Resource<RoutePlanResult> shown = planResult.getValue();
+        if (current != null || shown == null || shown.data == null) {
+            return;
+        }
+        Resource<Void> saving = Resource.loading();
+        walkSave.setValue(saving);
+        tripRepository.logTrip(walkOf(route, shown.data.weather, replacedMode), new DataCallback<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                finish(Resource.success(null));
+            }
+
+            @Override
+            public void onError(Exception e) {
+                finish(Resource.error(e == null ? null : e.getMessage()));
+            }
+
+            /** Ignored if the user has searched again since: the new routes have not been walked. */
+            private void finish(Resource<Void> result) {
+                if (walkSave.getValue() == saving) {
+                    walkSave.setValue(result);
+                }
+            }
+        });
+    }
+
+    /** Call after showing that a walk couldn't be saved, so the user can try again. */
+    public void walkErrorShown() {
+        walkSave.setValue(null);
+    }
+
+    /** The trip to save. {@code replacedMode}: GRAB / CAR / BUS / WALK_ANYWAY. */
+    static Trip walkOf(Route route, Weather weather, String replacedMode) {
+        Trip trip = new Trip();
+        trip.routeId = route.id;
+        trip.fromPlaceId = route.fromPlaceId;
+        trip.toPlaceId = route.toPlaceId;
+        trip.distanceKm = route.distanceKm;
+        trip.coveredPercent = route.coveredPercent;
+        trip.weather = weather.now.name();
+        trip.replacedMode = replacedMode;
+        return trip;
     }
 
     public LiveData<Boolean> getIsLoading() {
@@ -242,6 +298,7 @@ public class RoutesViewModel extends ViewModel {
             return;
         }
 
+        walkSave.setValue(null);   // new routes: a walk can be saved again
         isLoading.setValue(true);
         planResult.setValue(Resource.loading());
 
