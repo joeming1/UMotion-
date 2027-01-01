@@ -145,6 +145,17 @@ public class RoutesViewModelTest {
         assertFalse(state.resource.message.trim().isEmpty());
     }
 
+    @Test
+    public void placeWithId_findsOnlyThatId() {
+        List<Place> places = Arrays.asList(null, place("fsktm", "Computer Science", null),
+                place("dtc", "fsktm", null));
+
+        assertEquals("Computer Science", RoutesViewModel.placeWithId(places, "fsktm").name);
+        assertNull(RoutesViewModel.placeWithId(places, "online"));
+        assertNull(RoutesViewModel.placeWithId(places, null));
+        assertNull(RoutesViewModel.placeWithId(null, "fsktm"));
+    }
+
     private static Place place(String id, String name, List<String> aliases) {
         Place p = new Place();
         p.id = id;

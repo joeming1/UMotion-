@@ -58,6 +58,11 @@ public class RoutesFragment extends Fragment {
 
         setupInputs();
         observeViewModel();
+        // FR-06: set when opened with "Plan trip" on the timetable (see nav_graph.xml).
+        Bundle args = getArguments();
+        if (args != null) {
+            viewModel.startTrip(args.getString("fromPlaceId"), args.getString("toPlaceId"));
+        }
         viewModel.loadPlaces();
     }
 
