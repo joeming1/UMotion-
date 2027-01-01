@@ -235,6 +235,8 @@
     <string name="assistant_no_route">We don\'t have a measured route between %1$s and %2$s yet. Try other places.</string>
     <string name="assistant_from">From</string>
     <string name="assistant_to">To</string>
+    <string name="assistant_all_reported">Every route between %1$s and %2$s has a reported problem right now. See Reports for details, or try other places.</string>
+    <string name="assistant_too_long">No usable route between %1$s and %2$s takes %3$d min or less. Try again with more time, or other places.</string>
     <string name="assistant_find_route">Find route</string>
     <string name="assistant_pick_both">Choose both places first.</string>
     <string name="assistant_voice">Ask by voice</string>

@@ -324,7 +324,7 @@ public class AssistantViewModel extends ViewModel {
                 reports, prefs, query.maxMinutes);
         result.weather = weather;
         if (route == null) {
-            result.kind = AssistantResult.Kind.NO_ROUTE;
+            result.kind = whyNoRoute(planner, routes, reports);
             finish(result, start);
             return;
         }
@@ -358,6 +358,13 @@ public class AssistantViewModel extends ViewModel {
                         finish(result, start);
                     }
                 });
+    }
+
+    /** Why the planner found nothing in {@code routes}: would one do without the time limit? */
+    static AssistantResult.Kind whyNoRoute(RoutePlanner planner, List<Route> routes,
+                                           List<HazardReport> reports) {
+        return planner.choose(routes, null, reports, null, null) == null
+                ? AssistantResult.Kind.ALL_REPORTED : AssistantResult.Kind.TOO_LONG;
     }
 
     /** Facts about the class and the start place, for the AI prompt. */
