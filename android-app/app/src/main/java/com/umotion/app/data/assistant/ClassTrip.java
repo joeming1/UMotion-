@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import com.umotion.app.data.model.TimetableSlot;
 
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
@@ -22,6 +23,9 @@ public final class ClassTrip {
     public static final int BAD_WEATHER_EXTRA_MINUTES = 5;
     /** A class that ended longer ago than this no longer says where the student is. */
     public static final int RECENT_CLASS_MINUTES = 90;
+
+    /** Also reads "9:05", like the timetable does. */
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("H:mm");
 
     private ClassTrip() { }
 
@@ -46,6 +50,7 @@ public final class ClassTrip {
      *  1. the place of a class happening now, or one that ended in the last 90 minutes today;
      *  2. otherwise their residential college from the profile (matched to a place by name / alias).
      * Returns null if neither is known. {@code todaySlots} are today's classes only.
+     * Online classes are skipped: they don't say where the student is.
      */
     @Nullable
     public static Start guessStart(@Nullable List<TimetableSlot> todaySlots,
@@ -56,7 +61,7 @@ public final class ClassTrip {
         LocalTime recentEnd = null;
         if (todaySlots != null) {
             for (TimetableSlot slot : todaySlots) {
-                if (slot == null || slot.placeId == null) continue;
+                if (slot == null || slot.placeId == null || TimetableSlot.isOnline(slot)) continue;
                 LocalTime start = parse(slot.startTime);
                 LocalTime end = parse(slot.endTime);
                 if (start == null || end == null || start.isAfter(now)) continue;
@@ -90,7 +95,7 @@ public final class ClassTrip {
     public static LocalTime parse(@Nullable String hhmm) {
         if (hhmm == null) return null;
         try {
-            return LocalTime.parse(hhmm.trim());
+            return LocalTime.parse(hhmm.trim(), TIME_FORMAT);
         } catch (DateTimeParseException e) {
             return null;
         }

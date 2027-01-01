@@ -245,5 +245,6 @@
     <string name="assistant_leave_for">for %1$s at %2$s</string>
     <string name="assistant_start_class">Starting from your %1$s class (%2$s). Not there? Say \"from …\".</string>
     <string name="assistant_start_college">Starting from your college (%1$s). Not there? Say \"from …\".</string>
+    <string name="assistant_online_class">Your %1$s class at %2$s is online, so you don\'t need to walk there. Going somewhere else?</string>
     <string name="assistant_no_class">No more classes today 🎉 Where do you want to go?</string>
 </resources>

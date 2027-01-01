@@ -68,6 +68,25 @@ public class ClassTripTest {
     }
 
     @Test
+    public void onlineClassIsNotAPlace() {
+        TimetableSlot online = slot("GIG1003", "11:00", "12:00", TimetableSlot.ONLINE_PLACE_ID);
+        ClassTrip.Start s = ClassTrip.guessStart(
+                Collections.singletonList(online), LocalTime.of(11, 30), "KK12", matcher);
+        assertEquals("kk12", s.placeId);
+        assertEquals(ClassTrip.StartReason.COLLEGE, s.reason);
+        assertNull(ClassTrip.guessStart(
+                Collections.singletonList(online), LocalTime.of(11, 30), null, matcher));
+    }
+
+    @Test
+    public void onlineClassKeepsTheRecentClassOnCampus() {
+        List<TimetableSlot> today = Arrays.asList(
+                slot("WIA2007", "10:00", "11:00", "fsktm"),
+                slot("GIG1003", "11:00", "12:00", TimetableSlot.ONLINE_PLACE_ID));
+        assertEquals("fsktm", ClassTrip.guessStart(today, LocalTime.of(11, 30), "KK12", matcher).placeId);
+    }
+
+    @Test
     public void collegeFoundInsideFreeText() {
         ClassTrip.Start s = ClassTrip.guessStart(null, LocalTime.NOON,
                 "KK12 (Kolej Kediaman Za'ba)", matcher);
@@ -91,6 +110,7 @@ public class ClassTripTest {
         assertNull(ClassTrip.parse("25:99"));
         assertNull(ClassTrip.parse(null));
         assertEquals(LocalTime.of(9, 5), ClassTrip.parse(" 09:05 "));
+        assertEquals(LocalTime.of(9, 5), ClassTrip.parse("9:05"));
     }
 
     @Test

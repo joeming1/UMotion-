@@ -21,7 +21,9 @@ public class AssistantResult {
         /** Both places are known but there is no usable route between them. */
         NO_ROUTE,
         /** The student asked about their next class, but there is none left today. */
-        NO_CLASS
+        NO_CLASS,
+        /** The student asked about their next class, but it is online: nowhere to walk to. */
+        ONLINE_CLASS
     }
 
     public Kind kind;

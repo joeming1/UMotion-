@@ -219,6 +219,13 @@ public class AssistantViewModel extends ViewModel {
                 finish(result, start);
                 return;
             }
+            if (query.toPlaceId == null && TimetableSlot.isOnline(next)) {
+                result.kind = AssistantResult.Kind.ONLINE_CLASS;
+                result.nextClass = next;
+                result.classStart = ClassTrip.parse(next.startTime);
+                finish(result, start);
+                return;
+            }
             if (next != null && (query.toPlaceId == null || query.toPlaceId.equals(next.placeId))) {
                 query.toPlaceId = next.placeId;
                 result.nextClass = next;
@@ -390,7 +397,7 @@ public class AssistantViewModel extends ViewModel {
         return lead + base;
     }
 
-    private static String courseOf(@Nullable TimetableSlot slot) {
+    static String courseOf(@Nullable TimetableSlot slot) {
         return slot != null && slot.courseCode != null && !slot.courseCode.trim().isEmpty()
                 ? slot.courseCode.trim() : "next";
     }
