@@ -219,6 +219,13 @@ public class AssistantViewModel extends ViewModel {
                 finish(result, start);
                 return;
             }
+            if (query.toPlaceId == null && TimetableSlot.isOnline(next)) {
+                result.kind = AssistantResult.Kind.ONLINE_CLASS;
+                result.nextClass = next;
+                result.classStart = ClassTrip.parse(next.startTime);
+                finish(result, start);
+                return;
+            }
             if (next != null && (query.toPlaceId == null || query.toPlaceId.equals(next.placeId))) {
                 query.toPlaceId = next.placeId;
                 result.nextClass = next;
@@ -317,7 +324,7 @@ public class AssistantViewModel extends ViewModel {
                 reports, prefs, query.maxMinutes);
         result.weather = weather;
         if (route == null) {
-            result.kind = AssistantResult.Kind.NO_ROUTE;
+            result.kind = whyNoRoute(planner, routes, reports);
             finish(result, start);
             return;
         }
@@ -351,6 +358,13 @@ public class AssistantViewModel extends ViewModel {
                         finish(result, start);
                     }
                 });
+    }
+
+    /** Why the planner found nothing in {@code routes}: would one do without the time limit? */
+    static AssistantResult.Kind whyNoRoute(RoutePlanner planner, List<Route> routes,
+                                           List<HazardReport> reports) {
+        return planner.choose(routes, null, reports, null, null) == null
+                ? AssistantResult.Kind.ALL_REPORTED : AssistantResult.Kind.TOO_LONG;
     }
 
     /** Facts about the class and the start place, for the AI prompt. */
@@ -390,7 +404,7 @@ public class AssistantViewModel extends ViewModel {
         return lead + base;
     }
 
-    private static String courseOf(@Nullable TimetableSlot slot) {
+    static String courseOf(@Nullable TimetableSlot slot) {
         return slot != null && slot.courseCode != null && !slot.courseCode.trim().isEmpty()
                 ? slot.courseCode.trim() : "next";
     }

@@ -250,6 +250,8 @@
     <string name="assistant_no_route">We don\'t have a measured route between %1$s and %2$s yet. Try other places.</string>
     <string name="assistant_from">From</string>
     <string name="assistant_to">To</string>
+    <string name="assistant_all_reported">Every route between %1$s and %2$s has a reported problem right now. See Reports for details, or try other places.</string>
+    <string name="assistant_too_long">No usable route between %1$s and %2$s takes %3$d min or less. Try again with more time, or other places.</string>
     <string name="assistant_find_route">Find route</string>
     <string name="assistant_pick_both">Choose both places first.</string>
     <string name="assistant_voice">Ask by voice</string>
@@ -260,6 +262,7 @@
     <string name="assistant_leave_for">for %1$s at %2$s</string>
     <string name="assistant_start_class">Starting from your %1$s class (%2$s). Not there? Say \"from …\".</string>
     <string name="assistant_start_college">Starting from your college (%1$s). Not there? Say \"from …\".</string>
+    <string name="assistant_online_class">Your %1$s class at %2$s is online, so you don\'t need to walk there. Going somewhere else?</string>
     <string name="assistant_no_class">No more classes today 🎉 Where do you want to go?</string>
 
     <!-- Route problem reports (FR-16, FR-17) -->

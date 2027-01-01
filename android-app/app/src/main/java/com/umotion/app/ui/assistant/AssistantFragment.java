@@ -155,9 +155,24 @@ public class AssistantFragment extends Fragment {
                 binding.cardResult.setVisibility(View.GONE);
                 showPicker(getString(R.string.assistant_no_class), result);
                 break;
+            case ONLINE_CLASS:
+                binding.cardResult.setVisibility(View.GONE);
+                showPicker(getString(R.string.assistant_online_class,
+                        AssistantViewModel.courseOf(result.nextClass),
+                        AssistantViewModel.CLOCK.format(result.classStart)), result);
+                break;
             case NO_ROUTE:
                 binding.cardResult.setVisibility(View.GONE);
                 showPicker(getString(R.string.assistant_no_route, result.fromName, result.toName), result);
+                break;
+            case ALL_REPORTED:
+                binding.cardResult.setVisibility(View.GONE);
+                showPicker(getString(R.string.assistant_all_reported, result.fromName, result.toName), result);
+                break;
+            case TOO_LONG:
+                binding.cardResult.setVisibility(View.GONE);
+                showPicker(getString(R.string.assistant_too_long, result.fromName, result.toName,
+                        result.query.maxMinutes), result);
                 break;
             case NEED_PLACES:
             default:

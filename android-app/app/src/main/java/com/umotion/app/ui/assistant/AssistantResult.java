@@ -18,10 +18,16 @@ public class AssistantResult {
         ROUTE,
         /** The start or destination is unclear: show the manual place picker (FR-15). */
         NEED_PLACES,
-        /** Both places are known but there is no usable route between them. */
+        /** Both places are known but there is no route between them in the database. */
         NO_ROUTE,
+        /** There are routes, but each one has an active problem report. */
+        ALL_REPORTED,
+        /** There are usable routes, but none within the student's time limit. */
+        TOO_LONG,
         /** The student asked about their next class, but there is none left today. */
-        NO_CLASS
+        NO_CLASS,
+        /** The student asked about their next class, but it is online: nowhere to walk to. */
+        ONLINE_CLASS
     }
 
     public Kind kind;
