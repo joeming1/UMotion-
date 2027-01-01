@@ -69,6 +69,7 @@
     <string name="impact_dry_trips">Trips kept dry in rain</string>
     <string name="impact_motorised_replaced">Motorised trips replaced</string>
     <string name="impact_co2_saved">Estimated CO₂ saved</string>
+    <string name="impact_co2_note">From walks that replaced a Grab or car trip</string>
     <string name="impact_no_value">–</string>
 
     <!-- Home -->

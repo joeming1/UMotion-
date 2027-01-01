@@ -48,6 +48,16 @@ public class TripImpactTest {
         assertEquals(5.5, summary.kmWalked, EPS);
         assertEquals(2, summary.dryTripsInRain);
         assertEquals(3, summary.motorisedTripsReplaced);
+        assertEquals(0.472, summary.estimatedCo2Kg, EPS);   // 2.0 km by Grab and car; not the bus
+    }
+
+    @Test
+    public void replacedBusTrip_savesNoCo2() {
+        ImpactSummary summary = TripRepository.calculateSummary(
+                Collections.singletonList(makeTrip(2.0, "CLEAR", "BUS")));
+
+        assertEquals(1, summary.motorisedTripsReplaced);
+        assertEquals(0.0, summary.estimatedCo2Kg, EPS);
     }
 
     @Test

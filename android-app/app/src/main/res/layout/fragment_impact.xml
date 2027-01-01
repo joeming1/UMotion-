@@ -159,13 +159,10 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Shown once TripRepository has a cited emission factor -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardCo2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/space_s"
-                android:visibility="gone">
+                android:layout_marginBottom="@dimen/space_s">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -185,6 +182,13 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_xs"
                         android:text="@string/impact_no_value" />
+
+                    <TextView
+                        style="@style/Widget.UMotion.Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/impact_co2_note" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
