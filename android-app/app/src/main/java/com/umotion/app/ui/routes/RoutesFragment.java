@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -16,6 +17,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 import com.umotion.app.R;
@@ -28,6 +31,7 @@ import com.umotion.app.data.model.Weather;
 import com.umotion.app.databinding.FragmentRoutesBinding;
 import com.umotion.app.databinding.ItemRouteOptionBinding;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -38,7 +42,12 @@ import java.util.Map;
  */
 public class RoutesFragment extends Fragment {
 
+    /** Same order as the choices in {@link #askHowElse}. */
+    private static final String[] REPLACED_MODES = {"GRAB", "CAR", "BUS", "WALK_ANYWAY"};
+
     private FragmentRoutesBinding binding;
+    /** "I walked this route" on every card shown now. */
+    private final List<Button> walkButtons = new ArrayList<>();
     private RoutesViewModel viewModel;
     private List<Place> allPlaces = Collections.emptyList();
     private PlaceOptionAdapter originOptions;
@@ -191,6 +200,7 @@ public class RoutesFragment extends Fragment {
         viewModel.getSelectedDestination().observe(getViewLifecycleOwner(), place -> showPlace(false, place));
 
         viewModel.getPlanResult().observe(getViewLifecycleOwner(), this::renderPlanResult);
+        viewModel.getWalkSave().observe(getViewLifecycleOwner(), this::showWalkSave);
     }
 
     private void showPlacesLoaded() {
@@ -287,6 +297,10 @@ public class RoutesFragment extends Fragment {
             }
         }
 
+        walkButtons.clear();
+        if (data.recommended != null) {
+            setupWalkButton(binding.btnRecommendedWalked, data.recommended);
+        }
         binding.tvAllRoutesHeader.setVisibility(View.VISIBLE);
         binding.containerRouteOptions.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(requireContext());
@@ -294,7 +308,43 @@ public class RoutesFragment extends Fragment {
             ItemRouteOptionBinding itemBinding = ItemRouteOptionBinding.inflate(
                     inflater, binding.containerRouteOptions, false);
             bindRouteOption(itemBinding, route, hazardByRouteId.get(route.id));
+            setupWalkButton(itemBinding.btnWalked, route);
             binding.containerRouteOptions.addView(itemBinding.getRoot());
+        }
+        showWalkSave(viewModel.getWalkSave().getValue());
+    }
+
+    private void setupWalkButton(Button button, Route route) {
+        walkButtons.add(button);
+        button.setOnClickListener(v -> askHowElse(route));
+    }
+
+    /** FR-18: asks what the walk replaced, then saves it for My impact. */
+    private void askHowElse(Route route) {
+        String[] choices = {getString(R.string.routes_mode_grab), getString(R.string.routes_mode_car),
+                getString(R.string.routes_mode_bus), getString(R.string.routes_mode_walk)};
+        int[] picked = {choices.length - 1};   // don't claim a saved car trip unless the user says so
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.routes_walked_question)
+                .setSingleChoiceItems(choices, picked[0], (dialog, which) -> picked[0] = which)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_save,
+                        (dialog, which) -> viewModel.saveWalk(route, REPLACED_MODES[picked[0]]))
+                .show();
+    }
+
+    private void showWalkSave(@Nullable Resource<Void> state) {
+        if (state != null && state.status == Resource.Status.ERROR) {
+            Snackbar.make(binding.getRoot(), R.string.routes_walked_error, Snackbar.LENGTH_LONG).show();
+            viewModel.walkErrorShown();   // comes back here with null, which turns the buttons on
+            return;
+        }
+        int text = state == null ? R.string.routes_walked
+                : state.status == Resource.Status.LOADING ? R.string.routes_walked_saving
+                : R.string.routes_walked_saved;
+        for (Button button : walkButtons) {
+            button.setEnabled(state == null);
+            button.setText(text);
         }
     }
 

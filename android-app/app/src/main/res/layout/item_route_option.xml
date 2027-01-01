@@ -69,5 +69,15 @@
             android:layout_marginTop="@dimen/space_s"
             android:orientation="vertical"
             android:visibility="gone" />
+
+        <!-- FR-18: records the walk for My impact -->
+        <Button
+            android:id="@+id/btn_walked"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/routes_walked" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
