@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/space_m">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -17,18 +17,19 @@
             android:orientation="horizontal">
 
             <TextView
+                style="@style/Widget.UMotion.Text.Title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="My Impact"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:text="@string/impact_title" />
 
             <Button
                 android:id="@+id/btnRefreshImpact"
+                style="@style/Widget.UMotion.Button.Outlined"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Refresh" />
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/impact_refresh" />
         </LinearLayout>
 
         <ProgressBar
@@ -36,150 +37,156 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_m"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/tvImpactMessage"
+            style="@style/Widget.UMotion.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textSize="14sp"
+            android:layout_marginTop="@dimen/space_s"
             android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/layoutImpactCards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/space_s"
             android:orientation="vertical">
 
-            <!-- Walking trips -->
-            <LinearLayout
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="#F5F5F5"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginBottom="@dimen/space_s">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Walking Trips"
-                    android:textSize="14sp" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvWalkingTrips"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="0"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                    <TextView
+                        style="@style/Widget.UMotion.Text.StatLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/impact_walking_trips" />
 
-            <!-- Distance walked -->
-            <LinearLayout
+                    <TextView
+                        android:id="@+id/tvWalkingTrips"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/impact_no_value" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="#F5F5F5"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginBottom="@dimen/space_s">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Distance Walked"
-                    android:textSize="14sp" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvKmWalked"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="0.00 km"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                    <TextView
+                        style="@style/Widget.UMotion.Text.StatLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/impact_km_walked" />
 
-            <!-- Dry trips in rain -->
-            <LinearLayout
+                    <TextView
+                        android:id="@+id/tvKmWalked"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/impact_no_value" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="#F5F5F5"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginBottom="@dimen/space_s">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Trips Kept Dry in Rain"
-                    android:textSize="14sp" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvDryTrips"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="0"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                    <TextView
+                        style="@style/Widget.UMotion.Text.StatLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/impact_dry_trips" />
 
-            <!-- Motorised trips replaced -->
-            <LinearLayout
+                    <TextView
+                        android:id="@+id/tvDryTrips"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/impact_no_value" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:background="#F5F5F5"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginBottom="@dimen/space_s">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Motorised Trips Replaced"
-                    android:textSize="14sp" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvMotorisedReplaced"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="0"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                    <TextView
+                        style="@style/Widget.UMotion.Text.StatLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/impact_motorised_replaced" />
 
-            <!-- Estimated CO2 saved: shown once TripRepository has a cited emission factor -->
-            <LinearLayout
+                    <TextView
+                        android:id="@+id/tvMotorisedReplaced"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/impact_no_value" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Shown once TripRepository has a cited emission factor -->
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardCo2"
-                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#F5F5F5"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginBottom="@dimen/space_s"
+                android:visibility="gone">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Estimated CO₂ Saved"
-                    android:textSize="14sp" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEstimatedCo2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="0.00 kg"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                    <TextView
+                        style="@style/Widget.UMotion.Text.StatLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/impact_co2_saved" />
 
+                    <TextView
+                        android:id="@+id/tvEstimatedCo2"
+                        style="@style/Widget.UMotion.Text.StatValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:text="@string/impact_no_value" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

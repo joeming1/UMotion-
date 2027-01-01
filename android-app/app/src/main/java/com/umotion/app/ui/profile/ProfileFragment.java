@@ -22,6 +22,7 @@ import com.umotion.app.R;
 import com.umotion.app.data.Resource;
 import com.umotion.app.data.model.UserProfile;
 import com.umotion.app.databinding.FragmentProfileBinding;
+import com.umotion.app.ui.ThemeSetting;
 
 /**
  * FR-03 profile, walking preferences and password management. Owner: Member 1.
@@ -67,6 +68,7 @@ public class ProfileFragment extends Fragment {
                 binding.switchAvoidHeat.isChecked(),
                 binding.switchAvoidStairs.isChecked()));
 
+        setupTheme();
         binding.btnChangePassword.setOnClickListener(v -> showChangePasswordDialog());
         binding.btnResetPassword.setOnClickListener(v -> viewModel.sendPasswordResetEmail());
 
@@ -80,7 +82,12 @@ public class ProfileFragment extends Fragment {
             binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             binding.btnSave.setEnabled(!loading);
             if (state.status == Resource.Status.SUCCESS && state.data != null) {
-                bindProfile(state.data);
+                binding.tvEmail.setText(state.data.email == null ? "" : state.data.email);
+                // Redrawn (theme change, rotation): Android puts back what the user had typed.
+                if (savedInstanceState == null || !viewModel.isFormFilled()) {
+                    bindProfile(state.data);
+                    viewModel.setFormFilled();
+                }
             } else if (state.status == Resource.Status.ERROR) {
                 Snackbar.make(view, getString(R.string.error_generic, state.message),
                         Snackbar.LENGTH_LONG).show();
@@ -88,6 +95,9 @@ public class ProfileFragment extends Fragment {
         });
 
         viewModel.getSaveState().observe(getViewLifecycleOwner(), state -> {
+            if (state == null) {
+                return;   // cleared, see clearShownResults
+            }
             boolean loading = state.status == Resource.Status.LOADING;
             binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             binding.btnSave.setEnabled(!loading);
@@ -105,6 +115,9 @@ public class ProfileFragment extends Fragment {
         });
 
         viewModel.getChangePasswordState().observe(getViewLifecycleOwner(), state -> {
+            if (state == null) {
+                return;   // cleared, see clearShownResults
+            }
             boolean loading = state.status == Resource.Status.LOADING;
             binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             binding.btnChangePassword.setEnabled(!loading);
@@ -119,6 +132,9 @@ public class ProfileFragment extends Fragment {
         });
 
         viewModel.getResetPasswordState().observe(getViewLifecycleOwner(), state -> {
+            if (state == null) {
+                return;   // cleared, see clearShownResults
+            }
             boolean loading = state.status == Resource.Status.LOADING;
             binding.progress.setVisibility(loading ? View.VISIBLE : View.GONE);
             binding.btnResetPassword.setEnabled(!loading);
@@ -133,6 +149,21 @@ public class ProfileFragment extends Fragment {
         });
 
         viewModel.loadProfile();
+    }
+
+    /** Applies straight away, without Save: it belongs to this phone, not to the profile. */
+    private void setupTheme() {
+        ThemeSetting saved = ThemeSetting.saved(requireContext());
+        binding.groupTheme.check(saved == ThemeSetting.LIGHT ? R.id.btn_theme_light
+                : saved == ThemeSetting.DARK ? R.id.btn_theme_dark : R.id.btn_theme_system);
+        binding.groupTheme.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            ThemeSetting chosen = checkedId == R.id.btn_theme_light ? ThemeSetting.LIGHT
+                    : checkedId == R.id.btn_theme_dark ? ThemeSetting.DARK : ThemeSetting.SYSTEM;
+            if (isChecked && chosen != ThemeSetting.saved(requireContext())) {
+                viewModel.clearShownResults();
+                chosen.choose(requireContext());
+            }
+        });
     }
 
     private void showChangePasswordDialog() {
@@ -175,7 +206,6 @@ public class ProfileFragment extends Fragment {
     }
 
     private void bindProfile(@NonNull UserProfile profile) {
-        binding.tvEmail.setText(profile.email == null ? "" : profile.email);
         binding.etFirstName.setText(profile.firstName == null ? "" : profile.firstName);
         binding.etLastName.setText(profile.lastName == null ? "" : profile.lastName);
         binding.etFaculty.setText(profile.faculty == null ? "" : profile.faculty);

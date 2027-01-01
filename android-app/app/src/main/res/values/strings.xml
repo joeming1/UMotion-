@@ -51,11 +51,25 @@
     <string name="pref_avoid_stairs">Avoid stairs</string>
     <string name="action_save_profile">Save profile</string>
     <string name="msg_profile_saved">Profile saved.</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <string name="section_security">Password &amp; security</string>
     <string name="action_change_password">Change password</string>
     <string name="action_send_reset_email">Send password reset email</string>
     <string name="msg_password_changed">Password updated.</string>
     <string name="error_change_password_fields">Enter your current password and a new password (at least 8 characters).</string>
+
+    <!-- My impact (FR-18) -->
+    <string name="impact_title">My impact</string>
+    <string name="impact_refresh">Refresh</string>
+    <string name="impact_walking_trips">Walking trips</string>
+    <string name="impact_km_walked">Distance walked</string>
+    <string name="impact_dry_trips">Trips kept dry in rain</string>
+    <string name="impact_motorised_replaced">Motorised trips replaced</string>
+    <string name="impact_co2_saved">Estimated CO₂ saved</string>
+    <string name="impact_no_value">–</string>
 
     <!-- Home -->
     <string name="action_profile">Profile</string>
