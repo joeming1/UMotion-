@@ -82,6 +82,10 @@
             android:defaultValue="@null"
             app:argType="string"
             app:nullable="true" />
+        <!-- FR-16 "Report a problem": pass fromPlaceId, toPlaceId and routeId (see reportsFragment) -->
+        <action
+            android:id="@+id/action_routes_to_reports"
+            app:destination="@id/reportsFragment" />
     </fragment>
 
     <fragment
@@ -92,7 +96,24 @@
     <fragment
         android:id="@+id/reportsFragment"
         android:name="com.umotion.app.ui.reports.ReportsFragment"
-        android:label="@string/nav_reports" />
+        android:label="@string/nav_reports">
+        <!-- Set when opened from "Report a problem" on a route; null when opened from the tab. -->
+        <argument
+            android:name="fromPlaceId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="toPlaceId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="routeId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
 
     <fragment
         android:id="@+id/profileFragment"
